@@ -1,0 +1,10 @@
+@import './tokens.css';
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+button,input,select { font: inherit; }
+button:focus-visible,input:focus-visible,select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.hi-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: var(--space); }
+.hi-panel h2 { margin: 0 0 12px; font-size: 1rem; }
+.hi-button { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 9px 15px; border-radius: 7px; cursor: pointer; }
+.hi-button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 650; }
+.hi-button:disabled { opacity: .55; cursor: not-allowed; }

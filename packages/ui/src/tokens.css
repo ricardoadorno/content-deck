@@ -1,0 +1,5 @@
+:root { color-scheme: light dark; --bg:#f6f7f8; --surface:#fff; --text:#20252b; --muted:#59616b; --border:#d4dae0; --accent:#285d62; --accent-text:#fff; --space:24px; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#15181c; --surface:#20242a; --text:#e9edf1; --muted:#a7b1bc; --border:#414953; --accent:#9ad4ce; --accent-text:#142725; }
+:root[data-theme="light"] { color-scheme:light; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --bg:#15181c; --surface:#20242a; --text:#e9edf1; --muted:#a7b1bc; --border:#414953; --accent:#9ad4ce; --accent-text:#142725; } }
+:root[data-density="compact"] { --space:14px; }

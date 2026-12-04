@@ -1,0 +1,13 @@
+import { test, expect } from '@playwright/test';
+test('save preferences, reload, discard and reset with actual browser persistence',async({page})=>{
+  const signals: string[]=[];page.on('console',m=>{if(m.text().includes('[settings]'))signals.push(m.text());});
+  await page.goto('/'); await expect(page.getByLabel('Nome do workspace')).toHaveValue('Content Deck');
+  await page.getByLabel('Nome do workspace').fill('Research');await page.getByLabel('Tema',{exact:true}).selectOption('dark');await page.getByLabel('Densidade').selectOption('compact');
+  await page.getByRole('button',{name:'Salvar preferências'}).click();await expect(page.getByRole('status')).toHaveText('Preferências salvas.');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await expect(page.locator('html')).toHaveAttribute('data-density','compact');
+  await page.reload();await expect(page.getByLabel('Nome do workspace')).toHaveValue('Research');await expect(page.getByLabel('Tema',{exact:true})).toHaveValue('dark');
+  await page.getByLabel('Nome do workspace').fill('Discard');await page.getByRole('button',{name:'Descartar alterações'}).click();await expect(page.getByLabel('Nome do workspace')).toHaveValue('Research');
+  await page.getByRole('button',{name:'Restaurar padrões'}).click();await page.getByRole('button',{name:'Confirmar restauração'}).click();await expect(page.getByRole('status')).toHaveText('Preferências restauradas.');await page.reload();await expect(page.getByLabel('Nome do workspace')).toHaveValue('Content Deck');await expect(page.getByLabel('Tema',{exact:true})).toHaveValue('system');expect(signals.length).toBeGreaterThan(0);
+});
+test('invalid name is rejected without false success',async({page})=>{await page.goto('/');await page.getByLabel('Nome do workspace').fill('   ');await page.getByRole('button',{name:'Salvar preferências'}).click();await expect(page.getByRole('alert')).toHaveText('Revise as configurações.');await page.reload();await expect(page.getByLabel('Nome do workspace')).toHaveValue('Content Deck');});
+test('storage failure is reported without overwriting previous preferences',async({page})=>{await page.goto('/');await expect(page.getByLabel('Nome do workspace')).toHaveValue('Content Deck');await page.evaluate(()=>{Object.defineProperty(IDBObjectStore.prototype,'put',{configurable:true,value:()=>{throw new Error('simulated storage failure');}});});await page.getByLabel('Nome do workspace').fill('Failed');await page.getByRole('button',{name:'Salvar preferências'}).click();await expect(page.getByRole('alert')).toHaveText('Não foi possível persistir as preferências. Tente novamente.');await page.reload();await expect(page.getByLabel('Nome do workspace')).toHaveValue('Content Deck');});
