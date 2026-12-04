@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.0",
+  "drafts": [
+    {
+      "id": "draft-001",
+      "title": "Kafka Vs Kafka",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "People often ask me the difference between Franz Kafka and Apache Kafka...\n\nExplained below:\n\n1. Storage\n- Franz Kafka has unlimited storage via libraries and home collections\n- Apache Kafka has a default 7 day retention\n1. Speed\n- Franz Kafka published between 210k and 500k words over his 40 year life, which comes to between .00016 and .0004 words per second\n- Apache Kafka can process more than a million messages per second\n1. Background\n- Franz Kafka was born in 1883 in Prague\n- Apache Kafka was born in 2011 in Linkedin\n1. Topics\n- Franz Kafka mainly wrote about one topic, existentialism\n- Apache Kafka can handle writing to 100s of thousands of topics…depending on the number of partitions in each, but scaling those can get tricky.\n1. Philosophy\n- Franz Kafka believed in Existentialism. People exist in a world where death is incumbent and he viewed the expectation for them to act morally as absurd.\n- Apache Kafka believes that datasets should have schemas….sometimes.\n\nThat is all."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 1
+        }
+      }
+    },
+    {
+      "id": "draft-002",
+      "title": "Lucro Nubank",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "“Contexto: Grafico com a Nubank com 40% de aumento de lucros e Itau apenas com 15%”\n\nComentário: Sobre o lucro do Nubank. Imagina que você da 2 reais pra um mindigu comprar um Corote. O mindigu não tinha nada, zero reais no bolso. Esses 2 reais são um incremento de 2.000% de lucro"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 25
+        }
+      }
+    },
+    {
+      "id": "draft-003",
+      "title": "Emoji Certeiro",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "mumblesplash\nAug 7, 2024\nscurvy has got to have one of the biggest disease/treatment coolness gaps of all time. like yeah too much time at sea will afflict you with a curse where your body starts unraveling and old wounds come back to haunt you like vengeful ghosts. unless ☝️ you eat a lemon\n\nkata4a\nNov 7, 2024\n#that single emoji really does so much work for the comedic timing of this post"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 31
+        }
+      }
+    },
+    {
+      "id": "draft-004",
+      "title": "Async/Await é um callback",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "**Callback**\n\nUma função pode receber outra função como argumento. A função recebida fica guardada para rodar depois. Quem decide quando ela executa é a função pai.\n\n**Promise**\n\nPromise organiza essa mesma ideia de forma mais separada. Agora o código que vem depois não fica preso dentro da função pai. Em vez de passar callbacks direto, usamos `.then()` e `.catch()` para continuar o fluxo.\n\n**Async/Await**\n\n`async` transforma a função em uma Promise automaticamente. `await` espera o resultado antes de continuar o código. Assim o fluxo assíncrono fica com aparência de código síncrono."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 41
+        }
+      }
+    },
+    {
+      "id": "draft-005",
+      "title": "Padrão Flyweight",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "**Flyweight**\n\nEsquece classes, herança e polimorfismo no começo. Pensa só em evitar repetição de dados iguais. Em um jogo com 10 mil árvores, cada árvore precisa guardar posição X, Y e Z, mas todas podem usar a mesma textura.\n\nEm vez de criar 10 mil cópias da textura, existe um único objeto guardando ela na memória. As árvores apenas apontam para esse objeto compartilhado, como várias variáveis apontando para o mesmo valor. O padrão Flyweight nasce dessa ideia: compartilhar o que é igual para economizar memória e evitar repetição desnecessária.\n\nAs classes entram para organizar quem cria e quem usa esses objetos compartilhados. Polimorfismo pode aparecer quando diferentes objetos usam o mesmo sistema de compartilhamento de formas diferentes. Mas isso é só a estrutura da implementação, não a ideia principal do padrão."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 55
+        }
+      }
+    },
+    {
+      "id": "draft-006",
+      "title": "O que é um Web Hook? O que é um servidor?",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "As vezes eu sinto que os nomes em programação confundem mais do que ajudam. Falam muito do que é um servidor, mas quase ninguém explica que é simplesmente um computador rodando 24h por dia recebendo pedidos de clientes. E esses clientes são nossos computadores e celulares fazendo requisições o tempo inteiro.\n\nAi vem outra complicação que é o tal do webhook, um nome bonito que parece uma tecnologia super diferente. Mas webhook é simplesmente um servidor usando outro servidor como cliente. Quando seu sistema pede para um provedor fazer uma cobrança, seu servidor vira cliente do servidor deles para pedir o processamento do pagamento.\n\nDepois que o pagamento termina, acontece o contrário. O servidor do provedor agora vira cliente do seu servidor para avisar que o fluxo que eles tomam conta já foi resolvido. Então o webhook é basicamente essa comunicação assíncrona onde o servidor deles chama o nosso servidor automaticamente para avisar o resultado."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 65
+        }
+      }
+    },
+    {
+      "id": "draft-007",
+      "title": "O que é uma conexão",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Conexão é algo que a gente fala muito né, mas quase nunca para pra pensar o que realmente significa. E tem um ponto muito importante que normalmente a gente esquece. Conexão quer dizer compromisso.\nExatamente como em um relacionamento, quando duas entidades têm conexão elas mantêm um compromisso constante. Isso exige sincronicidade, troca contínua e uso constante de recursos. E é exatamente isso que um WebSocket é: seu computador conectado com outro computador de forma contínua, mantendo uma comunicação aberta o tempo todo, por isso é um protocolo mais rígido e mais custoso.\nPor isso eu acho incrível como sites como GitHub, Notion ou Figma conseguem atualizar tudo em tempo real. Isso significa que eles estão mantendo um compromisso constante com sua máquina, com seu cliente, diferente de muitos sites onde você faz uma requisição, recebe uma resposta e a conexão simplesmente deixa de existir. Esses sistemas mantêm uma conexão viva com você o tempo inteiro, e isso não é barato nem simples. Então quando seu Notion atualizar sozinho sem precisar daquele F5, agradeça esse compromisso, porque como em qualquer relacionamento, manter conexão constante custa caro."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 76
+        }
+      }
+    },
+    {
+      "id": "draft-008",
+      "title": "Cursos de TI",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Tem tanto curso de TI por aí, e é tão difícil para quem não é da área entender, mas para quem é da área também. Então vai uma explicação análoga à medicina para o pessoal entender melhor.\n\n**Ciência da Computação**\n\nÉ o mais puro dos cursos de computação. Aprende de tudo um pouco e muito bem as bases, excelente para migrar para quase qualquer área da computação. É como se fosse o curso de medicina de fato: bem geral, para depois dominar a área que quiser.\n\n**ADS**\n\nÉ como se fosse clínica médica, um universo próprio dentro da medicina. Dá para fazer muita coisa, você ainda pode virar cardiologista, oncologista, endócrino e por aí vai. É uma porta de entrada mais direta, como se você pulasse a medicina geral e tivesse um curso só de clínica médica. É pouca coisa? De jeito nenhum. Resolve problemas, dá dinheiro, mas às vezes tem uma base mais direto para a ação.\n\n**Sistemas de Informação**\n\nO que eu fiz kkkk. É tipo ADS, bem na ação mesmo, mas aqui a gente ganha um repertório a mais de gestão e administração. É como se existisse um curso de clínica médica com uma especialização em gestão de hospital e SUS, claro, sob a perspectiva médica. Aqui também é um repertório de administração, mas sob a perspectiva dos sistemas de informação, que são qualquer sistema mesmo: iFood, Uber, gov, tudo é sistema de informação. Sistema de informação é basicamente outro nome para software no geral.\n\n**Engenharia de Software**\n\nÉ tipo ADS também, mas em uma perspectiva mais formal. Até dá para dizer que às vezes é um rebranding de ADS. Seria tipo uma residência de clínica médica, só que além de atender paciente você aprende um fluxo mais formalizado e 360. Aí, teoricamente, em vez de só atender, você também fica envolvido com medicina preventiva, laboratório, pesquisa e processos. Ainda não é tão focado na base como Ciência da Computação, é mais focado no campo da atuação.\n\n**Engenharia da Computação**\n\nEsse é fascinante, bem popular, já pensei em fazer. Na verdade é uma mistura de engenharia elétrica com ciência da computação. Aqui você está bem próximo do hardware, das máquinas, enquanto nas outras áreas de TI o foco é mais software mesmo. A área de atuação é legal, principalmente se você gosta de mexer com peças, mas a real é que é uma área complicada. Hardware normalmente é caro, e muitas vezes a gente só recebe as coisas prontas e monta, porque criar e manipular hardware de verdade custa muito. Tem chance de ganhar muito melhor que outras áreas, mas são poucas vagas para muitos formados. Aí muita gente acaba usando a base de software que aprendeu e migra para software.\n\nUma analogia boa é cirurgião cardiologista. É muito difícil, porque precisa de máquinas caras, qualquer erro é complicado e tem muita demanda, mas poucas vagas para fazer o treinamento específico de procedimentos. A pessoa estuda para ser cirurgião do coração, que é mais difícil, mas pode acabar atuando como um clínico cardiologista. O que é legal, claro, mas às vezes uma pessoa que fez ADS, um curso mais direto ao ponto e mais fácil, acaba chegando no mesmo lugar."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 82
+        }
+      }
+    },
+    {
+      "id": "draft-009",
+      "title": "A nuvem",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Muita gente não sabe o que é a nuvem, né? Acha que as coisas são meio mágicas, ainda mais agora na era da IA, com data centers no centro dos debates. Só que para o público geral fica difícil entender o que esses data centers realmente são.\n\nA gente sabe porque é da área, mas quando vai explicar para outra pessoa, nem sempre é simples fazer ela visualizar. Eu já tentei explicar para meu irmão que a AWS era tipo um Google Drive empresarial. Achei meio fraco, mas é um bom caminho.\n\nHoje acho que eu explicaria assim: para a gente ter sites e aplicativos na internet, precisa existir algum computador do outro lado rodando, armazenando dados e respondendo pedidos. Antigamente, muitas empresas tinham seus próprios computadores dentro da empresa, tipo você guardar suas fotos no HD do seu computador. Só que hoje a infraestrutura dos data centers permitiu que grandes provedores, como Amazon e Google, “alugassem” esses computadores para outras empresas.\n\nEntão é parecido com a nuvem que a gente usa no dia a dia. Você não precisa mais deixar todas as suas fotos em um HD físico, porque usa um app de nuvem que salva tudo para você. Para as empresas é a mesma lógica, só que em escala muito maior.\n\nPensa no Instagram. Suas fotos não estão só no seu celular, elas estão em algum computador na internet. E quando falamos de computação em nuvem, muitas vezes essas fotos nem estão em um computador do próprio escritório do Instagram, mas em um data center alugado da AWS, talvez até em São Paulo.\n\nIsso é interessante porque manter um data center próprio é caro e complicado. Às vezes a empresa não precisa comprar 100 TB de armazenamento para sempre, ela precisa de 5 TB agora, 10 TB depois, talvez mais em outro período. A nuvem permite alugar essa estrutura conforme a necessidade, sem precisar comprar e manter tudo por conta própria.\n\nE isso não vale só para gigantes como Instagram. Até apps menores, tipo um aplicativo de edição de foto no celular, podem estar salvando imagens em computadores alugados da AWS, Google Cloud ou Azure. Essa é a “magia” da nuvem: permitir que empresas aluguem computadores para fazer coisas básicas, mas que a maioria dos usuários finais nem percebe que dependem de computadores reais rodando em algum lugar."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 108
+        }
+      }
+    },
+    {
+      "id": "draft-010",
+      "title": "Autorização e Autenticação",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Essa foi uma diferenciação muito difícil, véi, de aprender. Autorização e autenticação parecem a mesma coisa de fato, acho que por terem começos parecidos, né? Mas são bem diferentes, e essa diferença é importante entender logo de início.\n\nAutenticação você relaciona com login. É autenticar que você é quem você diz ser.\n\nAutorização é o que você pode fazer.\n\nEu acho que tem gente que entende isso molezinha, mas eu não. Na verdade, admito que muitas vezes quando alguém me fala para olhar para a esquerda ou para a direita, a primeira coisa que eu penso é: qual é a mão que eu escrevo? E só aí eu consigo segurança total de virar para o lado que a pessoa falou.\n\nÉ uma dificuldade minha, e com esses dois “aut” não é diferente. Por isso eu usei um truque similar ao da esquerda e direita, que é usar “eu sou...”.\n\nEntão quando eu tenho dúvida tentando diferenciar se naquele caso é autenticação ou autorização, eu penso: “eu sou autenticado” ou “eu sou autorizado”.\n\nDaí fica mais fácil. Eu sou autenticado quando mostro meu RG na entrada de um prédio, porque alguém confirmou que eu sou eu mesmo. Eu sou autorizado a entrar na sala da diretoria, porque mesmo sabendo quem eu sou, ainda precisa saber se eu tenho permissão para entrar ali.\n\nE acho que eles se confundem também porque muitas vezes uma coisa vem colada na outra. Se eu estou autenticado no login, eu provavelmente sou autorizado a acessar meu próprio perfil. Só que isso não quer dizer que eu sou autorizado a acessar o dashboard de vendas, a área de admin ou qualquer coisa mais restrita. Daí vem a confusão, porque uma autorização básica aparece logo depois da autenticação e parece que é tudo a mesma coisa.\n\nEntão autorização é o que o usuário é permitido a fazer, e autenticação é quando o sistema sabe quem você é.\n\nEu sei que parece besteira, dá até uma vergonha falar essas coisas, mas acho interessante. Vai que você tem o mesmo problema que eu e isso te ajuda de alguma forma também.\n\nSe você tem uma estratégia assim e tiver coragem de falar, compartilha aqui comigo. Pode ser no privado se preferir kkkk."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 124
+        }
+      }
+    },
+    {
+      "id": "draft-011",
+      "title": "Computador dentro de coputador",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "A gente fala no dia a dia sobre computador, mas tem algo bem interessante que a gente esquece. Computador não é só o dispositivo físico, o processador ou a placa-mãe.\n\nComputador também pode ser entendido como um sistema que usa recursos como memória e processamento para fazer computação. E isso é interessante de pensar quando lembramos de nuvem, Docker e VM.\n\nAté o Windows em si não é exatamente “o computador”. Eu uso WSL, que é basicamente um computador Linux rodando dentro do meu Windows, e os dois são computadores ao mesmo tempo.\n\nDentro desse WSL eu tenho Docker. E dentro do Docker eu tenho containers. E esses containers também são computadores, só que bem mais enxutos e focados em rodar uma aplicação específica.\n\nOlha que loucura eu já trabalhei em uma VM empresarial, usando uma máquina física, um notebook, tinha um Windows rodando nele. Esse Windows acessava outro computador rodando na nuvem em um servidor em São Paulo. Dentro desse computador tinha um WSL, ou seja, um Linux rodando dentro do Windows. Dentro desse Linux tinha Docker. Dentro do Docker tinha um container. E dentro desse container rodava uma aplicação Java usando uma JVM, que também funciona como uma espécie de computador virtual para executar código Java.\n\nOlha o nível disso tudo. Um computador dentro de outro computador dentro de outro computador. E no dia a dia a gente pensa que computador é só a máquina física em cima da mesa. Às vezes a gente nem percebe esse absurdo. Um absurdo complicado, meio maluco, mas fascinante ao mesmo tempo."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 148
+        }
+      }
+    },
+    {
+      "id": "draft-012",
+      "title": "Critografia assimetria",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Um outro tópico que eu tenho muita dificuldade de diferenciar: criptografia simétrica e assimétrica.\n\nPara mim um exercício bom é pensar em um carteiro e uma caixa de correio.\n\nNa criptografia simétrica é como se todas as cartas fossem guardadas em um mesmo cofre dentro da agência, pensa na agência como a internet. Você e outra pessoa compartilham esse cofre para trocar mensagens secretas, então vocês dois precisam saber a mesma senha para abrir ele.\n\nSó que aí mora o problema. Em algum momento você precisa passar a senha desse cofre para a outra pessoa. E se alguém interceptar essa senha no caminho, pronto, agora essa pessoa também consegue abrir o cofre e ler todas as cartas.\n\nAgora vai uma analogia meio fora da curva, mas foi a única que me fez entender de fato a criptografia assimétrica.\n\nNa criptografia assimétrica é como aquelas caixas de correio de filme americano, que qualquer pessoa consegue colocar cartas pelo buraco, mas só o dono da caixa consegue abrir porque só ele tem a chave.\n\nEntão imagina que existem dois segredos: o local da caixa e a chave dela. O local da caixa pode ser público. Seu amigo pode saber exatamente onde ela está. O importante é que só você tenha a chave para abrir.\n\nDaí se alguém quiser te mandar uma mensagem secreta, você só precisa passar a localização da sua caixa. A pessoa coloca a carta lá dentro, mas depois que a carta entrou, ninguém mais consegue acessar, porque só você possui a chave.\n\nE aí vem a parte que finalmente fez minha cabeça entender isso tudo: vocês fazem isso dos dois lados. Você tem sua caixa e sua chave. Seu amigo também tem a caixa dele e a chave dele.\n\nEntão quando você quer mandar uma mensagem para ele, você usa a caixa dele. Quando ele quer mandar algo para você, ele usa sua caixa. A comunicação acontece nos dois sentidos, cada um com sua própria chave privada.\n\nA analogia é que a localização da caixa pode ser pública sem problema. Mesmo que um atacante saiba onde a caixa está, ele ainda não consegue abrir e ler as cartas. Só quem tem a chave privada consegue.\n\nDaí entender a parte técnica fica muito mais fácil. A “localização da caixa” seria a chave pública, que você entrega para outras pessoas criptografarem mensagens para você. E a chave privada é a chave real da caixa, que só você tem e que consegue descriptografar o conteúdo.\n\nE aí você entende porque ela é assimétrica. Porque existem duas chaves diferentes funcionando juntas: uma para trancar e outra para abrir. Você criptografa usando a chave pública da outra pessoa, e só ela consegue ler usando a chave privada dela.\n\nSó depois dessa analogia eu consegui entender de fato criptografia assimétrica. Vocês têm alguma analogia iu explicação que finalmente fez vocês entenderem um conceito que parecia impossível? "
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 162
+        }
+      }
+    },
+    {
+      "id": "draft-013",
+      "title": "Código dos outros é casa dos outros",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Quando eu estou trabalhando em uma empresa e já existem padrões e regras meio subtendidas, tipo quais libs usar, quais padrões seguir e como as coisas normalmente são feitas, eu posso até não concordar. Posso questionar o motivo da decisão. Mas eu nunca acho que posso simplesmente desrespeitar aquilo.\n\nQuando estamos codando em uma base de código de uma empresa, comunidade ou grupo, é sempre bom pensar no coletivo. E não em um sentido conformista de “sempre foi assim” ou só para evitar conflito.\n\nÉ que muitas vezes uma decisão que de primeira parece sem lógica, feia ou contra produtiva, na verdade carrega uma história inteira por trás. Às vezes foi limitação de tempo, regra de negócio, corte de custo, problema de equipe, legado, prazo apertado ou qualquer outra limitação real do mundo. Seja qual for, existe uma história ali.\n\nE quando a gente fica empolgado lendo sobre padrões de projeto, arquiteturas de microserviços e todas essas soluções lindas dos grandes “players” do mercado, às vezes esquecemos dessa bagagem toda. A gente vê a implementação, mas não vê o contexto que fez ela nascer.\n\nNa minha visão, claro que podemos questionar. Inclusive devemos. Mas eu gosto de pensar como se fosse a casa de alguém.\n\nVocê pode achar lindo casa com dois andares, banheiros enormes, pouca decoração ou muita decoração. Você pode até entrar e pensar “eu faria diferente”. Mas se somos visitas, o máximo que fazemos é perguntar de forma respeitosa o motivo das escolhas e depois dar nossa visão.\n\nMas se a gente não chega quebrando parede na casa dos outros, por que às vezes fazemos isso no codebase dos outros?\n\nComo profissionais técnicos, a gente tem sim que dar opinião, sugerir melhorias e mostrar outros caminhos. Mas não é sobre sair derrubando parede porque você acha que ficaria melhor sem ela. Às vezes aquela parede tem uma história. Às vezes ela sustenta vigas que você ainda nem viu.\n\nE mesmo quando o código é seu, ou quando te dão liberdade total para decidir tudo, pensar no coletivo continua sendo importante. Porque a capacidade entender e lidar contexto, limitação e trade-off é o que te fato nos faz ser profissionais bons e não simplesmente aplicar aquele padrão bonito que você decorou na faculdade, os problemas precisam vim antes das soluções.\n\nE esse foi meu TED Talk kkkkk."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 195
+        }
+      }
+    },
+    {
+      "id": "draft-014",
+      "title": "Serial Project",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Eu sou meio **serial projecter**. Começo projetos e quase nunca termino. Faço 25%, 40%, às vezes até empolgo bastante, mas em algum momento eu esqueço, paro, largo ali.\n\nPor muitos anos eu tive raiva disso. Sei lá, projeto pronto é bom para mostrar, dá um senso de desenvolvimento, de completude, de ciclo fechado bonitinho. Parece que só valeu de verdade se chegou no final.\n\nMas olhando para trás, eu aprendi a valorizar um pouco mais esse processo. Muitos desses projetos foram experiências de exploração, de aprendizado, de teste mesmo. Na real, sinto que vários deles me ensinaram muito mais do que muito professor ou matéria da faculdade.\n\nA verdade é que a gente gosta de terminar projetos e sentir orgulho deles, né? Mas a vida é uma loucura de tarefas, prioridades, imprevistos. E às vezes a gente simplesmente enche o saco daquele projeto também, acontece.\n\nPoderia ser uma ideia milionária. Poderia ser um buraco negro sugando energia e não adicionando nada. Poderia ser nosso Nobel da Medicina, a cura do câncer, o grande projeto da vida. Mas também poderia não ser, sabe?\n\nTambém tem um lado bom em ser capaz de experimentar, parar um projeto por um bom tempo e voltar depois com uma visão mais madura. Às vezes o tempo muda a gente. E quando a gente volta, percebe coisas que antes não conseguia ver.\n\nPode ser que aquele caminho que você queria tanto nem fosse o caminho que você queria de verdade. Talvez aquela obsessão pelo projeto perfeito, pelo resultado perfeito, pela ideia perfeita, fosse só sua mente tentando te convencer de algo que no fundo já não fazia mais sentido. E na época você não ouviu.\n\nPorque o projeto nunca é só um projeto. Ele é um sonho, uma esperança, um novo recomeço. É aquele sentimento de “agora vai, agora vai ser diferente”. É o que poderia ser e não foi.\n\nE acho que é daí que vem tanta raiva. Todo projeto incompleto vira uma pequena frustração do que poderia ter acontecido. Um lembrete meio chato de uma versão da nossa vida que a gente imaginou e não viveu.\n\nMas dá para olhar de outra forma também. De uma forma mais leve. Talvez como uma experiência que te ensinou alguma coisa, ou simplesmente como um momento que passou.\n\nDe qualquer forma, acho importante nutrir empatia com a gente mesmo. Ouvir os nossos sentimentos, mesmo quando racionalmente a gente não concorda ou nem entende direito e para conseguir isso é preciso ter paciência com a gente mesmo, porque a frustração um projeto inacabado nunca foi só sobre um projeto inacabado."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 217
+        }
+      }
+    },
+    {
+      "id": "draft-015",
+      "title": "Gmail pensando fora da caixinhas",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Scrollando infinitamente no Reels, eu vi um corte bem interessante.\n\nEra sobre um dos líderes do projeto do Gmail, do Google, e ele falava sobre uma implementação fascinante de UX que eu acho muito relevante também para arquitetura.\n\nBasicamente ele contava que, quando o usuário digitava o email, antes mesmo de apertar enter ou colocar a senha, o servidor já começava a pré-carregar alguns dados daquela conta em background. Aí, quando o usuário digitava a senha e era autenticado, o servidor já estava meio que com tudo preparado para responder mais rápido.\n\nAchei muito interessante porque login é um ponto muito batido, né? Sei lá, a gente que é dev, quando vai fazer uma tela de login, ou quando faz um vibe code, protótipo, MVP ou qualquer coisa assim, normalmente passa por essa parte no modo template. Como se tudo sobre login já tivesse sido resolvido e não existisse mais espaço para melhorar ou experimentar alguma coisa diferente.\n\nMas olhando pelo aspecto de engenharia, é fascinante. Porque meio que desacopla uma estrutura rígida e previsível, que seria “digita email, digita senha, autentica e só depois carrega”, para um processo mais elegante, que já começa a preparar o sistema antes da confirmação final. E isso tem consequência direta em arquitetura, carregamento de dados e experiência do usuário.\n\nClaro que talvez não seja ideal para qualquer tela de login. Talvez faça mais sentido em sistemas com grande volume, onde alguns milissegundos fazem diferença real. E também tem trade-off, porque para UX é ótimo, dá uma sensação absurda de velocidade, mas pode gastar recurso antes da hora, ocupar cache, memória ou processamento com usuários que talvez nem terminem o login.\n\nAcho que o mais importante para mim nessa solução nem foi a solução em si, mas o fato dela pegar um espaço trivial e batido para ser algo mais interessante para o sistema, o que vocês acha? Qual outra solução para você tem um peso igual para vocês?"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 241
+        }
+      }
+    },
+    {
+      "id": "draft-016",
+      "title": "Não usar IA ou usar IA",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Hoje chegamos em um ponto em que dá sim para 100% de um código ser escrito por IA, sem dúvida.\n\nAgora, é o melhor código? Segue bons padrões de custo, escalabilidade, legibilidade, performance, qualidade e blá blá blá?\n\nÀs vezes sim, viu. Mas nem sempre de forma intencional. E acho que esse é o ponto.\n\nA IA pode sim fazer códigos muito bons, até seguros. Mas nesse sentido é importante lembrar que IA, no final das contas, é uma ferramenta.\n\nDo mesmo jeito que a internet já foi uma ferramenta nova, e teve uma época em que a pessoa era criticada por pesquisar no Google em vez de ler no manual ou no livro, hoje também existe uma vertente de engenheiros bem céticos com IA.\n\nE eu entendo bem.\n\nQuando ela erra feio, não é bonito de ver. Na verdade, pessoalmente, me dá uma raiva absurda, porque parou meu scroll do reel a toa e ainda agostou meus tokens sem centralizar minha div.\n\nMas brincadeiras a parte eu acho que é sobre saber ser ponderado e fazer um uso responsável da ferramenta.\n\nSaber otimizar, saber revisar e principalmente saber o que ela está fazendo é importante, pois ela é uma ferramenta em suas mãos, teoriamente o commit tá no seu nome.\n\nExiste o outro lado, que força cota de uso de tokens por funcionário, post de LinkedIn comemorando gasto astronômico com IA, gente transformando uso de ferramenta em religião corporativa. Aí dá raiva de pensar.\n\nA ferramenta é boa.\n\nMas o hype às vezes corta até a curiosidade.\n\nPor isso eu convido vocês a pensarem em IA como isso: uma ferramenta. Como qualquer ferramenta, a pergunta não deveria ser “isso vai derreter meu cérebro?”, mas “em que parte do meu dia isso pode me ajudar de verdade?”.\n\nNão precisa entrar em pânico, mas também não precisa fingir que nada está acontecendo.\n\nAcho que o melhor agora é ter uma postura de exploração. É um momento muito único. Vale a pena pelo menos estar de olhos abertos para ver onde isso tudo vai dar."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 257
+        }
+      }
+    },
+    {
+      "id": "draft-017",
+      "title": "MCP para mim",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Acho isso de MCP chatão.\n\nNão pela ferramenta em si, mas pelo hype.\n\nÉ uma agoninha que só. Tutorial de 1 hora explicando o que é, como revoluciona tudo, como precisa estar no seu app e como quem não conhece já está ficando para trás.\n\nE uma coisa que me fez pegar ainda mais ranço foi o grau de complexidade que colocaram em cima de uma ferramenta que, na ideia principal, é bem mais trivial do que parece. Ela é muito bacana, de verdade. Vou tentar explicar rapidão.\n\nVou usar aquele clichê insuportável da API REST com cliente de restaurante, garçom e cozinha.\n\nO cliente é seu PC. Ele quer um prato, vamos dizer os dados da sua conta. A API é o garçom, e esse garçom tem um cardápio, que é muito importante e quase ninguém fala.\n\nVocê, cliente, pede algo que está no cardápio. Esse cardápio pode te dar os dados da conta, mas não vai te dar a senha. Então você pede email e endereço, a API manda esse pedido para a cozinha, a cozinha busca onde tiver que buscar, e o garçom traz de volta para sua mesa.\n\nSimples. Cabou.\n\nJá no MCP, no geral, temos alguns atores: modelo, cliente MCP, servidor MCP e ferramenta.\n\nO modelo é o ChatGPT, Claude ou outro modelo nessa linha. Só que, para esse modelo usar MCP, normalmente existe um cliente MCP junto, do mesmo jeito que para usar uma API REST a gente usa browser, curl, Postman e afins.\n\nEsse cliente MCP tem conexões mapeadas com servidores MCP.\n\nE esses servidores também expõem uma interface, que de novo funciona como um cardápio, olha como o cardápio é importante nessa história kkkkk.\n\nNesse cardápio podem existir comandos tipo `buscar_dados()`, `listar_tarefas()`, `criar_evento()`, `consultar_arquivo()`.\n\nComo o servidor vai buscar esses dados? Não sei e nem preciso me importar tanto nesse momento. Pode ser SQL, NoSQL, um TXT perdido em algum HD, uma API interna, tanto faz. Essa parte é a ferramenta ou o recurso real que o servidor MCP sabe usar.\n\nDaí a mágica é essa.\n\nVocê pede para sua model, tipo o Claude Sonnet ou ChatGPT, buscar seus dados. O cliente MCP tem no contexto dele que existe um servidor com uma função chamada `buscar_dados()`. Então o modelo entende que pode pedir aquilo, o cliente chama o servidor MCP, o servidor usa a ferramenta real por trás e devolve o resultado no caminho de volta.\n\nNo fundo, é uma interface para o modelo conseguir usar coisas fora dele.\n\nÉ tipo uma API REST, mas pensada para modelos. Em vez de uma pessoa ou um frontend consumindo endpoints, você tem um modelo descobrindo e usando ferramentas através de um servidor MCP.\n\nDá para ficar beeeeeem mais complexo. Dá para falar de implementação, autenticação, segurança, transporte, permissões, contexto, recursos, prompts e por aí vai.\n\nMas a verdade sobre MCP é que a ideia central não é tão absurda assim. É uma interface. Um jeito mais padronizado de fazer modelos conversarem com ferramentas.\n\nE inclusive acho que vai ter muito mais gente consumindo MCP do que criando servidores ou clientes MCP do zero.\n\nUm exemplo bom de experiência que eu tive foi com um app de tarefas que tinha MCP. Eu conectei o servidor MCP dele no meu cliente, que rodava o modelo, e pedi para listar minhas tarefas do dia e dar check em uma delas.\n\nEntão, basicamente, eu consegui fazer o modelo com quem eu estava conversando manipular minhas tarefas de verdade. Claro, com autenticação e tudo mais.\n\nMas no fim é isso.\n\nMCP ajuda muito. É útil. É interessante. Pode virar uma camada importante para integrar IA com sistemas reais.\n\nSó não precisava parecer uma seita com tutorial de 1 hora para explicar que, no fundo, o modelo ganhou um cardápio de ferramentas para chamar.\n\nMas no mais é isso, MCP ajuda muito, não é tão dificil assim, da pra ser posso até falar como depois, mas não precisar ser "
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 289
+        }
+      }
+    },
+    {
+      "id": "draft-018",
+      "title": "Respeita meus logs",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "A gente fala tão mal do `console.log`, né.\n\nQuando a gente chega em uma certa fase, parece que parar de usar log é tipo deixar as rodinhas da bicicleta para trás.\n\nE de certo modo é verdade. Logs aparecem muito no começo, principalmente quando a gente está aprendendo uma linguagem nova. Eu já ouvi muita gente comparar linguagem de programação simplesmente baseado na quantidade de linhas para fazer um log, cof cof Java.\n\nMas quando você amadurece um pouco na área, começa a perceber que logs são muito importantes.\n\nTalvez não do jeito que a gente usa no início, jogando `console.log(\"chegou aqui\")` em tudo quanto é canto, mas dentro de uma filosofia muito importante na complexidade dos sistemas de hoje: observabilidade.\n\nObservabilidade é um conjunto de práticas, e até uma filosofia de certo modo, para fazer seu sistema ser observável, como o próprio nome sugere.\n\nEm sistemas muito grandes, existem times só para isso. Então se Magalu, iFood, Nubank ou qualquer empresa gigante fica fora do ar, pode ter certeza que eles sabem muito, mas muito bem o que está acontecendo.\n\nE uma das principais peças da observabilidade é justamente o log.\n\nMas não qualquer log.\n\nNão é aquele `console.log(\"oi\")` perdido no meio do código sem contexto nenhum.\n\nSão logs descritivos, bem utilizados, que indicam se algo deu erro, se um processo aconteceu com sucesso, se uma cobrança falhou, se uma tentativa foi recusada, se uma integração respondeu errado.\n\nPor exemplo, nos nossos famosos `catch` do `try...catch`, se a cobrança da sua fatura falhou no código do banco, tenha certeza que em algum lugar vai aparecer um enorme `[ERROR]` vermelho gritando por socorro.\n\nE o mais importante: se esse mesmo erro acontecer 100 vezes em uma hora, o sistema de observabilidade pode enxergar esses 100 logs e notificar imediatamente quem precisa saber.\n\nPorque milhões podem ser perdidos em problemas simples assim.\n\nE se uma solução rápida não rolar, talvez não sejam só os logs que vão gritar. Algumas cabeças podem rolar também kkkkk.\n\nDaí dá para ir muito além.\n\nLogs podem ajudar a medir performance, debugar fluxos, entender comportamento estranho, investigar fraude, criar trilha de auditoria e várias outras possibilidades.\n\nEntão da próxima vez que você esquecer um `console.log` no seu código, diga que foi só um experimento de observabilidade.\n\nE que estava tudo pensado."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 345
+        }
+      }
+    },
+    {
+      "id": "draft-019",
+      "title": "JSON é javascript?",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Já tive uma discussão quase acalorada com um colega por conta de algo que parecia simples: **JSON é JavaScript?**\n\nFoi no início da carreira, então normal. Às vezes é difícil entender mesmo, porque o nome engana. O **J** de JSON realmente vem de JavaScript, então parece que JSON é só JavaScript em um formato diferente.\n\nMas isso está longe de ser verdade. Na real, JSON está mais perto de um CSV, um Google Sheets, um YAML ou um XML do que do JavaScript em si. Porque no fim das contas o JSON cumpre uma função: organizar e transportar dados em um formato que várias linguagens conseguem entender.\n\nJSON não executa nada. Ele não roda lógica, não tem função, não tem `if`, não tem loop, não manda o computador fazer alguma coisa. Ele só descreve dados.\n\nJá o JavaScript, o `.js`, é código de verdade. É um script que pode ser interpretado e executado para mandar o sistema fazer tarefas, seja no browser, seja no Node. Ele tem lógica, comando, função, condição, repetição e tudo aquilo que faz uma linguagem ser uma linguagem de programação.\n\nE tem mais uma camada que confunde também. O JavaScript que a gente conhece segue uma especificação chamada **ECMAScript**, que é tipo a norma dizendo como a linguagem deve funcionar. Então quando falam ES6, ES2020 e por aí vai, estão falando de versões dessa especificação.\n\nOutra coisa que dá nó na cabeça é que o JavaScript do browser e o JavaScript do Node parecem a mesma coisa, mas vivem em ambientes diferentes.\n\nOs dois seguem a mesma base da linguagem, mas cada ambiente entrega poderes diferentes. No browser você tem `document`, `window`, DOM e coisas da página. No Node você tem acesso a arquivo, servidor, processo e várias APIs que o browser não tem. Por isso uma lib feita para Node pode não rodar no browser, e vice-versa.\n\nNo fim eu até resolvi a discussão, mas também não era nenhum poço de referência da verdade. Eu sabia que JSON e JS eram coisas diferentes, mas não sabia explicar tão bem. Eu só queria interromper e corrigir.\n\nE isso foi um aprendizado meio bobo, mas importante. Porque para mim, no meu processo, JSON e JavaScript já eram coisas muito separadas. Só que eu não parei para entender de onde vinha a dúvida dele.\n\nÀs vezes a pessoa não está errada de um jeito burro. Ela só está seguindo uma confusão que o próprio nome criou.\n\nE uma troca de aprendizado precisa ter comunicação dos dois lados. Não adianta só saber a resposta e atropelar a dúvida do outro.\n\nE falo isso gostando muito desse colega, viu. Gente boa demais. A gente se resolveu ali mesmo, ficou como aprendizado e me fez querer entender melhor para explicar melhor.\n\nPorque eu só consigo fazer um post como esse hoje por causa daquela discussão meio torta lá no começo."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 388
+        }
+      }
+    },
+    {
+      "id": "draft-020",
+      "title": "O que é http de fato",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "A gente fala muito de http né, usa muito, e aprendeu sobre o que é mais ou menos, mas o que é exatamente?\n\nEm poucas palavras é só uma comunicação entre dois computadores usando texto ou como a gente gosta de falar como dev String\n\nEntão é isso HTTP é computadores se comunicado por strings\n\nE é por isso que a gente quando quer mandar ou receber um json no javascript usamos o JSON.parse ou JSON.strigfy. O que são esses metodos são metodos que pegam aquele objeto javasctipy e tranforma em um formato json e deois traforma em uma grande string mesmo\n\nPq o browser na verdade os clinetes servidores modernos que a gente usa não se comunicam em json, se comunicam em string mesmo pq http então tem que tranforma e destraformar em string pq usamos HTTP, tem outros protocolos que usam até binários e tals protobuf e outras otimzações, mas no geral quando se pesa em HTTP tudo é texto\n\nInclusive o seu arquivo também, quem é frontend e precisou mandar um arquivo.pdf do front para o back sabe que você precisa usar um objeto chamado FormData, e sabe pq? pq você tranforma aquele arquivo binário seja qual form em uma grande string é isso que o FormData faz\n\nEntão se você tá usando post de um arquivo para outro logo então você está mandando um arquivo\n\nInclusive antigamente quando o frontend ficava no servidor backend, o que acontecia é que rotas no seu servidor java motavam um html mesmo, e ai seu browser dava um get e pega esse html da respose do get e essa era a página a web, pra quem é mais velho isso parece óbvio, mas para os novos devs não\n\nDai isso é o legal de tudo ser string então antigamente o servidor mandava uma string de html e isso era o antigo front end, nada de redenziação no browser e react a lista ela motada no servidor mesmo. Como ainda acoce com frameworks como o wordpress\n\nEu acho isso tão facinante pois apesar de ser tão básico não é algo explicado de forma muito clara, dai eu queria compatilhar com vocês. Que outra coisa “óbvia” que a gente faz no dia a dia e nem se da conta fazemos"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 418
+        }
+      }
+    },
+    {
+      "id": "draft-021",
+      "title": "Gateway de pagamentos vs provedores",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Já ouviu falar na Assas? No stripe? Esses são  que chamaos mde provedores de API gateway e pq eles existem que fazem processamento de pagamentos. E pq eles existem? \n\nBem pq pagamentos é uma parada muito, mais muito mais complicada do que parece e como tudo mundo conehce bem, algo bem crítico\n\nDaí imagina qualquer sistema ou saas com pagamento precisar configurar dezenas de opçõesd e pagamento, pagamento com mais de um cartõa, seguir normas, dectact fraudes e se comunicar com provedores de cartão\n\nPq tem isso né, o provedor de cartão pode ser muito diferente um do outro no quesito de taxa e processo.\n\nTemos o que chamos de PCI complience que é as normas apra seu sistema seguir para poder fazer processamentode cartão que são burocracias muito necessárias, mas se qualquer sass ou projeto de software tentar seguir não compesa\n\nNo fim a taxa de pagar por esse “pedágio” pode sair cara, mas ter que comprar um 4x4 para andar na estrada de terra, na estrada de neve, em morros e barrancos é muito mais trabalhoso e perigoso do que pagar a taxa do pedágio da estrada mais segundo. E vamos combianar a estrada mais  curta também e para o mundo dos negóciso isso é muito importante\n\nEntão não pense nesses provedores como um pedagio caro, pense como uma estrada de confiaça para rodar seu caminhão com mercadorias valiosas que no fim vai te dar muito mais lucro"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 440
+        }
+      }
+    },
+    {
+      "id": "draft-022",
+      "title": "Busca fuzzy e a netflix",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Já percebeu que na netflix quando você pesquisa por um filme o filme não aparece, mas alguns filmes interessantes podem surgir?\n\nTá que Sabrina vai Roma não é a mesma coisa que Harry Potter, mas essa implementação da netflix é muito importante\n\nPois na verdade quando você ficar até mais de uma hora vasculhando o catalogo deles isso também é retenção é tempo usando o App, até pq a sensação de ter tantas opções medianas e não conseguir escolher é melhor do que a senssão de não ter opçõa nenhuma\n\nPara isso a netflix usa algorimos de recomendação baseado no relacionamento entre as mídias e também suas preferencias o que é muito avança e ai já temos uma IA, pois ela está fazendo decições “inteligentes” por si só\n\nUma forma menos sofisticada mas também legal para praticar é o que chamamos de busca fuzzy que são algorimos que mesmo que você erre a palvra ele consegue achar para você filmes parecidos\n\nEntão mesmo escrevendo harri poter ele vai entender, pois consegue relacionar com um filme que você possivelmente quis, você pode até implementa com algumas poucas linhas de código pois é só alguns laços for que verifica do que você escreveu com o que tem no catalogo e tras para você\n\nmais ou menos assim\n\ncatalogo = [\"Harry Potter\", \"Interestelar\", \"Matrix\", \"Homem-Aranha\"]\n\nbusca = \"harri poter\"\n\nmelhorResultado = \"\"\n\nmenorDiferenca = infinito\n\npara cada filme no catalogo:\n\ndiferenca = compararTexto(busca, filme)\n\nse diferenca < menorDiferenca:\n\nmenorDiferenca = diferenca\n\nmelhorResultado = filme\n\nse menorDiferenca for pequena:\n\nmostrar melhorResultado\n\nsenão:\n\nmostrar \"Nenhum filme encontrado\"\n\nEntão você pode não ter feito sua netflix ainda, mas agora seu código tá pronto para reter mais seus usuário e é isso que é o mais importante, são detlahes como esse em produtos digistais que fazem a diferença ao longo do tempo"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 456
+        }
+      }
+    },
+    {
+      "id": "draft-023",
+      "title": "Soft delete",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Já ouviu falar no “soft delete”? é uma tatica muito importante para muitas industrias, mas também com implicações muito sérias na lei\n\nsabe aquele app que você fez uma conta, mas não quer mais aquela conta? Então quando você pede para eles excluirem ele podem não está escluindo seus dados do banco de dados dele. Então o que eles faz? Eles basicamente criam um campo “deleted_at” ou em portugues “data_exclusao” que dalva que aqueles dados seus forma exluidos\n\nEntão quando você tentar fazer login de novo, como você pediu para excluir sua conta a implementação de login também vai verificar esse campo e se esse campo tiver preechido ele entende que a conta tá como excluida, ou seja para o sistema você foi excluido mas para o banco de dados suas informações ainda estão lá\n\nE pq isso é importante, pois permite restaurar seus dados caso você queira, permite auditar processos então ao inves de deletar de vez suas menssagens da conta da para manter e poder analisar, fazer usando esses dados para treinar ou para questões de analise e etc\n\nPorém a alguns anos surgiu a LGPD que é uma lei que busca resolver questões como a de você pediu para exclui sua conta e seus dados, mas não quer que aquela empresa os armazene fazendo estrategias como essa , então de acorodo com essa lei se você pedir para seus dados serem exlcuidos de vez é direito seu ter esse “direto de esquecimento”\n\nPor isso quando montando uma modelagem de banco de dados que justamente busca entender como os dados vão existir dentro de um sistema, não é só fazer um backend com API’s tem muitos processos envolvidos que envolvem um sistema seja ele qual for e profissionais que estudam e conseguem entender de detalhes como esse serão sempre necessários\n\nO sistema não é apenas o código e o computador, é todas as decisões que estão sendo feitas no seu processo de desenvolvimento e manutenção"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 500
+        }
+      }
+    },
+    {
+      "id": "draft-024",
+      "title": "Iaas, Paas, Saas",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "Tem muita gente falando de várias siglas parecidas por aí: **BaaS, IaaS, PaaS, SaaS, GaaS, AaaS** e assim vai.\n\nPrimeira coisa, e isso aqui é opinião minha: existem 3 que são de fato as mais importantes para você memorizar logo de cara: **IaaS, PaaS e SaaS**.\n\nTodas seguem a estrutura de **“X as a Service”**, que na tradução seria algo como **“X como um serviço”**. No contexto de cloud, ou como eu gosto de pensar, aluguel de computadores, elas ficam assim:\n\n**IaaS: Infraestrutura como Serviço**\n\n**PaaS: Plataforma como Serviço**\n\n**SaaS: Software como Serviço**\n\n**Infraestrutura como Serviço** é como alugar um terreno com um galpão vazio. Você recebe a estrutura bruta para rodar seus sistemas, tipo máquina, processamento, memória, disco, rede e por aí vai. Só que ainda precisa decidir e configurar muita coisa: sistema operacional, segurança, banco, deploy, escala e manutenção. A vantagem é ter mais controle. A desvantagem é que mais controle quase sempre vem com mais responsabilidade.\n\nTem uma pegadinha aqui: às vezes, além da infraestrutura, você também paga por softwares necessários para usar aquela máquina. Se você aluga uma máquina com Windows na nuvem, pode pagar também pela licença do sistema operacional. Se usa uma distribuição Linux open source, esse custo normalmente não aparece da mesma forma. Então até dentro de infraestrutura, a escolha do software pode mexer no preço final.\n\n**Plataforma como Serviço** também é um aluguel, mas agora parece mais entrar em uma cozinha industrial já pronta. Você não está alugando o metal do fogão, o encanamento, a parte elétrica e cada detalhe da máquina por baixo. Você usa uma plataforma preparada para rodar seu software. Um exemplo simples é fazer deploy na Vercel, Render, Heroku e afins. Você escolhe algumas opções, sobe seu projeto e não precisa configurar o servidor do zero. Ganha foco, mas perde parte do controle.\n\n**Software como Serviço** é como comer em um restaurante. Você não aluga o terreno, não entra na cozinha e não escolhe o forno. Você só usa o serviço pronto e espera que ele funcione. Gmail, Notion, Slack, Google Docs, Figma, tudo isso entra nessa lógica. Você não cuida de servidor, deploy, atualização, segurança da infra ou instalação local. Em troca, tem menos controle sobre o que acontece por baixo, mas ganha praticidade e resultado rápido.\n\nE aí vem GaaS, BaaS, AaaS e essas outras siglas. Teoricamente estamos falando de Gaming as a Service, Backend as a Service, Auth as a Service e por aí vai. Não acho que essas definições sejam inúteis, mas acho que elas são mais específicas. Para mim, no fim, muita coisa acaba caindo dentro da ideia de SaaS, porque você está usando um software pronto que entrega uma capacidade específica.\n\nUm backend pronto, um sistema de autenticação pronto, uma solução de pagamentos pronta, tudo isso pode ganhar uma sigla bonita. Mas se for para entender a base da cloud, as três que realmente organizam sua cabeça são essas: **IaaS, PaaS e SaaS**.\n\nPorque elas mostram o nível de terceirização.\n\nIaaS você aluga a estrutura.\n\nPaaS você aluga o ambiente para rodar sua solução de software.\n\nSaaS você usa o software final já pronto.\n\nIsso tudo é sobre isso: decidir o quanto você quer controlar e o quanto você quer terceirizar. Quanto mais controle, mais responsabilidade. Quanto mais pronto, menos trabalho por baixo, mas menos liberdade também."
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 516
+        }
+      }
+    },
+    {
+      "id": "draft-025",
+      "title": "Datas da BO",
+      "status": "draft",
+      "content": {
+        "format": "markdown",
+        "text": "No dia a dia a gente lida com datas com tanta natualizade\n\nMas para sistemas, datas é um BO enorme, pq existem complexidades muito grandes que a gente nem imagina quando falamos de datas\n\nPrimeiro que é a ferramenta de manipulação de datas, hoje em dia até que está melhor mas no passado a manipuação de datas sobretudo no frontend era bem desafiador, pois datas podem aparecer me vários formatos validos então “ano-mes-dia” , “dia/mes/ano”, “mes/dia/ano” e assim vai diferentes paises usam diferentes padrões internacionais, mas as vezes sistema do banco de dados tá em uma data, o backend tá em outra e o front em mais outras, dai logo um inferno\n\nTemo a questão de fusos, no brasil nem tem tanto estresse para produtos locais, mas para iternacionalização pode ser um problema grande e mesmo não sendo as vezes o provedor de cloud tá com as máquina em em fuso dai você tem que configurar e ai o backend usa outro fuso se for no fronend e pedir uma data X ele pode acabar dando a data - 1, pq ele subtrai três pq ele tenta “ajudar” convertendo para o fuso da aplicação, fácil perder as contas de quando datas estavam com menos um dia\n\nTambém temos o padrão que precisa de precisão com hora, minuto e segundos que embora padronizavel sofre problemas relacionado ainda com fusos, mas ai temos que multipliar em milissegundo para adicionar novas horas algumas vezes e temos que converter para um formtato mais legivel pois não importa o que os backend raiz falem mais 2026-02-22T15:22:11 não é um numero de fato legível pelo usuário\n\nÉ bem complicado, mas uma coisa facinante que eu deixo de conhecimento é que quando a gente salva estrutura de dados de data em banco de dados como um mysql da vida, embora ele mostre para gente pareça que o tempo todo a gente tá só manipulando strings formatas, na verdade por dentro do banco ele salva essas datas como inteiros com uma lógica especifica para cada tipo, . \n\ntá que strings também são numeros no final das contas kkkk, mas ele o banco faz isso de uma forma que economiza mais guarda na memória e que faclicita na hora decomparar dados oi manipular as datas, se fossem só strings não seria tão otimizado\n\nPara você ver, datas são tão complexas que tem complexidades como essa que a gente nem vê mas que nos ajuda muito, então ame ou odeie, mas sempre respeite datas, pq tá ai uma fonte fácil de bugs"
+      },
+      "metadata": {
+        "source": {
+          "file": "drafts.txt",
+          "line": 555
+        }
+      }
+    }
+  ]
+}
