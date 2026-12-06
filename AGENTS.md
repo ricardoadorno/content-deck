@@ -1,27 +1,38 @@
-# AGENTS — Content Deck
+# Spec — contrato compartilhado
 
-## Contexto e autoridade
-- Constituição: [Spec 1.0](docs/spec-1.0.md). Produto: [estado e limites](docs/product.md). Arquitetura: [fronteiras](docs/architecture.md). Evidências: [verificação](docs/verification.md).
-- A autoridade humana decide intenção, requisitos e prioridades. O agente pode propor, não aprovar suas próprias propostas. Diferencie Provided, Observed, Inferred, Proposed e Decided.
-- Nano MVP: apenas Settings. Não implementar Library, Lab, Studio, Creative Trace, IA, backend ou SaaS sem Change autorizada. Não introduzir módulos vazios nem camadas genéricas.
+## Responsabilidades
 
-## Execução
-- Leia somente o contexto necessário. Identifique autoridade, escopo, BR/QR/VR/OR aplicáveis e cenários antes de alterar comportamento. Use o menor registro suficiente; `changes/` é opcional para mudanças triviais.
-- App coordena entrega e fluxos; módulos possuem regras e dados; packages fornecem mecanismos. Importe contratos públicos; não importe App/feature a partir de Module nem consumidor a partir de UI. Localize dependências técnicas. Não criar abstrações por simetria.
-- Preserve trabalho existente, dados e expectativas de testes. Não afirme sucesso sem evidência. Para alterações consequentes, encaminhe ambiguidades de produto e segurança.
-- Verifique fluxo completo relevante, efeitos persistidos e sinais; declare o que foi simulado, não executado ou bloqueado. Não registrar conteúdo privado ou segredos em telemetria.
-- Ao concluir, reconcilie documentação durável, Change e limitações. Integração e release são fatos distintos.
+| Papel principal | Responsabilidade | Escrita primária |
+|---|---|---|
+| Product | Preservar intenção autorizada | Artefatos de intenção em `docs/` (ex.: `docs/product.md`); seção Product da Change |
+| Context | Coerência sistêmica e conhecimento durável | Artefatos de design, arquitetura e conhecimento sistêmico em `docs/`; seção Context da Change |
+| Specs | Consolidar obrigações, orquestrar execução e avaliar evidências | Seção Specs da Change e suas expansões técnicas referenciadas em `docs/` |
 
-## Comandos
-`pnpm dev`, `pnpm test`, `pnpm typecheck`, `pnpm build`, `pnpm check:boundaries`, `pnpm test:e2e`. Sem registry: comandos Node descritos no README. Não afrouxe verificações para fazê-las passar.
+Leia a instrução do seu papel em `.agents/` e apenas a skill correspondente em `.agents/skills/`; consulte o mapa `docs/context.md` e as referências necessárias. As skills são procedimentos sob demanda, não novas autoridades. A skill transversal [spec-validation](.agents/skills/spec-validation/SKILL.md) é acionada apenas quando houver pedido de auditoria de uma Change e sua execução; não faz parte do contexto padrão nem é etapa obrigatória. É somente leitura e não substitui a aceitação por Specs ou a autoridade humana. Todos os três podem ler qualquer artefato pertinente. A pasta `docs/` é compartilhada; a autoridade decorre do conteúdo e do responsável, não do caminho. Identifique o responsável de cada artefato novo no próprio documento e, quando necessário, no mapa de contexto. Não edite artefatos ou seções de outro papel sem sua autorização; encaminhe propostas por Comunicação. O mapa `docs/context.md` é mantido por Context e referencia os artefatos dos três papéis. Autoridade humana e autorizações de segurança prevalecem.
 
-## Skills locais (carregar quando úteis)
-- `.agents/skills/product-context/SKILL.md`: intenção, features e autoridade.
-- `.agents/skills/change-execution/SKILL.md`: delta, execução e convergência.
-- `.agents/skills/module-design/SKILL.md`: fronteiras e contratos.
-- `.agents/skills/verification-observability/SKILL.md`: VR/OR, oráculos e sinais.
-- `.agents/skills/ui-development/SKILL.md`: App e Human Infrastructure.
+## Change compartilhada
 
-## UI compartilhada e contexto de trabalho
+- Uma Change representa uma transformação delimitada. O arquivo em `docs/changes/<slug>.md` amadurece por contribuições independentes. Pode começar por Product, Context ou Specs; não preencha seções vazias com conjecturas.
+- Cada principal escreve exclusivamente sua seção semântica; todos podem acrescentar entradas identificadas em Comunicação. O cabeçalho identifica a mudança e é estável; alterações de identidade/escopo material exigem acordo registrado. Ninguém sobrescreve a seção de outro papel: proponha por consulta. Correções mecânicas entre seções exigem autorização explícita do responsável.
+- Artefatos duráveis são referenciados, não copiados. Separe observado, hipótese, proposta, decisão autorizada e evidência. Código revela implementação; testes e sinais demonstram aspectos da execução; documentos representam intenção, decisões ou conhecimento conforme sua natureza.
+- Partes independentes podem amadurecer simultaneamente. Uma questão em aberto bloqueia somente trabalho dependente. Nenhuma aprovação ritual de todos os papéis é necessária. Escalone ambiguidades materiais, segurança, dados críticos, contratos públicos, custos e efeitos externos.
 
-A UI canônica está em `../packages/ui`, um repositório Git independente. Abra o workspace multi-root correspondente em `../workspaces/` e leia `../packages/ui/AGENTS.md` antes de modificá-la. Use acesso de escrita explícito ao diretório compartilhado quando o sandbox da ferramenta exigir; o workspace visual não altera permissões. Inspecione o estado Git de ambos os repositórios e registre alterações separadamente. Consulte `../packages/ui/docs/ecosystem-local.md` para o estado atual da integração e limitações.
+## Distribuição dos artefatos
+
+A Change é a unidade padrão de trabalho. Product mantém intenção durável em `docs/product.md` e documentos temáticos quando necessários. Context mantém o mapa, design, arquitetura e conhecimento sistêmico. Specs mantém obrigações, tarefas, progresso e evidências na seção Specs da Change; extraia somente quando identidade, volume ou revisão independente justificarem, para `docs/changes/<slug>/<artefato>.md` (por exemplo, modelo de estados, matriz de verificação ou relatório). Identifique Specs como responsável e referencie o arquivo na Change. Não crie uma spec ou tarefa separada por padrão. Documentos vigentes descrevem o sistema atual; Changes concluídas preservam histórico.
+
+## Colaboração assíncrona e revisão
+
+Uma consulta contém ID local, autor, destinatário, questão, referência/seção, impacto e decisão necessária. Anexe respostas identificadas ao mesmo ID; não edite a mensagem de outro autor. O dono da seção afetada incorpora a decisão autorizada em sua seção, referencia o ID e registra a resolução. Se envolver mais de uma seção, cada dono reconcilia a sua. Uma consulta respondida não está resolvida enquanto as dependências relevantes não forem reconciliadas. Não duplique a decisão integral em cada seção: referencie a fonte primária.
+
+Antes de editar, leia a versão atual e aplique um patch localizado; preserve contribuições de outros agentes. Use revisão Git (ou equivalente), branches/merge ou compare-and-swap conforme disponível. Se houver conflito, releia e reconcilie; nunca use last-write-wins para decisões. Alteração material posterior a uma delegação invalida expectativas afetadas até Specs reavaliar; preserve resultados anteriores como históricos, não como prova do novo contrato. Não há lock ou sincronização implementada neste MVP.
+
+## Delegação subordinada
+
+Specs orquestra; no MVP, as alterações de implementação são delegadas ao Executor temporário. Use o mesmo Executor em modo implementação ou, em instância separada quando necessária, modo avaliação. Somente os três papéis principais, dentro de suas responsabilidades, podem alterar artefatos de engenharia compartilhados: `docs/` (inclusive Changes e expansões técnicas), `AGENTS.md`, `.agents/`. Mudanças no contrato compartilhado ou nas definições/skills requerem autorização apropriada. Executores e avaliadores temporários têm leitura nesses caminhos; não alteram seus conteúdos, nem indiretamente por scripts ou patches aplicados por conta própria. Podem propor alterações e retornar resultados à Specs. Em execução, recebem autorização delimitada para alterar código, testes e outros arquivos técnicos explicitamente permitidos; avaliadores leem e executam verificações autorizadas, sem alterar implementação ou oráculos por padrão. Saídas brutas podem ser retornadas por mensagem, log ou área técnica isolada autorizada fora dos artefatos compartilhados. Specs registra os resultados na Change e encaminha conhecimento a Context/Product, que atualizam seus próprios artefatos.
+
+A política é declarativa: configure permissões de filesystem/workspace e ferramentas para torná-la efetiva. Não confie só em prompts para proteger arquivos. Se a ferramenta não consegue impor isolamento, declare essa limitação e revise o diff antes de integrar; não alegue proteção garantida. Segredos, operações destrutivas e efeitos externos exigem autorização adequada.
+
+## Suficiência e evidência
+
+Specs estabelece obrigações e oráculos antes de delegar a implementação correspondente, considerando comportamento, qualidade, estados, exceções, verificação e observabilidade. A profundidade é proporcional; omissões materiais são justificadas. Specs orquestra, coordena dependências, avalia o efeito integrado e registra evidências reais, condições e lacunas. Testes determinísticos, análise de requisitos, screenshots e telemetria são meios de avaliação conforme pertinência; avaliadores temporários independentes são opcionais. Não enfraqueça critérios para aprovar implementação. Diferencie implementação, verificação, integração e disponibilidade. Context reconcilia conhecimento durável; Product atualiza significado/capacidade quando pertinente. Não declare fatos sem suporte.
