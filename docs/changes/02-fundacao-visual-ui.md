@@ -1,8 +1,8 @@
 # Change — Fundação visual, temas e componentes de UI
 
-Identidade: `08-fundacao-visual-ui`
+Identidade: `02-fundacao-visual-ui`
 
-Origem: solicitação do responsável para criar a Change 08, abrangendo configuração básica de UI, modo escuro, organização de componentes próprios em `packages/ui` e planejamento visual futuro.
+Origem: solicitação do responsável para criar a Change 02, abrangendo configuração básica de UI, modo escuro, organização de componentes próprios em `packages/ui` e planejamento visual futuro.
 
 A [seção Specs](#specs--realização-specs) registra a situação técnica e as evidências.
 
