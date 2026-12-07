@@ -42,6 +42,20 @@ h1 em { color: var(--primary); font-style: normal; }
 select { width: 100%; min-height: var(--control-height); background: var(--card); color: var(--foreground); border: 1px solid var(--input); border-radius: var(--control-radius); padding: 0 10px; }
 .setting-section .field-error { color: var(--error-text); }
 .save-status { border-top: 1px solid var(--border); padding-top: 18px; font-size: 12px; color: var(--muted-foreground); }
+.studio-page { max-width: 1050px; }
+.studio-page h1 { font-size: clamp(36px, 4vw, 52px); }
+.studio-layout { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 32px; }
+.studio-list { border-top: 1px solid var(--border); padding-top: 18px; min-width: 0; }
+.studio-list-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+.studio-list h2 { font-size: 16px; }
+.studio-list p, .studio-placeholder { color: var(--muted-foreground); font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+.studio-list ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.studio-piece { width: 100%; text-align: left; overflow-wrap: anywhere; padding: 10px; border: 0; border-radius: 6px; background: transparent; color: var(--foreground); cursor: pointer; }
+.studio-piece:hover, .studio-piece[aria-current] { background: var(--sidebar-accent); }
+.studio-editor { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.studio-editor label { font-size: 13px; font-weight: 650; }
+.studio-editor textarea { width: 100%; resize: vertical; }
+.studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--muted-foreground); }
 .notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 8px; padding: 14px; max-width: 850px; margin-bottom: 28px; font-size: 13px; }
 .notice.error { background: var(--error-surface); color: var(--error-text); }
 [data-density='compact'] { --control-height: 2.15rem; --control-height-sm: 1.9rem; --control-height-lg: 2.4rem; }
@@ -55,6 +69,7 @@ select { width: 100%; min-height: var(--control-height); background: var(--card)
   .topbar-end { display: none; }
   .main-content { padding: 38px 22px; }
   .setting-section { grid-template-columns: 1fr; gap: 16px; }
+  .studio-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .welcome { padding-top: 40px; }
   .welcome-rule { margin-top: 70px; }
 }
