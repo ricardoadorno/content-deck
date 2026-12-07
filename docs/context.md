@@ -1,6 +1,6 @@
 # Context — mapa do Content Deck
 
-Responsável: Context. Projeto pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A árvore de trabalho verificada contém o app React com Workspace, Configurações e Studio em `apps/content-deck` e o shell compartilhado em `packages/ui`. Library e Lab seguem como direções futuras. A [Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências) registra a integração visual local e os limites de verificação.
+Responsável: Context. Projeto pessoal DeckJam para investigação e criação, em fundação técnica/MVP. O app React em `apps/content-deck` contém Workspace, Configurações e Studio e usa o shell de `packages/ui`. Library e Lab seguem como direções futuras. Consulte a [fundação visual](changes/02-fundacao-visual-ui.md), a [jornada do Studio](changes/03-studio-editor-navegacao.md) e o [ajuste de rotas e tema](changes/04-roteamento-tema.md).
 
 ## Onde buscar
 | Pergunta | Fonte primária | Responsável |

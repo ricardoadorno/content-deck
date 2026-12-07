@@ -49,7 +49,7 @@ A ordem indica prioridades/dependências candidatas, não pipeline nem autoriza�
 | 01 Library | Capturar, classificar, recuperar | [Library](changes/02-library.md), [Classificação e busca](changes/03-classification-search.md) |
 | 02 Repertoire | Organizar materiais | [Collections](changes/04-collections.md) |
 | 03 Investigation | Explorar perguntas, alternativas, decisões | [Lab](changes/05-lab.md) |
-| 04 Creation / 05 Provenance | Produzir e recuperar origens | [Studio e proveniência](changes/06-studio-provenance.md) |
+| 04 Creation / 05 Provenance | Produzir e recuperar origens | [Studio: navegação, edição e organização](changes/03-studio-editor-navegacao.md). Proveniência segue como direção futura. |
 | 06 Consolidation | Integridade, recuperação e utilidade | [Backup e restauração](changes/07-data-recovery.md) |
 
 Histórias US-01–20 do brief estão distribuídas nas seções Product das Changes pertinentes, sem criar arquivos separados. A Change de UI é uma sugestão técnica adicional motivada pela escolha explícita de biblioteca. Não considerar itens concluídos sem evidência.

@@ -7,6 +7,7 @@ Responsável: Context. Referência inicial: brief de produto e engenharia. Stack
 |---|---|
 | TypeScript | Linguagem e contratos |
 | React | Interface e composição |
+| TanStack Router | Rotas tipadas, parâmetros de URL e histórico do aplicativo |
 | Vite | Desenvolvimento e build |
 | `@deckjam/ui` | Biblioteca visual adotada, com origem Git registrada na [Change 01](changes/01-deckjam-ui.md) |
 | CSS / Design Tokens | Estilização e temas, compatíveis com a biblioteca adotada |
@@ -56,7 +57,9 @@ Uma tela pode ler dados de várias autoridades para apresentar uma visão compos
 
 O workspace contém `apps/content-deck/src/main.tsx`, módulos `settings` e `studio`, `style.css`, testes unitários de preferências e E2E de Foundation e Studio. O app declara o pacote privado `@content-deck/ui` como `workspace:*` e importa `WorkspaceShell` pela entrada pública e seu CSS por `@content-deck/ui/styles.css`. O pacote exporta TSX e CSS fonte e declara React 19 como peer. O app e o pacote local consomem `@deckjam/ui` pela API pública. Nos dois importers, a origem Git declarada aponta a `main` e o lockfile resolve o commit `c86fc5e6fee9ca073ad708c8430967e26a1c12bb`. O app importa os estilos de `@deckjam/ui` e Vite usa `@tailwindcss/vite` 4.3.5. [Change 08](changes/08-fundacao-visual-ui.md).
 
-`WorkspaceShell` cuida da composição, do estado de abertura da navegação e do foco. O app fornece as áreas, controla a área atual e mantém o Studio montado ao alternar de área. O tema efetivo deriva da escolha salva ou em sessão e, em modo sistema, da preferência do dispositivo. O app aplica a classe `dark` e o atributo `data-density` na raiz. Os seletores nativos seguem o `color-scheme` do tema. Settings mantém a autoridade sobre preferências e Studio mantém a autoridade sobre peças persistidas e as operações de edição do rascunho. [Change 08](changes/08-fundacao-visual-ui.md) e [Change Studio](changes/06-studio-provenance.md).
+`WorkspaceShell` cuida da composição, do estado de abertura da navegação e do foco. O app fornece as áreas, controla a área atual e mantém o Studio montado ao alternar de área. O tema efetivo deriva da escolha salva ou em sessão e, em modo sistema, da preferência do dispositivo. O app aplica a classe `dark` e o atributo `data-density` na raiz. Os seletores nativos seguem o `color-scheme` do tema. Settings mantém a autoridade sobre preferências e Studio mantém a autoridade sobre peças, classificação e filtros das tabelas. [Fundação visual](changes/02-fundacao-visual-ui.md) e [Change Studio](changes/03-studio-editor-navegacao.md).
+
+O TanStack Router resolve Workspace em `/`, Configurações em `/settings`, tabelas em `/studio` e editor em `/studio/$artifactId`. A URL identifica a peça e o Studio a resolve no acervo local. A preferência de tema usada pelo botão do cabeçalho vem de Settings, assim como a escolha em Configurações. A hospedagem precisa servir o HTML do aplicativo para requisições diretas a essas rotas. [Change 04](changes/04-roteamento-tema.md).
 
 ## Autoridades
 
@@ -75,6 +78,8 @@ Distinguir estado de UI, estado de operação e estado durável; explicitar quem
 O armazenamento do navegador tem limites de disponibilidade e pode ser limpo ou ficar inacessível. Ausência de dados não equivale a erro de leitura; recuperação e backup requerem desenho próprio. O sistema não promete sincronização ou recuperação entre dispositivos no MVP. Conteúdo privado não deve aparecer em logs ou ser enviado para serviços externos por padrão.
 
 **Preferências.** Settings mantém nome, escolha de tema e densidade em um registro no `localStorage` do navegador. Em falha de escrita, o app mantém o valor em uso na sessão, sinaliza a falha e oferece nova tentativa. Se a aplicação for recarregada antes de uma gravação bem-sucedida, a leitura recupera o último valor salvo. Uma falha de leitura bloqueia operações de gravação até uma leitura bem-sucedida. A restauração redefine apenas esse registro. Peças persistidas pelo Studio usam IndexedDB. [Foundation](changes/00-foundation.md) e [Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências).
+
+**Studio.** A versão 2 do banco IndexedDB existente mantém a store de peças e acrescenta catálogo de classificação e configurações das tabelas. Registros do formato original ganham estado Rascunho e tags vazias na leitura, mantendo texto, ID e revisão. A gravação combina comparação de revisão e escrita na mesma transação. O editor ProseMirror mantém corpo formatado em um documento versionado e o Studio guarda sua projeção em texto para busca. A interface mantém a edição e a última versão confirmada separadas e avisa quando ocorre conflito. [Change 03](changes/03-studio-editor-navegacao.md).
 
 ## Verificação, observabilidade e evolução
 

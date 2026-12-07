@@ -47,6 +47,14 @@ As setas indicam relações de uso possíveis, não dependências de código nem
 
 Tipos e campos, alteração de tipo e política de exclusão com vínculos continuam pendentes em Product. A relação entre Library, coleções e produções não define, por si, cascata, snapshots ou autoridade de escrita. A preservação de rascunhos e a repetição após falha dependem de especificação.
 
+## Studio: criar, escrever, classificar e retomar
+
+1. Abrir o Studio e criar uma peça. A página de edição abre com título vazio e o Studio tenta gravar a peça em Rascunho.
+2. Escrever título e corpo ou classificar a peça. A edição é gravada automaticamente. Quando a gravação falha, o texto fica disponível na sessão. O Studio oferece nova tentativa em falhas transitórias e cópia do texto em conflito.
+3. Voltar às tabelas e aplicar filtros por texto, estado e tags. Salvar uma combinação afeta apenas a tabela em uso. Em nova sessão, o Studio recupera as combinações salvas e a última versão confirmada de cada peça.
+
+Escopo e evidências da jornada local na [Change 03](changes/03-studio-editor-navegacao.md).
+
 ## Uso do repertório e origem: direção do MVP
 
 A pessoa pode selecionar referências em Library para uma investigação em Lab, registrar perguntas, alternativas e decisões, e usar material selecionado ao compor uma peça textual em Studio. A peça pode ser consultada junto às suas origens por Creative Trace. A investigação não é etapa obrigatória para criar uma peça, e a seleção não implica automaticamente cópia, sincronização ou vínculo permanente.

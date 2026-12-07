@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createRootRoute, createRoute, createRouter, RouterProvider, useNavigate } from '@tanstack/react-router'
 import { WorkspaceShell } from '@content-deck/ui'
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@deckjam/ui'
 import { Alert, AlertDescription } from '@deckjam/ui/components/alert'
@@ -18,7 +19,13 @@ function App() {
   const settings = useRef(createPreferences(() => window.localStorage)).current
   const [state, setState] = useState(() => settings.read())
   const [name, setName] = useState(state.preferences.name)
-  const [area, setArea] = useState<keyof typeof areas>('workspace')
+  const navigate = useNavigate()
+  const currentArtifactId = artifactRoute.useParams({ shouldThrow: false })?.artifactId
+  const atStudio = !!studioRoute.useMatch({ shouldThrow: false }) || currentArtifactId !== undefined
+  const atSettings = !!settingsRoute.useMatch({ shouldThrow: false })
+  const atWorkspace = !!workspaceRoute.useMatch({ shouldThrow: false })
+  const area = atStudio ? 'studio' : atSettings ? 'settings' : atWorkspace ? 'workspace' : 'not-found'
+  const studioSession = useRef<string | undefined>(undefined)
   const [restoreOpen, setRestoreOpen] = useState(false)
   const [nameError, setNameError] = useState('')
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -66,15 +73,37 @@ function App() {
     setRestoreOpen(false)
   }
 
+  function openArtifact(artifactId: string) {
+    return navigate({ to: '/studio/$artifactId', params: { artifactId } })
+  }
+
+  function selectArea(next: keyof typeof areas | 'not-found') {
+    if (next === area || next === 'not-found') return
+    if (next === 'studio') {
+      const artifactId = studioSession.current
+      if (artifactId !== undefined) void openArtifact(artifactId)
+      else void navigate({ to: '/studio' })
+    } else {
+      void navigate({ to: next === 'settings' ? '/settings' : '/' })
+    }
+  }
+
   const locked = state.status === 'read-error'
 
   return (
     <WorkspaceShell
       workspaceName={preferences.name}
-      areaLabel={areas[area].label}
+      areaLabel={area === 'not-found' ? 'Content Deck' : areas[area].label}
       areas={Object.values(areas)}
       currentArea={area}
-      onSelectArea={setArea}
+      onSelectArea={selectArea}
+      headerActions={
+        <Button type="button" variant={theme === 'dark' ? 'secondary' : 'outline'} size="sm"
+          aria-pressed={theme === 'dark'} disabled={locked}
+          onClick={() => setState(settings.save({ ...preferences, theme: theme === 'dark' ? 'light' : 'dark' }))}>
+          Modo escuro
+        </Button>
+      }
     >
       {state.status === 'read-error' && (
         <Alert variant="destructive" className="operation-alert">
@@ -92,7 +121,7 @@ function App() {
         <section className="welcome">
           <h1>Um lugar para <em>suas ideias.</em></h1>
           <p className="surface-intro">Bem-vindo ao {preferences.name}. Um espaço para explorar, organizar e dar forma ao que chama sua atenção.</p>
-          <Button variant="outline" onClick={() => setArea('settings')}>Personalizar workspace</Button>
+          <Button variant="outline" onClick={() => selectArea('settings')}>Personalizar workspace</Button>
         </section>
       )}
       {area === 'settings' && (
@@ -182,9 +211,34 @@ function App() {
           </div>
         </section>
       )}
-      <div hidden={area !== 'studio'}><Studio /></div>
+      {area === 'not-found' && (
+        <section className="welcome">
+          <h1>Página não encontrada</h1>
+          <Button variant="outline" onClick={() => selectArea('workspace')}>Voltar ao Workspace</Button>
+        </section>
+      )}
+      <div hidden={!atStudio}>
+        <Studio active={atStudio} artifactId={currentArtifactId}
+          onOpen={openArtifact} onReturn={() => navigate({ to: '/studio' })}
+          onSessionChange={artifactId => { studioSession.current = artifactId }} />
+      </div>
     </WorkspaceShell>
   )
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const rootRoute = createRootRoute({ component: App })
+const workspaceRoute = createRoute({ getParentRoute: () => rootRoute, path: '/' })
+const settingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings' })
+const studioRoute = createRoute({ getParentRoute: () => rootRoute, path: '/studio' })
+const artifactRoute = createRoute({ getParentRoute: () => rootRoute, path: '/studio/$artifactId' })
+const notFoundRoute = createRoute({ getParentRoute: () => rootRoute, path: '$' })
+const routeTree = rootRoute.addChildren([workspaceRoute, settingsRoute, studioRoute, artifactRoute, notFoundRoute])
+const router = createRouter({ routeTree })
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
+
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)

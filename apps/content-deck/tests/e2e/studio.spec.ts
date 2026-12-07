@@ -1,323 +1,561 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-test('creates separate pieces, resumes saved content, and preserves an in-session draft across navigation', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await expect(page.getByText('Nenhuma peça salva ainda.')).toBeVisible()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Primeira')
-  await page.getByLabel('Conteúdo').fill('Texto inicial')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await page.getByLabel('Conteúdo').fill('Texto atualizado')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Segunda')
-  await page.getByLabel('Conteúdo').fill('Outro texto')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Primeira', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Texto atualizado')
-  await page.getByRole('button', { name: 'Segunda', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Outro texto')
-  await expect(page.getByText('Nenhuma origem associada.')).toBeVisible()
-  await page.getByLabel('Conteúdo').fill('Rascunho em sessão')
-  await page.getByRole('button', { name: 'Configurações', exact: true }).click()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Rascunho em sessão')
-  page.once('dialog', dialog => dialog.dismiss())
-  await page.getByRole('button', { name: 'Primeira', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Rascunho em sessão')
-  page.once('dialog', dialog => dialog.accept())
-  const firstPiece = page.getByRole('button', { name: 'Primeira', exact: true })
-  await firstPiece.click()
-  await expect(firstPiece).toHaveAttribute('aria-current', 'true')
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Texto atualizado')
-})
+const DB_NAME = 'content-deck.studio.v1'
+const originFixture = '/__studio-fixture__'
+const legacy = { id: 'legacy', title: 'Peça antiga', content: '  # Literal\n\n*texto*\n- item  \n', revision: 7 }
+const exact = (name: string) => ({ name, exact: true })
+const button = (page: Page, name: string) => page.getByRole('button', exact(name))
+const title = (page: Page) => page.getByRole('textbox', exact('Título'))
+const body = (page: Page) => page.getByRole('textbox', exact('Conteúdo'))
+const saving = (page: Page) => page.getByRole('region', exact('Área de escrita')).getByRole('status').first()
+const region = (page: Page, name: string) => page.getByRole('region', exact(name))
+const allPieces = (page: Page) => page.getByRole('table', exact('Todas as peças'))
+const piece = (page: Page, name: string) => allPieces(page).getByRole('button', exact(name))
 
-test('save failure retains draft and persisted version, then allows retry', async ({ page }) => {
+type StoredPiece = {
+  id: string
+  title: string
+  content: string
+  revision: number
+  stateId?: string
+  tagIds?: string[]
+  updatedAt?: number
+}
+
+async function loadStudio(page: Page) {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Falha')
-  await page.getByLabel('Conteúdo').fill('Salvo')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await page.evaluate(() => {
+  await button(page, 'Studio').click()
+}
+
+async function expectSaved(page: Page) {
+  await expect(saving(page)).toHaveText('Salvo')
+}
+
+async function startPiece(page: Page, name?: string) {
+  await button(page, 'Nova peça').click()
+  if (name) await title(page).fill(name)
+}
+
+async function readStore<T>(page: Page, store: string, key?: string): Promise<T> {
+  return page.evaluate(async ({ name, store, key }) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open(name)
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    try {
+      return await new Promise<T>((resolve, reject) => {
+        const records = db.transaction(store).objectStore(store)
+        const request = key === undefined ? records.getAll() : records.get(key)
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+    } finally {
+      db.close()
+    }
+  }, { name: DB_NAME, store, key })
+}
+
+function readPieces(page: Page) {
+  return readStore<StoredPiece[]>(page, 'artifacts')
+}
+
+function readStoredFilter(page: Page, view: string) {
+  return readStore(page, 'studio-settings', 'view:' + view)
+}
+
+async function seedLegacy(page: Page, records: unknown[], holdOpen = false) {
+  await page.route('**' + originFixture, route => route.fulfill({ contentType: 'text/html', body: '<title>Studio fixture</title>' }))
+  await page.goto(originFixture)
+  await page.evaluate(async ({ name, records, holdOpen }) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open(name, 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('artifacts', { keyPath: 'id' })
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('artifacts', 'readwrite')
+      for (const item of records) tx.objectStore('artifacts').put(item)
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+    if (holdOpen) Object.assign(window, { heldStudioDatabase: db })
+    else db.close()
+  }, { name: DB_NAME, records, holdOpen })
+}
+
+async function blockWrites(page: Page, target: 'artifacts' | 'studio-settings') {
+  await page.evaluate(target => {
     const original = IDBDatabase.prototype.transaction
-    ;(window as any).studioTransaction = original
+    Object.assign(window, { restoreStudioWrites: () => { IDBDatabase.prototype.transaction = original } })
     IDBDatabase.prototype.transaction = function (stores, mode, options) {
-      if (mode === 'readwrite') throw new Error('blocked')
+      const list = typeof stores === 'string' ? [stores] : Array.from(stores)
+      if (mode === 'readwrite' && list.includes(target) && (target !== 'studio-settings' || !list.includes('artifacts'))) {
+        throw new DOMException('Injected write failure', 'QuotaExceededError')
+      }
       return original.call(this, stores, mode, options)
     }
+  }, target)
+}
+
+async function restoreWrites(page: Page) {
+  await page.evaluate(() => (window as typeof window & { restoreStudioWrites: () => void }).restoreStudioWrites())
+}
+
+async function configureOption(page: Page, kind: 'estado' | 'tag', name: string, rename?: string) {
+  const action = (rename ? 'Renomear ' : 'Criar ') + kind
+  await button(page, action).click()
+  const dialog = page.getByRole('dialog', exact(action))
+  if (rename) await dialog.getByRole('button', exact(rename)).click()
+  await dialog.getByRole('textbox', exact(kind === 'tag' ? 'Nome da tag' : 'Nome do estado')).fill(name)
+  await dialog.getByRole('button', exact('Salvar ' + kind)).click()
+  await expect(dialog).toBeHidden()
+}
+
+test('saves a blank draft immediately and restores both pieces from durable data', async ({ page }) => {
+  await loadStudio(page)
+  await expect(region(page, 'Todas as peças').getByText('Nenhuma peça salva ainda.')).toBeVisible()
+  await startPiece(page)
+  await expectSaved(page)
+  expect(await readPieces(page)).toEqual([
+    expect.objectContaining({ id: expect.any(String), title: '', content: '', stateId: 'draft', tagIds: [] }),
+  ])
+  const [blank] = await readPieces(page)
+  await expect(button(page, 'Salvar peça')).toHaveCount(0)
+
+  await page.reload()
+  await expect(title(page)).toHaveValue('')
+  await expect(body(page)).toHaveText('')
+  await button(page, 'Voltar ao Studio').click()
+  await piece(page, 'Sem título').click()
+  await expect(title(page)).toHaveValue('')
+  await title(page).fill('Primeira')
+  await body(page).fill('Conteúdo confirmado')
+  await expectSaved(page)
+  await button(page, 'Configurações').click()
+  await button(page, 'Studio').click()
+  await expect(body(page)).toHaveText('Conteúdo confirmado')
+  await button(page, 'Voltar ao Studio').click()
+
+  await startPiece(page, 'Segunda')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+  await expect(piece(page, 'Primeira')).toBeVisible()
+  await expect(piece(page, 'Segunda')).toBeVisible()
+  expect(await readPieces(page)).toEqual(expect.arrayContaining([
+    expect.objectContaining({ id: blank.id, title: 'Primeira', content: 'Conteúdo confirmado' }),
+    expect.objectContaining({ title: 'Segunda', content: '' }),
+  ]))
+  expect(await readPieces(page)).toHaveLength(2)
+})
+
+test('reuses the failed creation and preserves the last commit on later failure', async ({ page }) => {
+  await loadStudio(page)
+  await expect(button(page, 'Nova peça')).toBeEnabled()
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.add
+    Object.assign(window, { restoreStudioWrites: () => { IDBObjectStore.prototype.add = original } })
+    IDBObjectStore.prototype.add = function (value, key) {
+      if (this.name === 'artifacts') {
+        Object.assign(window, { failedStudioId: (value as { id: string }).id })
+        throw new DOMException('Injected creation failure', 'QuotaExceededError')
+      }
+      return original.call(this, value, key)
+    }
   })
-  await page.getByLabel('Conteúdo').fill('Em sessão')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
+  await startPiece(page, 'Falha')
+  await body(page).fill('Rascunho na sessão')
+  await expect(page.getByRole('alert')).toContainText('Não foi possível criar a peça')
+  await expect(saving(page)).not.toHaveText('Salvo')
+  expect(await readPieces(page)).toEqual([])
+
+  await page.evaluate(() => window.addEventListener('beforeunload', event => {
+    Object.assign(window, { studioLeaveWasGuarded: event.defaultPrevented })
+  }, { once: true }))
+  expect(await page.evaluate(() => {
+    window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+    return (window as typeof window & { studioLeaveWasGuarded?: boolean }).studioLeaveWasGuarded
+  })).toBe(true)
+
+  page.once('dialog', dialog => dialog.dismiss())
+  await button(page, 'Voltar ao Studio').click()
+  await expect(body(page)).toHaveText('Rascunho na sessão')
+  await button(page, 'Configurações').click()
+  await button(page, 'Studio').click()
+  await expect(body(page)).toHaveText('Rascunho na sessão')
+  const failedId = await page.evaluate(() => (window as typeof window & { failedStudioId: string }).failedStudioId)
+  expect(failedId).toEqual(expect.any(String))
+  await restoreWrites(page)
+  await button(page, 'Tentar salvar novamente').click()
+  await expectSaved(page)
+  const [confirmed] = await readPieces(page)
+  expect(confirmed).toMatchObject({ id: failedId, title: 'Falha', content: 'Rascunho na sessão' })
+  expect(await readPieces(page)).toHaveLength(1)
+
+  await blockWrites(page, 'artifacts')
+  await body(page).fill('Ainda pendente')
   await expect(page.getByRole('alert')).toContainText('Não foi possível salvar')
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Em sessão')
-  await expect(page.getByRole('status')).toHaveText('Alterações não salvas.')
-  await page.evaluate(() => { IDBDatabase.prototype.transaction = (window as any).studioTransaction })
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
+  expect(await readPieces(page)).toEqual([confirmed])
+  await expect(body(page)).toHaveText('Ainda pendente')
+  page.once('dialog', dialog => dialog.accept())
   await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Falha', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Em sessão')
+  await expect(title(page)).toHaveValue('Falha')
+  await expect(body(page)).toHaveText('Rascunho na sessão')
 })
 
-test('conflicting edits in another tab preserve the draft and do not overwrite newer content', async ({ page, context }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Compartilhada')
-  await page.getByLabel('Conteúdo').fill('Original')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
+test('an older write confirmation never marks newer text as saved or discards it on return', async ({ page }) => {
+  await loadStudio(page)
+  await startPiece(page, 'Sequência')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+  await piece(page, 'Sequência').click()
+  await page.evaluate(() => {
+    const original = IDBDatabase.prototype.transaction
+    const awaiting: (() => void)[] = []
+    Object.assign(window, { studioCompletions: awaiting })
+    IDBDatabase.prototype.transaction = function (stores, mode, options) {
+      const tx = original.call(this, stores, mode, options)
+      if (mode !== 'readwrite') return tx
+      Object.defineProperty(tx, 'oncomplete', {
+        set(callback: IDBTransaction['oncomplete']) {
+          tx.addEventListener('complete', event => awaiting.push(() => callback?.call(tx, event)), { once: true })
+        },
+      })
+      return tx
+    }
+  })
+  const pending = () => page.evaluate(() => (window as typeof window & { studioCompletions: unknown[] }).studioCompletions.length)
+  const release = () => page.evaluate(() => (window as typeof window & { studioCompletions: (() => void)[] }).studioCompletions.shift()?.())
+  await body(page).fill('Versão A')
+  await expect.poll(pending).toBe(1)
+  await body(page).fill('Versão B mais recente')
+  expect((await readPieces(page))[0].content).toBe('Versão A')
+  await expect(saving(page)).toHaveText('Salvando…')
+  await button(page, 'Voltar ao Studio').click()
+  await expect(body(page)).toHaveText('Versão B mais recente')
+  await release()
+  await expect.poll(pending).toBe(1)
+  expect((await readPieces(page))[0].content).toBe('Versão B mais recente')
+  await expect(saving(page)).not.toHaveText('Salvo')
+  await release()
+  await expect(piece(page, 'Sequência')).toBeFocused()
+  await piece(page, 'Sequência').click()
+  await expect(body(page)).toHaveText('Versão B mais recente')
+  await expectSaved(page)
+})
+
+test('conflict preserves both versions and offers the conflicting text for copying', async ({ context, page }) => {
+  await loadStudio(page)
+  await startPiece(page, 'Compartilhada')
+  await body(page).fill('Versão comum')
+  await expectSaved(page)
+
   const second = await context.newPage()
-  await second.goto('/')
-  await second.getByRole('button', { name: 'Studio', exact: true }).click()
-  await second.getByRole('button', { name: 'Compartilhada', exact: true }).click()
-  await page.getByLabel('Conteúdo').fill('Primeira aba')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await second.getByLabel('Conteúdo').fill('Segunda aba')
-  await second.getByRole('button', { name: 'Salvar peça' }).click()
+  await loadStudio(second)
+  await piece(second, 'Compartilhada').click()
+  await body(page).fill('Conteúdo da primeira aba')
+  await expectSaved(page)
+  await body(second).fill('Conteúdo da segunda aba')
   await expect(second.getByRole('alert')).toContainText('alterada em outra aba')
-  await expect(second.getByLabel('Conteúdo')).toHaveValue('Segunda aba')
-  await second.getByRole('button', { name: 'Atualizar lista' }).click()
-  await expect(second.getByRole('button', { name: 'Atualizar lista' })).toBeEnabled()
-  await expect(second.getByLabel('Conteúdo')).toHaveValue('Segunda aba')
+  await expect(body(second)).toHaveText('Conteúdo da segunda aba')
+  await expect(button(second, 'Tentar salvar novamente')).toHaveCount(0)
+  expect((await readPieces(second))[0].content).toBe('Conteúdo da primeira aba')
+
+  await second.evaluate(() => Object.defineProperty(navigator.clipboard, 'writeText', {
+    value: () => Promise.reject(new DOMException('Clipboard unavailable', 'NotAllowedError')),
+  }))
+  await button(second, 'Copiar texto').click()
+  const copy = second.getByRole('textbox', exact('Texto para copiar'))
+  await expect(copy).toHaveValue('Conteúdo da segunda aba')
+  await expect(copy).toBeFocused()
+  expect(await copy.evaluate((element: HTMLTextAreaElement) => [element.selectionStart, element.selectionEnd]))
+    .toEqual([0, 'Conteúdo da segunda aba'.length])
+
   second.once('dialog', dialog => dialog.accept())
-  await second.getByRole('button', { name: 'Compartilhada', exact: true }).click()
-  await expect(second.getByLabel('Conteúdo')).toHaveValue('Primeira aba')
-  await expect(second.getByRole('alert')).toBeHidden()
-  await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Compartilhada', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Primeira aba')
+  await button(second, 'Voltar ao Studio').click()
+  await piece(second, 'Compartilhada').click()
+  await expect(body(second)).toHaveText('Conteúdo da primeira aba')
 })
 
-test('studio works by keyboard on a narrow screen', async ({ page }) => {
+test('upgrade waits for older connections and retains exact literal bytes and identity', async ({ context, page }) => {
+  await seedLegacy(page, [legacy], true)
+  const upgraded = await context.newPage()
+  await loadStudio(upgraded)
+  await expect(upgraded.getByRole('alert').filter({ hasText: 'Não foi possível ler as peças' })).toBeVisible()
+  await expect(button(upgraded, 'Nova peça')).toBeDisabled()
+  expect(await page.evaluate(() => new Promise<StoredPiece[]>((resolve, reject) => {
+    const db = (window as typeof window & { heldStudioDatabase: IDBDatabase }).heldStudioDatabase
+    const request = db.transaction('artifacts').objectStore('artifacts').getAll()
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  }))).toEqual([legacy])
+  await page.evaluate(() => (window as typeof window & { heldStudioDatabase: IDBDatabase }).heldStudioDatabase.close())
+  await button(upgraded, 'Tentar leitura novamente').click()
+  await expect(upgraded.getByRole('table', exact('Rascunhos')).getByRole('button', exact(legacy.title))).toBeVisible()
+  await expect(allPieces(upgraded).getByText('Sem data')).toBeVisible()
+  await piece(upgraded, legacy.title).click()
+  await expect(body(upgraded).locator('h1, em, li')).toHaveCount(0)
+  expect(await body(upgraded).locator('p').allTextContents()).toEqual(legacy.content.split('\n'))
+  expect(await readPieces(upgraded)).toEqual([legacy])
+
+  await title(upgraded).fill('Legado renomeado')
+  await expectSaved(upgraded)
+  expect(await readPieces(upgraded)).toEqual([
+    expect.objectContaining({ ...legacy, title: 'Legado renomeado', revision: 8, stateId: 'draft', tagIds: [] }),
+  ])
+})
+
+test('invalid data remains intact and revision limit preserves the confirmed piece', async ({ page }) => {
+  const invalid = { id: 'incorreto', content: 42 }
+  const maximum = { ...legacy, revision: Number.MAX_SAFE_INTEGER }
+  await seedLegacy(page, [invalid, maximum])
+  await loadStudio(page)
+  await expect(page.getByRole('alert').filter({ hasText: 'Não foi possível ler as peças' })).toBeVisible()
+  await expect(button(page, 'Nova peça')).toBeDisabled()
+  expect(await readPieces(page)).toEqual([invalid, maximum])
+
+  await page.evaluate(async name => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open(name)
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('artifacts', 'readwrite')
+      tx.objectStore('artifacts').delete('incorreto')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+    db.close()
+  }, DB_NAME)
+  await button(page, 'Tentar leitura novamente').click()
+  await piece(page, legacy.title).click()
+  await title(page).fill('Alteração que excede a revisão')
+  await expect(page.getByRole('alert')).toContainText('limite de revisões')
+  await expect(title(page)).toHaveValue('Alteração que excede a revisão')
+  expect(await readPieces(page)).toEqual([maximum])
+})
+
+test('untitled legacy pieces expose distinct lines and open their own content', async ({ page }) => {
+  const records = [
+    { id: 'untitled-a', title: '', content: 'Primeira nota', revision: 1 },
+    { id: 'untitled-b', title: '', content: 'Segunda nota', revision: 1 },
+  ]
+  await seedLegacy(page, records)
+  await loadStudio(page)
+  await piece(page, 'Sem título: Segunda nota').click()
+  await expect(body(page)).toHaveText('Segunda nota')
+  await button(page, 'Voltar ao Studio').click()
+  await piece(page, 'Sem título: Primeira nota').click()
+  await expect(body(page)).toHaveText('Primeira nota')
+  expect(await readPieces(page)).toEqual(records)
+})
+
+test('classification and three view filters persist independently through renaming and reload', async ({ page }) => {
+  await loadStudio(page)
+  await startPiece(page, 'Artigo principal')
+  await body(page).fill('Ação para revisão')
+  await configureOption(page, 'tag', 'Pesquisa')
+  await configureOption(page, 'tag', 'Escrita')
+  await configureOption(page, 'estado', 'Em pausa')
+  await button(page, 'Em pausa').click()
+  await button(page, 'Revisão').click()
+  await button(page, 'Pesquisa').click()
+  await button(page, 'Escrita').click()
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+
+  await startPiece(page, 'Artigo com uma tag')
+  await body(page).fill('Ação')
+  await button(page, 'Revisão').click()
+  await button(page, 'Pesquisa').click()
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+  await startPiece(page, 'Outro rascunho')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+
+  const review = region(page, 'Em revisão')
+  const drafts = region(page, 'Rascunhos')
+  const all = region(page, 'Todas as peças')
+  for (const view of [review, drafts, all]) await view.getByRole('button', exact('Mostrar filtros')).click()
+  await review.getByRole('searchbox').fill('  ACAO ')
+  await review.getByRole('button', exact('Pesquisa')).click()
+  await review.getByRole('button', exact('Escrita')).click()
+  await expect(review.getByRole('table').getByRole('button')).toHaveText(['Artigo principal'])
+  await review.getByRole('button', exact('Salvar filtros')).click()
+  await expect(review.getByText('Filtros salvos.')).toBeVisible()
+
+  await drafts.getByRole('button', exact('Limpar filtros')).click()
+  await expect(drafts.getByRole('table').getByRole('button')).toHaveCount(3)
+  await drafts.getByRole('button', exact('Restaurar filtros')).click()
+  await expect(drafts.getByRole('table').getByRole('button')).toHaveText(['Outro rascunho'])
+  await all.getByRole('searchbox').fill('Outro')
+  await all.getByRole('button', exact('Salvar filtros')).click()
+  await expect(all.getByText('Filtros salvos.')).toBeVisible()
+  await review.getByRole('table').getByRole('button', exact('Artigo principal')).click()
+  await configureOption(page, 'estado', 'Por revisar', 'Revisão')
+  await configureOption(page, 'estado', 'Em produção', 'Rascunho')
+  await configureOption(page, 'tag', 'Pesquisa geral', 'Pesquisa')
+  await button(page, 'Voltar ao Studio').click()
+
+  await page.reload()
+  await expect(review.getByRole('table').getByRole('button')).toHaveText(['Artigo principal'])
+  await expect(review.getByText('Tag: Pesquisa geral')).toBeVisible()
+  await expect(review.getByText('Estado: Por revisar')).toBeVisible()
+  await expect(drafts.getByText('Estado: Em produção')).toBeVisible()
+  await expect(all.getByRole('table').getByRole('button')).toHaveText(['Outro rascunho'])
+  await startPiece(page, 'Após renomear')
+  await expectSaved(page)
+  await expect(button(page, 'Em produção')).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('filters the complete compact table and retains the last saved combination after write failure', async ({ page }) => {
+  const records = Array.from({ length: 6 }, (_, i) => ({ ...legacy, id: String(i), title: 'Peça ' + i, content: i === 5 ? 'Única ocorrência' : 'Comum' }))
+  await seedLegacy(page, records)
+  await loadStudio(page)
+  const drafts = region(page, 'Rascunhos')
+  await expect(drafts.getByRole('table').getByRole('button')).toHaveCount(4)
+  await drafts.getByRole('button', { name: /Ver mais peças/ }).click()
+  await expect(drafts.getByRole('table').getByRole('button')).toHaveCount(6)
+  await drafts.getByRole('button', exact('Mostrar menos peças')).click()
+  await drafts.getByRole('button', exact('Mostrar filtros')).click()
+  await drafts.getByRole('searchbox').fill('UNICA')
+  await expect(drafts.getByRole('table').getByRole('button')).toHaveText(['Peça 5'])
+  await drafts.getByRole('button', exact('Salvar filtros')).click()
+  await expect(drafts.getByText('Filtros salvos.')).toBeVisible()
+
+  await blockWrites(page, 'studio-settings')
+  await drafts.getByRole('searchbox').fill('inexistente')
+  await expect(drafts.getByText('Nenhuma peça corresponde aos filtros.')).toBeVisible()
+  await drafts.getByRole('button', exact('Salvar filtros')).click()
+  await expect(drafts.getByRole('alert')).toContainText('Não foi possível salvar os filtros')
+  await expect(drafts.getByText('Filtros salvos.')).toHaveCount(0)
+  expect(await readStoredFilter(page, 'drafts')).toEqual({ text: 'UNICA', stateId: 'draft', tagIds: [] })
+  await restoreWrites(page)
+  await drafts.getByRole('button', exact('Tentar salvar filtros novamente')).click()
+  await expect(drafts.getByText('Filtros salvos.')).toBeVisible()
+  await page.reload()
+  await expect(drafts.getByText('Texto: inexistente')).toBeVisible()
+  await expect(drafts.getByText('Nenhuma peça corresponde aos filtros.')).toBeVisible()
+  await expect(allPieces(page).getByRole('button')).toHaveCount(6)
+})
+
+test('an unavailable saved filter leaves pieces readable and cannot overwrite the saved filter', async ({ page }) => {
+  await seedLegacy(page, [legacy])
+  await loadStudio(page)
+  const drafts = region(page, 'Rascunhos')
+  await drafts.getByRole('button', exact('Mostrar filtros')).click()
+  await drafts.getByRole('searchbox').fill('Peça')
+  await drafts.getByRole('button', exact('Salvar filtros')).click()
+  await expect(drafts.getByText('Filtros salvos.')).toBeVisible()
+
+  await page.addInitScript(() => {
+    const original = IDBObjectStore.prototype.get
+    Object.assign(window, { restoreStudioFilterRead: () => { IDBObjectStore.prototype.get = original } })
+    IDBObjectStore.prototype.get = function (key) {
+      if (this.name === 'studio-settings' && key === 'view:drafts') throw new DOMException('Failed to read filter')
+      return original.call(this, key)
+    }
+  })
+  await page.reload()
+  await expect(drafts.getByRole('alert')).toContainText('Não foi possível ler os filtros salvos')
+  await expect(piece(page, legacy.title)).toBeVisible()
+  await drafts.getByRole('button', exact('Mostrar filtros')).click()
+  await drafts.getByRole('searchbox').fill('temporário')
+  await expect(drafts.getByText('Nenhuma peça corresponde aos filtros.')).toBeVisible()
+  await expect(drafts.getByRole('button', exact('Salvar filtros'))).toBeDisabled()
+  await page.evaluate(() => (window as typeof window & { restoreStudioFilterRead: () => void }).restoreStudioFilterRead())
+  expect(await readStoredFilter(page, 'drafts')).toEqual({ text: 'Peça', stateId: 'draft', tagIds: [] })
+  await drafts.getByRole('button', exact('Tentar ler filtros novamente')).click()
+  await expect(drafts.getByRole('alert')).toHaveCount(0)
+  await expect(drafts.getByRole('searchbox')).toHaveValue('temporário')
+  await expect(drafts.getByRole('button', exact('Salvar filtros'))).toBeEnabled()
+})
+
+test('Markdown applies only on typing, supports immediate undo and survives reload', async ({ page }) => {
+  await loadStudio(page)
+  await startPiece(page, 'Formatada')
+  const editor = body(page)
+  await editor.focus()
+  await page.keyboard.type('# Cabeçalho')
+  await expect(editor.locator('h1')).toHaveText('Cabeçalho')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('## Segundo')
+  await expect(editor.locator('h2')).toHaveText('Segundo')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('### Terceiro')
+  await expect(editor.locator('h3')).toHaveText('Terceiro')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('- Um item')
+  await expect(editor.locator('li')).toHaveText('Um item')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('*itálico* **negrito**')
+  await expect(editor.locator('em')).toHaveText('itálico')
+  await expect(editor.locator('strong')).toHaveText('negrito')
+  await page.keyboard.type(' *literal*')
+  await page.keyboard.press('Control+z')
+  await expect(editor.locator('em')).toHaveCount(1)
+  await expect(editor).toContainText('*literal*')
+  await page.keyboard.press('Enter')
+  await editor.evaluate(element => {
+    const clipboardData = new DataTransfer()
+    clipboardData.setData('text/plain', '# Colagem literal\n- linha literal')
+    element.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }))
+  })
+  await expect(editor).toContainText('# Colagem literal')
+  await expect(editor.locator('h1')).toHaveCount(1)
+  await expect(editor.locator('li')).toHaveCount(1)
+  await expectSaved(page)
+  await page.reload()
+  await expect(title(page)).toHaveValue('Formatada')
+  await expect(editor.locator('h3')).toHaveText('Terceiro')
+  await expect(editor.locator('em')).toHaveText('itálico')
+  await expect(editor.locator('strong')).toHaveText('negrito')
+  await expect(editor).toContainText('*literal*')
+  await expect(editor).toContainText('- linha literal')
+})
+
+test('narrow keyboard journey restores focus to the source and then to the table', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto('/')
+  await expect(button(page, 'Abrir navegação')).toBeVisible()
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await page.keyboard.press('Tab')
+  await expect(button(page, 'Modo escuro')).toBeFocused()
   await page.keyboard.press('Tab')
-  const studio = page.getByRole('button', { name: 'Studio', exact: true })
-  await expect(studio).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(button(page, 'Studio')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('main')).toBeFocused()
-  await page.keyboard.press('Tab')
-  const create = page.getByRole('button', { name: 'Nova peça' })
-  await expect(create).toBeFocused()
+  await button(page, 'Nova peça').focus()
   await page.keyboard.press('Enter')
+  await expect(title(page)).toBeFocused()
+  await page.keyboard.insertText('Só teclado')
   await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
-  const title = page.getByLabel('Título')
-  const longTitle = 'TítuloLongo'.repeat(18)
-  await expect(title).toBeFocused()
-  await page.keyboard.insertText(longTitle)
-  await page.keyboard.press('Tab')
-  await expect(page.getByLabel('Conteúdo')).toBeFocused()
-  await page.keyboard.insertText('Conteúdo escrito por teclado')
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: 'Salvar peça' })).toBeFocused()
+  await expect(body(page)).toBeFocused()
+  await page.keyboard.insertText('Conteúdo acessível')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await expect(page.getByRole('button', { name: longTitle, exact: true })).toHaveAttribute('aria-current', 'true')
+  await expect(button(page, 'Nova peça')).toBeFocused()
+
+  const source = page.getByRole('table', exact('Rascunhos')).getByRole('button', exact('Só teclado'))
+  await source.focus()
+  await page.keyboard.press('Enter')
+  await expect(title(page)).toBeFocused()
+  await button(page, 'Voltar ao Studio').focus()
+  await page.keyboard.press('Enter')
+  await expect(source).toBeFocused()
+  await page.keyboard.press('Enter')
+  await button(page, 'Revisão').focus()
+  await page.keyboard.press('Enter')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', exact('Rascunhos'))).toBeFocused()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-})
-
-test('invalid stored records are reported and never silently replaced', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await expect(page.getByText('Nenhuma peça salva ainda.')).toBeVisible()
-  await page.evaluate(async () => {
-    const open = indexedDB.open('content-deck.studio.v1', 1)
-    const db = await new Promise<IDBDatabase>((resolve, reject) => { open.onsuccess = () => resolve(open.result); open.onerror = () => reject(open.error) })
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction('artifacts', 'readwrite')
-      tx.objectStore('artifacts').put({ id: 'invalid', content: 42 })
-      tx.oncomplete = () => resolve()
-      tx.onabort = tx.onerror = () => reject(tx.error)
-    })
-    db.close()
-  })
-  await page.getByRole('button', { name: 'Atualizar lista' }).click()
-  await expect(page.getByRole('alert')).toContainText('Não foi possível ler as peças')
-  await expect(page.getByRole('button', { name: 'Nova peça' })).toBeDisabled()
-  const stored = await page.evaluate(async () => {
-    const open = indexedDB.open('content-deck.studio.v1', 1)
-    const db = await new Promise<IDBDatabase>(resolve => { open.onsuccess = () => resolve(open.result) })
-    const value = await new Promise<unknown>(resolve => { const get = db.transaction('artifacts').objectStore('artifacts').get('invalid'); get.onsuccess = () => resolve(get.result) })
-    db.close()
-    return value
-  })
-  expect(stored).toEqual({ id: 'invalid', content: 42 })
-})
-
-test('transient read failure blocks saving until a successful retry', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Conteúdo').fill('Texto preservado')
-  await page.evaluate(() => {
-    const factory = indexedDB as any
-    factory.originalStudioOpen = factory.open
-    factory.open = () => { throw new Error('read blocked') }
-  })
-  await page.getByRole('button', { name: 'Atualizar lista' }).click()
-  await expect(page.getByRole('alert')).toContainText('Não foi possível ler as peças')
-  await expect(page.getByRole('button', { name: 'Salvar peça' })).toBeDisabled()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Texto preservado')
-  await page.evaluate(() => { const factory = indexedDB as any; factory.open = factory.originalStudioOpen })
-  await page.getByRole('button', { name: 'Tentar leitura novamente' }).click()
-  await expect(page.getByRole('button', { name: 'Salvar peça' })).toBeEnabled()
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-})
-
-test('reload after failed save restores the last committed content', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Recuperação')
-  await page.getByLabel('Conteúdo').fill('Confirmado')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Peça salva neste navegador.')
-  await page.evaluate(() => {
-    const original = IDBDatabase.prototype.transaction
-    IDBDatabase.prototype.transaction = function (stores, mode, options) {
-      if (mode === 'readwrite') throw new Error('blocked')
-      return original.call(this, stores, mode, options)
-    }
-  })
-  await page.getByLabel('Conteúdo').fill('Não confirmado')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('alert')).toContainText('Não foi possível salvar')
-  await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Recuperação', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Confirmado')
-})
-
-test('editing while a save is pending remains unsaved after the submitted version commits', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Título').fill('Pendente')
-  await page.getByLabel('Conteúdo').fill('Versão enviada')
-  await page.evaluate(() => {
-    const factory = indexedDB as any
-    const original = factory.open.bind(factory)
-    factory.originalStudioOpen = factory.open
-    factory.open = (...args: any[]) => {
-      const request = original(...args)
-      Object.defineProperty(request, 'onsuccess', { configurable: true, set(handler) {
-        request.addEventListener('success', (event: Event) => { (window as any).releaseStudioOpen = () => handler.call(request, event) }, { once: true })
-      } })
-      return request
-    }
-  })
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('status')).toHaveText('Gravação em andamento.')
-  await expect(page.getByRole('button', { name: 'Salvando…' })).toBeDisabled()
-  await page.getByLabel('Conteúdo').fill('Editado durante gravação')
-  await page.waitForFunction(() => typeof (window as any).releaseStudioOpen === 'function')
-  await page.evaluate(() => { const factory = indexedDB as any; factory.open = factory.originalStudioOpen; (window as any).releaseStudioOpen() })
-  await expect(page.getByRole('status')).toHaveText('Alterações não salvas.')
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Editado durante gravação')
-  await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Pendente', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Versão enviada')
-})
-
-test('saving remains disabled while a refresh is in progress', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Nova peça' }).click()
-  await page.getByLabel('Conteúdo').fill('Rascunho')
-  await page.evaluate(() => {
-    const factory = indexedDB as any
-    const original = factory.open.bind(factory)
-    factory.originalStudioOpen = factory.open
-    factory.open = (...args: any[]) => {
-      const request = original(...args)
-      Object.defineProperty(request, 'onsuccess', { configurable: true, set(handler) {
-        request.addEventListener('success', (event: Event) => { (window as any).releaseStudioOpen = () => handler.call(request, event) }, { once: true })
-      } })
-      return request
-    }
-  })
-  await page.getByRole('button', { name: 'Atualizar lista' }).click()
-  await expect(page.getByRole('button', { name: 'Salvar peça' })).toBeDisabled()
-  await page.waitForFunction(() => typeof (window as any).releaseStudioOpen === 'function')
-  await page.evaluate(() => { const factory = indexedDB as any; factory.open = factory.originalStudioOpen; (window as any).releaseStudioOpen() })
-  await expect(page.getByRole('button', { name: 'Salvar peça' })).toBeEnabled()
-})
-
-test('maximum revision does not overflow or change the stored piece', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await expect(page.getByText('Nenhuma peça salva ainda.')).toBeVisible()
-  await page.evaluate(async () => {
-    const open = indexedDB.open('content-deck.studio.v1', 1)
-    const db = await new Promise<IDBDatabase>(resolve => { open.onsuccess = () => resolve(open.result) })
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction('artifacts', 'readwrite')
-      tx.objectStore('artifacts').put({ id: 'maximum', title: 'Limite', content: 'Conteúdo salvo', revision: Number.MAX_SAFE_INTEGER })
-      tx.oncomplete = () => resolve()
-      tx.onabort = tx.onerror = () => reject(tx.error)
-    })
-    db.close()
-  })
-  await page.getByRole('button', { name: 'Atualizar lista' }).click()
-  await page.getByRole('button', { name: 'Limite', exact: true }).click()
-  await page.getByLabel('Conteúdo').fill('Nova edição')
-  await page.getByRole('button', { name: 'Salvar peça' }).click()
-  await expect(page.getByRole('alert')).toContainText('limite de gravações')
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Nova edição')
-  await page.reload()
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await page.getByRole('button', { name: 'Limite', exact: true }).click()
-  await expect(page.getByLabel('Conteúdo')).toHaveValue('Conteúdo salvo')
-})
-
-test('read retries are serialized while a retry is pending', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Studio', exact: true }).click()
-  await expect(page.getByText('Nenhuma peça salva ainda.')).toBeVisible()
-  await page.evaluate(() => {
-    const factory = indexedDB as any
-    factory.originalStudioOpen = factory.open
-    factory.open = () => { throw new Error('read blocked') }
-  })
-  await page.getByRole('button', { name: 'Atualizar lista' }).click()
-  const retry = page.getByRole('button', { name: 'Tentar leitura novamente' })
-  await expect(retry).toBeEnabled()
-  await page.evaluate(() => {
-    const factory = indexedDB as any
-    const original = factory.originalStudioOpen.bind(factory)
-    ;(window as any).studioReadAttempts = 0
-    factory.open = (...args: any[]) => {
-      ;(window as any).studioReadAttempts++
-      const request = original(...args)
-      Object.defineProperty(request, 'onsuccess', { configurable: true, set(handler) {
-        request.addEventListener('success', (event: Event) => { (window as any).releaseStudioOpen = () => handler.call(request, event) }, { once: true })
-      } })
-      return request
-    }
-  })
-  await retry.click()
-  await expect(retry).toBeDisabled()
-  await page.waitForFunction(() => typeof (window as any).releaseStudioOpen === 'function')
-  expect(await page.evaluate(() => (window as any).studioReadAttempts)).toBe(1)
-  await page.evaluate(() => { const factory = indexedDB as any; factory.open = factory.originalStudioOpen; (window as any).releaseStudioOpen() })
-  await expect(page.getByText('Nenhuma peça salva ainda.')).toBeVisible()
-  await expect(retry).not.toBeVisible()
 })

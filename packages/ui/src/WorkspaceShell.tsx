@@ -9,6 +9,7 @@ type WorkspaceShellProps<Area extends string> = {
   areas: readonly { id: Area; label: string; icon?: ReactNode }[]
   currentArea: Area
   onSelectArea: (area: Area) => void
+  headerActions?: ReactNode
   children: ReactNode
 }
 
@@ -18,6 +19,7 @@ export function WorkspaceShell<Area extends string>({
   areas,
   currentArea,
   onSelectArea,
+  headerActions,
   children,
 }: WorkspaceShellProps<Area>) {
   const navigationId = useId()
@@ -80,7 +82,8 @@ export function WorkspaceShell<Area extends string>({
         >
           <span aria-hidden="true" className="workspace-shell-toggle-icon" />
         </Button>
-        <span>{areaLabel}</span>
+        <span className="workspace-shell-area-label">{areaLabel}</span>
+        {headerActions && <div className="workspace-shell-header-actions">{headerActions}</div>}
       </header>
       <aside id={navigationId} ref={sidebar} className="workspace-shell-sidebar" hidden={!open}>
         <div className="workspace-shell-brand">

@@ -1,0 +1,36 @@
+.studio-writing-body .ProseMirror {
+  min-block-size: 15rem;
+  padding-block: 0.5rem;
+  color: var(--foreground);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.studio-writing-body .ProseMirror:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0.25rem;
+}
+
+.studio-writing-body .ProseMirror :is(h1, h2, h3) {
+  margin-block: 0.75em 0.2em;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.studio-writing-body .ProseMirror h1 {
+  font-size: 1.6em;
+}
+
+.studio-writing-body .ProseMirror h2 {
+  font-size: 1.35em;
+}
+
+.studio-writing-body .ProseMirror h3 {
+  font-size: 1.15em;
+}
+
+.studio-writing-body .ProseMirror ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
