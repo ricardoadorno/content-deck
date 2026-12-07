@@ -34,17 +34,25 @@ Referências: [Design](../design.md), [Architecture](../architecture.md) e [UI](
 
 ### Obrigações
 
-**Pistas iniciais (não especificação consolidada):** Candidatos a investigar por Specs: jornada iniciar → configurar → recarregar → restaurar; falhas de persistência, defaults, tema do sistema e isolamento da restauração. Definir oráculos e sinais locais antes de delegar correções. A própria inspeção pode demonstrar que parte da necessidade já está atendida.
+**BR-01 — abertura e preferências:** abrir o workspace sem conta; distinguir ausência de preferências, que usa padrões, de erro de leitura, que deve ser comunicado sem substituir dados existentes. Settings valida e mantém nome, tema e densidade; o shell apresenta os valores em uso. Valores padrão e regras concretas de validação ainda precisam ser definidos antes da implementação correspondente.
 
-Comportamento, qualidade, estado/exceções, verificação/oráculos e observabilidade: aprofundar proporcionalmente antes da delegação correspondente; justificar itens não aplicáveis. Respeitar questões e decisões de Product/Context.
+**BR-02 — estado e falhas:** uma alteração válida é aplicada e só é informada como salva após confirmação da gravação. Adota-se a proposta de Context para falha: manter o valor em uso na sessão, sinalizar que não está salvo e permitir tentar novamente; ao recarregar, ler o último valor persistido. Dados inválidos não alteram o valor salvo. O tema sistema persiste como escolha e seu resultado acompanha mudanças do sistema enquanto selecionado.
+
+**BR-03 — restauração:** explicar o alcance, solicitar confirmação e preservar valores ao cancelar. Ao confirmar, restaurar somente nome, tema e densidade. Se a gravação falhar, manter os padrões aplicados apenas na sessão, informar a falha e permitir nova tentativa; após recarga, recuperar o último conjunto persistido. Uma restauração não pode deixar parte das preferências duráveis alterada: o resultado deve ser o conjunto anterior ou o conjunto de padrões. Acervo e demais dados não são modificados.
+
+**QR-01:** navegação apenas para áreas disponíveis; operações por teclado, foco visível, nomes acessíveis, legibilidade nos temas e densidades e acesso em telas estreitas conforme [Design](../design.md). Persistência é local ao navegador/dispositivo; não implica sincronização ou backup. A implementação deve evitar que operações sobrepostas façam uma conclusão antiga substituir uma escolha mais recente; falhas não podem ser anunciadas como sucesso.
+
+**VR-01 — jornadas e oráculos:** em armazenamento inicialmente vazio, abrir, alterar cada preferência válida, recarregar e conferir os valores; alternar tema sistema e simular mudança do sistema em uso. Restaurar com cancelamento e confirmação, recarregar e conferir os padrões e um dado de acervo sentinela intacto. Verificar teclado e foco nas jornadas, temas, densidades e tela estreita. Usar persistência real do navegador para comprovar recuperação; simular falhas controladas para leitura, gravação e restauração e verificar mensagem, valor em sessão, tentativa e valor após recarga. Exercitar alterações sobrepostas e falha de restauração sem gravação parcial. Registrar o que foi simulado e o que foi verificado em navegador real.
+
+**OR-01:** apresentar estados de carregamento, erro de leitura, rejeição, alteração não salva e resultado confirmado de modo distinguível. Diagnóstico local pode identificar a operação e o resultado sem registrar nome do workspace ou conteúdo privado; telemetria remota não é necessária.
 
 ### Coordenação e continuidade
 
-Nenhuma tarefa delegada. Revisão/base, escopo autorizado, dependências, ambiente e progresso ainda não registrados. A mudança pode amadurecer por contribuições independentes.
+Base inspecionada em `b9a06f04b13f142702222a00b08bdce50aea2673`: `apps/` vazio, sem app ou testes versionados; Node `v26.14.0`, pnpm `10.6.5`. Scripts raiz referenciam app e testes ausentes e não demonstram checks funcionais. O lockfile contém entradas históricas que não comprovam os respectivos arquivos. A integração visual depende da [UI](01-deckjam-ui.md); a realização deve coordenar as duas Changes sem tratar instalação como jornada concluída. Antes de delegar, definir defaults e validação e delimitar fatias, ambiente, arquivos e comandos; não há tarefa de implementação delegada para Foundation.
 
 ### Resultados e evidências
 
-Não executado nesta exportação. Implementação no repositório real: desconhecida; verificação, integração e disponibilidade: não demonstradas. Registrar resultados reais, lacunas e conhecimento a reconciliar quando houver execução.
+Inspeção somente leitura confirmou a ausência de app e testes na base indicada. Jornadas, persistência, integração e disponibilidade não demonstradas; nenhum teste de produto foi executado nesta revisão.
 
 ## Comunicação [Product · Context · Specs]
 

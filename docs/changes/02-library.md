@@ -34,17 +34,25 @@ Referências: [Architecture](../architecture.md), [Foundation](00-foundation.md)
 
 ### Obrigações
 
-**Pistas iniciais (não especificação consolidada):** Candidatos: cadastrar → recarregar → consultar → editar → excluir; entradas inválidas, falha de escrita e integridade de relações. Não assumir política de exclusão nem schema. Definir evidência de persistência e diagnóstico local proporcional.
+**BR-01 — leitura e manutenção:** carregar registros persistidos e distinguir carregamento, lista, vazio e falha de leitura; uma falha não é apresentada como biblioteca vazia. Permitir criar, consultar e editar; validar conforme os campos efetivamente decididos e indicar rejeições junto aos dados pertinentes. Criar ou editar só é anunciado como salvo após confirmação durável; após recarga, recuperar a última versão salva no mesmo ambiente. Busca, filtros, ordenação e tags não são pré-requisitos desta jornada.
 
-Comportamento, qualidade, estado/exceções, verificação/oráculos e observabilidade: aprofundar proporcionalmente antes da delegação correspondente; justificar itens não aplicáveis. Respeitar questões e decisões de Product/Context.
+**BR-02 — falha e recuperação:** preservar os dados digitados em sessão se salvar falhar e permitir nova tentativa; uma falha de edição não substitui o último conteúdo salvo. Exclusão exige confirmação com consequências e cancelamento sem efeito. Uma falha não remove o item da visão de registros salvos nem comunica sucesso. Em operações sobrepostas ou repetidas, preservar identidade e integridade e não produzir duplicação indevida nem sobrescrever uma operação mais recente silenciosamente.
+
+**BR-03 — relações:** o responsável confirmou a direção de lixeira recuperável com vínculos preservados e dados atuais por identidade; também confirmou exclusão definitiva, mas seus efeitos sobre vínculos e retenção ainda precisam de definição. A reconciliação por Product e o contrato entre autoridades são necessários antes de implementar exclusão e relações; não presumir cascata ou atomicidade entre módulos. Tipos, campos e edição de tipo também dependem de reconciliação; o responsável indicou que um ID único basta para salvar um rascunho (LIB-S-01).
+
+**QR-01:** dados e operações pertencem à autoridade de referências, com persistência local e sem captura externa automatizada. Não enviar conteúdo privado para serviços externos ou logs por padrão. Interface deve permitir reconhecimento e consulta, teclado, foco e estados distinguíveis conforme [Design](../design.md). Schema, armazenamento e sincronização entre autoridades não estão decididos.
+
+**VR-01 — jornadas e oráculos:** com armazenamento real inicialmente vazio, criar uma referência conforme decisões reconciliadas, recarregar, consultar, editar, recarregar e conferir identidade e dados persistidos; testar cancelamento e exclusão conforme política definida, incluindo vínculos e restauração quando aplicáveis. Injetar falhas de leitura, criação, edição e exclusão: verificar que erro não parece vazio ou sucesso, que rascunho permanece disponível e que a última versão durável permanece íntegra após recarga. Exercitar repetição e operações sobrepostas; verificar que dados relacionados permanecem íntegros segundo política decidida. Cobrir validação, teclado, foco e estado vazio. Registrar fronteira real ou simulada e limitações; um mock de armazenamento não comprova persistência entre sessões.
+
+**OR-01:** informar resultado, erro e possibilidade de recuperação na própria interface; diagnóstico local pode identificar operação e resultado sem conteúdo de referência, URL ou credenciais. Telemetria remota não é necessária.
 
 ### Coordenação e continuidade
 
-Nenhuma tarefa delegada. Revisão/base, escopo autorizado, dependências, ambiente e progresso ainda não registrados. A mudança pode amadurecer por contribuições independentes.
+Base inspecionada em `b9a06f04b13f142702222a00b08bdce50aea2673`: não há aplicação, Library ou testes versionados; IndexedDB é direção, não implementação verificada. Foundation e integração visual fornecem base para a jornada; não é necessário implementar busca/classificação. Nenhuma implementação delegada. Antes de delegar comportamento dependente, reconciliar LIB-S-01 e LIB-P-01, definir contrato de integridade e falhas entre autoridades, delimitar escrita e estabelecer oráculos para política final. Trabalho independente pode avançar sem antecipar essas decisões.
 
 ### Resultados e evidências
 
-Não executado nesta exportação. Implementação no repositório real: desconhecida; verificação, integração e disponibilidade: não demonstradas. Registrar resultados reais, lacunas e conhecimento a reconciliar quando houver execução.
+Inspeção somente leitura confirmou a ausência de Library e testes na base indicada. Persistência, jornadas, integridade de relações e disponibilidade não demonstradas; nenhum teste de produto foi executado nesta revisão.
 
 ## Comunicação [Product · Context · Specs]
 
@@ -53,3 +61,5 @@ Não executado nesta exportação. Implementação no repositório real: desconh
 **LIB-P-01 — resposta de Context → Product:** alternativas e consequências descritas na seção Context; Product precisa escolher a política de experiência e preservação antes de Specs especificar operações dependentes. Resposta fornecida; consulta ainda não reconciliada em Product.
 
 **LIB-P-01 — complemento de Context → Product:** a pedido do responsável, propõe-se usar a experiência do Notion como referência: lixeira recuperável com vínculos preservados e referência atual por identidade, conforme seção Context. Impacto: exclusão e proveniência. Decisão necessária: Product reconciliar o alcance e as pendências de exclusão definitiva; Specs avaliar contratos e integridade. Consulta permanece aberta até reconciliação.
+
+**LIB-S-01 — Specs → Product:** O responsável informou que um ID único é suficiente para salvar um rascunho e confirmou a proposta de lixeira recuperável com vínculos preservados e conteúdo atual por identidade, incluindo exclusão definitiva. Referência: respostas ao refinamento desta Change e LIB-P-01. Impacto: validade e reconhecimento do rascunho, operações de exclusão e contratos de relações. Decisão necessária: reconciliar essas respostas em Product e esclarecer tipos/campos opcionais e mudança de tipo, efeito da exclusão definitiva sobre vínculos e retenção. Consulta aberta; não presume essas escolhas nem substitui a reconciliação de LIB-P-01.
