@@ -1,6 +1,6 @@
 # Fluxos — Content Deck
 
-Responsável: Context. Este documento descreve a direção de interação entre áreas e autoridades, não funcionalidades disponíveis nem autorização para executar o roadmap. A intenção de produto está em [Product](product.md), as fronteiras em [Architecture](architecture.md) e os comportamentos aceitos nas seções Product das Changes. A aplicação ainda não existe neste checkout.
+Responsável: Context. Este documento descreve a direção de interação entre áreas e autoridades, não funcionalidades disponíveis nem autorização para executar o roadmap. A intenção de produto está em [Product](product.md), as fronteiras em [Architecture](architecture.md) e os comportamentos aceitos nas seções Product das Changes. O checkout contém shell, Configurações e uma fatia de Studio; a inspeção estática não comprova suas jornadas em execução.
 
 ## Mapa das capacidades
 
@@ -22,7 +22,7 @@ flowchart LR
   Data -. portabilidade .-> Studio
 ```
 
-As setas indicam relações de uso possíveis, não dependências de código nem um fluxo obrigatório. Home, Lab, Studio, Creative Trace e Data Management são direções de produto; sua presença no desenho não significa que já existam. Capacidade de navegar ou compor informações não transfere autoridade de mutação entre módulos.
+As setas indicam relações de uso possíveis, não dependências de código nem um fluxo obrigatório. O shell apresenta Workspace, Configurações e Studio; o diagrama também inclui capacidades futuras cuja presença no desenho não comprova implementação. Capacidade de navegar ou compor informações não transfere autoridade de mutação entre módulos.
 
 ## Foundation: entrar e ajustar o workspace
 

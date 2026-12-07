@@ -9,6 +9,12 @@ Uso pessoal inicialmente, independente dos demais produtos DeckJam. O responsáv
 
 **Loop:** capturar → organizar → explorar → selecionar → compor → revisar → reutilizar. Atividades independentes e iterativas, sem impor sequência linear.
 
+## Experiência de uso
+
+**Direção definida pelo responsável:** a interface deve se parecer com a do Notion e tornar a realização de tarefas direta, com a menor quantidade possível de cliques. Essa orientação é parte integral do produto e deve guiar as jornadas atuais e futuras. A referência existente de composição está em [Design](design.md); ela não torna funcionalidades específicas do Notion requisitos automáticos do Content Deck.
+
+Ao refinar cada jornada, identificar os objetivos e ações frequentes, manter ações relevantes acessíveis no contexto de uso e eliminar etapas e navegações desnecessárias. Avaliar o caminho completo, inclusive operação por teclado, clareza, acessibilidade e consequências das ações; não há um número universal de cliques definido. Confirmações e informações necessárias para evitar perda de dados ou tornar uma ação compreensível continuam pertinentes. A direção é intenção autorizada, não evidência de que a interface atual já a atende; aplicação inicial e planejamento estão na [Change 08](changes/08-fundacao-visual-ui.md).
+
 ## Escopo
 - **Nano-MVP / Foundation:** shell e navegação, nome do workspace, temas claro/escuro/sistema, densidade confortável/compacta, persistência e restauração de preferências, design system e ambiente de engenharia verificável. O brief relata scaffold existente; funcionamento não confirmado nesta configuração.
 - **MVP / Personal Creative Workspace:** primeiro ciclo real de captura, organização, investigação e criação, sem serviços externos ou IA; simplicidade, integridade e utilidade pessoal.

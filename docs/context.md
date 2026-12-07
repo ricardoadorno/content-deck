@@ -1,6 +1,6 @@
 # Context — mapa do Content Deck
 
-Responsável: Context. Este é um mapa, não uma cópia do conhecimento. Projeto pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A inspeção para [Studio](changes/06-studio-provenance.md) encontrou app React e Settings em `apps/content-deck`; Library, Lab e Studio não foram encontrados. Partes de [Architecture](architecture.md) e de Changes anteriores descrevem uma base histórica sem app e precisam de reconciliação com evidências posteriores.
+Responsável: Context. Projeto pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A árvore de trabalho verificada contém o app React com Workspace, Configurações e Studio em `apps/content-deck` e o shell compartilhado em `packages/ui`. Library e Lab seguem como direções futuras. A [Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências) registra a integração visual local e os limites de verificação.
 
 ## Onde buscar
 | Pergunta | Fonte primária | Responsável |

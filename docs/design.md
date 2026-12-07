@@ -1,6 +1,6 @@
 # Design — Content Deck
 
-Responsável: Context. Base: brief de produto e engenharia; princípios e direção inicial, sujeitos ao refinamento. A adoção de `@deckjam/ui` é decisão explícita; a integração na aplicação ainda não foi demonstrada.
+Responsável: Context. O brief de produto e engenharia orienta os princípios. A adoção de `@deckjam/ui` está registrada na [Change 01](changes/01-deckjam-ui.md). A aplicação às superfícies atuais e os limites de verificação estão na [Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências).
 
 ## Constituição de engenharia
 - Behavior-first, autoridade sobre operações e dados identificável, fronteiras antes de abstrações, composição explícita, localidade semântica e acoplamento intencional.
@@ -23,11 +23,11 @@ A paleta institucional DeckJam — azul `#2944C8`, verde `#00A785`, laranja `#FF
 | Inspector | Propriedades e relações da seleção, quando necessário |
 | Dialogs / Popovers | Configurações e operações contextuais |
 
-Manipulação direta, feedback claro, navegação previsível, teclado e acessibilidade, estados vazios úteis, tratamento explícito de falhas e controle do usuário. Evitar dashboards, animações e decoração sem propósito. Temas claro/escuro/sistema e densidade confortável/compacta são necessidades de Foundation.
+Manipulação direta, feedback claro, navegação previsível, teclado e acessibilidade, estados vazios úteis, tratamento explícito de falhas e controle do usuário. Evitar dashboards, animações e decoração sem propósito. Temas claro/escuro/sistema e densidade confortável/compacta são necessidades de Foundation. A menor quantidade possível de cliques orienta as ações frequentes no próprio contexto, sem eliminar clareza, operação por teclado ou proteção contra perda de dados.
 
 ### Composição da experiência
 
-O shell mantém orientação e acesso às áreas disponíveis; o workspace adapta sua composição à atividade. O inspector aparece quando uma seleção torna suas propriedades úteis e não deve ser requisito para compreender uma lista. Em telas estreitas, navegação e inspector devem continuar acessíveis sem esconder ações essenciais; o arranjo exato será validado nas jornadas. Diálogos identificam o objeto e as consequências das ações, oferecem cancelamento quando aplicável e preservam o foco de forma previsível.
+O shell mantém orientação e acesso às áreas disponíveis. O workspace adapta sua composição à atividade. Para áreas futuras, a direção é oferecer inspector quando uma seleção torna suas propriedades úteis e preservar o acesso à lista e às ações essenciais em telas estreitas. Diálogos identificam o objeto e as consequências das ações, oferecem cancelamento quando aplicável e preservam o foco de forma previsível.
 
 **Referência de layout definida pelo responsável: Notion.** A base é uma navegação lateral recolhível, identidade do workspace e acesso às áreas e configurações; na área principal, cabeçalho contextual discreto e conteúdo com ampla área de trabalho. Em telas estreitas, a navegação pode ser aberta sob demanda e deve permitir retorno ao conteúdo. O inspector é contextual, não uma coluna permanentemente obrigatória. Essa referência orienta composição e densidade visual, sem presumir que cada recurso do Notion faça parte do Content Deck. A [documentação da navegação do Notion](https://www.notion.com/help/navigate-with-the-sidebar) descreve sidebar recolhível e acesso a configurações; o arranjo específico do Content Deck deve ser verificado na implementação.
 
@@ -36,13 +36,20 @@ Estados de carregamento, vazio, erro e sucesso devem ser distinguíveis. O vazio
 O loop de capturar, organizar, explorar, selecionar, compor, revisar e reutilizar representa capacidades combináveis, não uma sequência imposta. [Fluxos](flows.md) registra como as áreas cooperam e distingue a fundação do produto futuro.
 
 ## UI — decisão de adoção
-**Usar `@deckjam/ui` como biblioteca de UI do Content Deck**, com origem Git indicada na [Change UI](changes/01-deckjam-ui.md). Antes de implementar componentes, verificar exports, contratos, tokens, estilos, exemplos, acessibilidade e suporte a tema/densidade na revisão efetivamente instalada. O checkout local consultado documenta componentes, padrões, Storybook e estilos fonte; não comprova resolução remota ou integração no consumidor.
+**Usar `@deckjam/ui` como biblioteca de UI do Content Deck.** Para introduzir um componente, verificar exports, contratos, tokens, estilos, exemplos, acessibilidade e suporte a tema e densidade na revisão instalada. O app importa os estilos públicos e usa Button, Dialog, Input, Textarea, Alert e AlertDescription. A origem Git, a resolução no workspace e as condições de instalação estão em [Architecture](architecture.md#topologia-e-estado-observado).
 
 Consumir diretamente os componentes públicos quando apropriado. O responsável autorizou `packages/ui` para componentes de UI mais complexos que a biblioteca não cobre; compor os recursos existentes e manter regras de negócio no produto. Não recriar equivalentes nem criar wrappers genéricos por padrão. Não alterar a biblioteca externa ou seu contrato sem autorização.
 
-O sistema visual combina tokens, temas, componentes e padrões fornecidos por `@deckjam/ui` com composições locais em `packages/ui`. O pacote local pode conter layouts e interações reutilizáveis que preencham lacunas reais; não é presumido como sede exclusiva dos tokens nem como réplica do design system externo. Padrões de escolha, comparação e composição são direções, não componentes já disponíveis.
+O sistema visual usa tokens, temas, componentes e padrões de `@deckjam/ui`. Em `packages/ui`, `WorkspaceShell` compõe cabeçalho, navegação e conteúdo principal e cuida da abertura, do recolhimento e das transições de foco. Padrões de escolha, comparação e outras composições continuam como direções de evolução.
 
-Componentes candidatos (não inventário confirmado de `@deckjam/ui`): Button, Input, Select, Checkbox, Textarea, Card, Badge, Dialog, Dropdown, Sidebar, Tabs, SearchField, EmptyState, Alert, ResourceCard e indicadores de carregamento. Emergem por necessidade real, não catálogo antecipado. Storybook somente se volume justificar.
+### Aplicação às superfícies atuais
+
+- **Shell.** A navegação é recolhível e a área atual tem indicação semântica e visual. Em tela estreita, o painel aberto entra no fluxo da página e o próximo Tab a partir do acionador alcança a navegação. Fechar pelo acionador preserva o foco nele. Se o painel fecha ao passar para a largura estreita com o foco na navegação, o foco retorna ao acionador. Selecionar uma área em tela estreita fecha o painel e leva o foco ao conteúdo principal.
+- **Workspace e Configurações.** O atalho de personalização abre Configurações diretamente. Os seletores nativos aplicam tema e densidade na própria alteração. Restaurar preferências requer confirmação e falhas de leitura e gravação usam alertas da biblioteca com a ação de recuperação no fluxo do aviso.
+- **Studio.** A lista reúne seleção e criação. O editor mantém a ação de salvar junto ao conteúdo. A apresentação distingue carregamento, vazio, alterações pendentes e erro. A composição estreita preserva o acesso à lista e ao editor e a proteção dos rascunhos.
+- **Visual.** Usar os tokens semânticos de superfície, texto, borda, foco, feedback e controles da biblioteca nos dois temas. A tipografia sustenta hierarquia e leitura. A densidade ajusta o espaçamento e as dimensões dos controles, preservando informação e operação. Indicar seleção pela semântica e por recursos visuais além da cor.
+
+A verificação em Chromium mediu pelo menos 4,5:1 nas amostras de texto e controles ativos, nos dois temas e nas duas densidades. A evidência se limita às larguras e aos estados ensaiados. Inspector, Library e Lab permanecem direções futuras. Storybook local depende de necessidade real. [Evidências da Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências).
 
 ## Verificação e observabilidade
 Verificar efeitos observáveis, interação real, acessibilidade, estados visuais, preservação de dados e falhas relevantes. Capturas visuais complementam testes de comportamento, não os substituem. Para persistência local, priorizar resultados explícitos de operações, logs estruturados locais e inspeção de IndexedDB conforme necessidade; não coletar conteúdo privado remotamente. Telemetria de interação somente com finalidade e autoridade.

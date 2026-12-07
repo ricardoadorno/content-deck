@@ -10,6 +10,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@content-deck/ui": "workspace:*",
     "@deckjam/ui": "git+https://github.com/ricardoadorno/ui.git#main",
     "react": "19.0.0",
     "react-dom": "19.0.0"

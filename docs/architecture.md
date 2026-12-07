@@ -1,6 +1,6 @@
 # Architecture — Content Deck
 
-Responsável: Context. Referência inicial: brief de produto e engenharia. Stack e módulos abaixo são direção, salvo onde identificados como observados; não comprovam uma aplicação implementada.
+Responsável: Context. Referência inicial: brief de produto e engenharia. Stack e módulos abaixo distinguem direção e implementação observada; inspeção estática isolada não comprova funcionamento.
 
 ## Stack de referência
 | Tecnologia | Finalidade |
@@ -8,7 +8,7 @@ Responsável: Context. Referência inicial: brief de produto e engenharia. Stack
 | TypeScript | Linguagem e contratos |
 | React | Interface e composição |
 | Vite | Desenvolvimento e build |
-| `@deckjam/ui` | Biblioteca visual adotada; origem Git e limites de integração em [UI](changes/01-deckjam-ui.md) |
+| `@deckjam/ui` | Biblioteca visual adotada, com origem Git registrada na [Change 01](changes/01-deckjam-ui.md) |
 | CSS / Design Tokens | Estilização e temas, compatíveis com a biblioteca adotada |
 | IndexedDB | Persistência local |
 | pnpm Workspaces / Turborepo | Monorepo e coordenação de tarefas |
@@ -19,7 +19,7 @@ Responsável: Context. Referência inicial: brief de produto e engenharia. Stack
 
 Sem backend, autenticação, banco remoto, infraestrutura distribuída ou provedores de IA no produto inicial. Storybook é possibilidade futura.
 
-O brief indica React 19, Vite 6, TypeScript 5.8, pnpm 10 e Turbo 2 como referência. Somente TypeScript 5.8.3, Turbo 2.4.4 e pnpm 10.6.5 estão declarados no manifesto raiz; as versões da aplicação e sua compatibilidade ainda dependem de implementação e verificação. Node e requisitos da UI devem ser reconciliados antes de considerar o ambiente reproduzível.
+O brief indica React 19, Vite 6, TypeScript 5.8, pnpm 10 e Turbo 2 como referência. Os manifests atuais declaram React 19.0.0, Vite 6.1.0, TypeScript 5.8.3, pnpm 10.6.5, Turbo 2.4.4 e Node `^22.22.0 || >=24`. As condições verificadas estão em [Ambiente e restrições executáveis](#ambiente-e-restrições-executáveis).
 
 ## Unidades e fronteiras
 App: entrega, apresentação, navegação e composição de fluxos. Module: autoridade semântica sobre capacidade, operações, dados, estados e invariantes. Package: recurso composável sob contrato identificável, sem apropriar-se da semântica de consumidores. Dependências públicas direcionadas: App → Module/Package; Module → Module/Package; Package → Package. Evitar ciclos estáticos entre fronteiras independentes; não confundir composição, dependência de código, fluxo em runtime e autoridade. Compartilhar armazenamento não significa compartilhar autoridade de mutação.
@@ -30,19 +30,21 @@ O workspace pnpm organiza instalação e execução de tarefas; ele não exige q
 flowchart LR
   Person[Pessoa] --> App[App web: navegação e composição]
   App --> Settings[Settings: preferências]
+  App --> Studio[Studio: peças]
   App -. futuro .-> References[References: repertório]
   App -. futuro .-> Investigations[Investigations: investigação]
   App -. futuro .-> Artifacts[Artifacts: produção]
-  App --> LocalUI[packages/ui: composição visual]
+  App --> LocalUI["@content-deck/ui: WorkspaceShell"]
   App --> DeckUI[Dependência @deckjam/ui]
   LocalUI --> DeckUI
-  Settings -. persistência local .-> Browser[(Armazenamento do navegador)]
+  Settings -->|localStorage| Browser[(Armazenamento do navegador)]
+  Studio -->|IndexedDB| Browser
   References -. candidato .-> Browser
   Investigations -. candidato .-> Browser
   Artifacts -. candidato .-> Browser
 ```
 
-O diagrama descreve a direção e autoridades candidatas, não fluxos implementados nem obrigatoriedade de uma dependência direta de cada módulo ao armazenamento. A direção das setas representa uso, não propriedade dos dados. Relações adicionais entre módulos dependem de contratos e não podem formar ciclos estáticos. `@deckjam/ui` e `packages/ui` não decidem validação, persistência ou regras de produto.
+As linhas contínuas representam relações de uso observadas. As linhas tracejadas indicam relações futuras ou candidatas. A propriedade dos dados cabe às autoridades de cada operação. Relações adicionais entre módulos dependem de contratos e precisam preservar a direção das dependências. As duas bibliotecas de UI têm responsabilidade de apresentação.
 
 ### Operações, fluxos e contratos
 
@@ -51,34 +53,14 @@ Uma **operação** delimita um comportamento de uma autoridade, suas entradas, r
 Uma tela pode ler dados de várias autoridades para apresentar uma visão composta. Ela não grava diretamente dados de outra autoridade nem usa suas estruturas internas como contrato. Escritas coordenadas que envolvam mais de uma autoridade precisam explicitar consistência, falhas parciais e recuperação; não se presume transação distribuída ou atomicidade entre operações.
 
 ## Topologia e estado observado
-```text
-apps/content-deck/
-  src/app/
-  src/features/
-  src/modules/settings/
-  src/main.tsx
-  tests/unit/
-  tests/e2e/
-packages/ui/               # composição local de UI complexa não coberta por @deckjam/ui
-tooling/                  # quando necessário (na raiz)
-docs/                      # todo conhecimento e Changes
-.agents/                   # quatro definições, cinco skills
-AGENTS.md
-package.json
-pnpm-workspace.yaml
-turbo.json
-```
-O diagrama expressa uma direção, não uma árvore implementada. Foram observados os manifests e a configuração do workspace; `apps/` está vazio, sem app, módulos ou testes versionados. `packages/ui` é autorizado para composição local, com identidade distinta da dependência Git `@deckjam/ui`; sua instalação e implementação são acompanhadas na [Change UI](changes/01-deckjam-ui.md). O app pode consumir a biblioteca diretamente e/ou componentes locais; nenhum pacote de apresentação deve assumir autoridade de dados ou regras de domínio. `docs/changes/` contém as Changes; não criar `product/` ou `specs/` na raiz.
 
-## Autoridades candidatas
-| Module | Autoridade proposta |
-|---|---|
-| Settings | Preferências/configurações; único módulo relatado no scaffold |
-| References | Referências, repertório e classificação |
-| Investigations | Perguntas, alternativas e decisões |
-| Artifacts | Documentos, composição e produção |
+O workspace contém `apps/content-deck/src/main.tsx`, módulos `settings` e `studio`, `style.css`, testes unitários de preferências e E2E de Foundation e Studio. O app declara o pacote privado `@content-deck/ui` como `workspace:*` e importa `WorkspaceShell` pela entrada pública e seu CSS por `@content-deck/ui/styles.css`. O pacote exporta TSX e CSS fonte e declara React 19 como peer. O app e o pacote local consomem `@deckjam/ui` pela API pública. Nos dois importers, a origem Git declarada aponta a `main` e o lockfile resolve o commit `c86fc5e6fee9ca073ad708c8430967e26a1c12bb`. O app importa os estilos de `@deckjam/ui` e Vite usa `@tailwindcss/vite` 4.3.5. [Change 08](changes/08-fundacao-visual-ui.md).
 
-Todos são direções, não componentes existentes neste checkout. Collections, busca, Creative Trace e backup podem começar como operações/fluxos locais. Áreas de navegação não exigem correspondência um a um com módulos. Não promover módulos ou criar interfaces de armazenamento genéricas sem justificativa. IndexedDB é direção para acervo, não uma alegação sobre código existente; a persistência de preferências deve ser decidida e verificada na Foundation.
+`WorkspaceShell` cuida da composição, do estado de abertura da navegação e do foco. O app fornece as áreas, controla a área atual e mantém o Studio montado ao alternar de área. O tema efetivo deriva da escolha salva ou em sessão e, em modo sistema, da preferência do dispositivo. O app aplica a classe `dark` e o atributo `data-density` na raiz. Os seletores nativos seguem o `color-scheme` do tema. Settings mantém a autoridade sobre preferências e Studio mantém a autoridade sobre peças persistidas e as operações de edição do rascunho. [Change 08](changes/08-fundacao-visual-ui.md) e [Change Studio](changes/06-studio-provenance.md).
+
+## Autoridades
+
+Settings e Studio têm módulos observados no app. References e Investigations são autoridades candidatas; Library, Lab, busca, Creative Trace e backup dependem de suas Changes. Áreas de navegação não exigem correspondência um a um com módulos. Não promover módulos ou criar interfaces de armazenamento genéricas sem justificativa. IndexedDB é direção para acervo e aparece na implementação de Studio; detalhes e garantias devem ser consultados na Change pertinente.
 
 ## Estado e integridade
 Distinguir estado de UI, estado de operação e estado durável; explicitar quem pode escrever dados. Persistência e recuperação precisam preservar referências entre registros. Transações, migrações e versionamento de dados são decisões a refinar na mudança pertinente; não definir schemas especulativos. Falha de escrita não é sucesso, e recuperação não deve sobrescrever dados indevidamente.
@@ -92,7 +74,7 @@ Distinguir estado de UI, estado de operação e estado durável; explicitar quem
 
 O armazenamento do navegador tem limites de disponibilidade e pode ser limpo ou ficar inacessível. Ausência de dados não equivale a erro de leitura; recuperação e backup requerem desenho próprio. O sistema não promete sincronização ou recuperação entre dispositivos no MVP. Conteúdo privado não deve aparecer em logs ou ser enviado para serviços externos por padrão.
 
-**Preferências:** a direção para este MVP é vinculá-las ao armazenamento local do navegador e dispositivo usados; limpar dados do site pode removê-las. A aplicação deve distinguir valor em uso de valor persistido. Se uma mudança de preferência falhar ao salvar, proposta para Foundation: manter o valor aplicado somente na sessão, sinalizar claramente que não foi salvo e oferecer nova tentativa; ao recarregar, recuperar o último valor efetivamente salvo. A interação exata e o tratamento de falhas de restauração devem ser consolidados por Specs na Change. O [Notion documenta as opções de aparência](https://www.notion.com/help/account-settings), mas este comportamento de falha é uma adaptação proposta para o Content Deck, não uma alegação sobre o Notion.
+**Preferências.** Settings mantém nome, escolha de tema e densidade em um registro no `localStorage` do navegador. Em falha de escrita, o app mantém o valor em uso na sessão, sinaliza a falha e oferece nova tentativa. Se a aplicação for recarregada antes de uma gravação bem-sucedida, a leitura recupera o último valor salvo. Uma falha de leitura bloqueia operações de gravação até uma leitura bem-sucedida. A restauração redefine apenas esse registro. Peças persistidas pelo Studio usam IndexedDB. [Foundation](changes/00-foundation.md) e [Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências).
 
 ## Verificação, observabilidade e evolução
 
@@ -101,4 +83,6 @@ Para cada Change, Specs deriva obrigações de comportamento (BR), qualidade (QR
 Creative Trace descreve relações e origens do conteúdo; diagnóstico operacional explica o funcionamento do sistema; Changes registram decisões e evidências de engenharia. São finalidades distintas. Checks de dependência e ciclos podem ser automatizados quando a implementação existir; o script de boundaries declarado hoje aponta para arquivo ausente e não constitui enforcement. O contrato de colaboração vigente está em [AGENTS.md](../AGENTS.md); os nomes de skills propostos no brief são competências, não uma substituição automática das skills existentes.
 
 ## Ambiente e restrições executáveis
-Observados `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json` e lockfile. O manifesto fixa pnpm 10.6.5 e declara Node `>=22.16.0`; no ambiente de inspeção, Node 26.14.0 e pnpm 10.6.5. Existem scripts para dev, build, typecheck, testes e boundaries, mas apontam em parte para app, testes e tooling ausentes; não são evidência de checks funcionais. O checkout local da UI declara Node `^22.22.0 || >=24`: o limite do projeto precisa ser reconciliado ao integrar. CI, browser e observabilidade não foram demonstrados. Ver [Foundation](changes/00-foundation.md).
+Os manifests declaram scripts de dev, build, typecheck, testes e boundaries. O script de boundaries aponta para um arquivo ausente, `tooling/check-boundaries.mjs`.
+
+A instalação congelada offline foi verificada em cópia sem `node_modules` e sem cache de tarefas, com pnpm `10.6.5` e o store `v10` local já populado. O lockfile permaneceu idêntico e o build, os testes e o preview passaram a partir dessa instalação. A tentativa anterior havia parado por falta do tarball de `@babel/compat-data` no store usado naquela execução. Um ambiente com store vazio precisa obter as dependências registradas no lockfile, incluindo a revisão Git de `@deckjam/ui`. [Histórico da Change 01](changes/01-deckjam-ui.md) e [evidências da Change 08](changes/08-fundacao-visual-ui.md#resultados-e-evidências).

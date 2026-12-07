@@ -17,6 +17,9 @@ importers:
 
   apps/content-deck:
     dependencies:
+      '@content-deck/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@deckjam/ui':
         specifier: git+https://github.com/ricardoadorno/ui.git#main
         version: git+https://github.com/ricardoadorno/ui.git#c86fc5e6fee9ca073ad708c8430967e26a1c12bb(@types/react@19.0.10)(react-dom@19.0.0(react@19.0.0))(react-is@19.3.1)(react@19.0.0)(redux@5.0.1)
@@ -54,6 +57,13 @@ importers:
       '@deckjam/ui':
         specifier: git+https://github.com/ricardoadorno/ui.git#main
         version: git+https://github.com/ricardoadorno/ui.git#c86fc5e6fee9ca073ad708c8430967e26a1c12bb(@types/react@19.0.10)(react-dom@19.0.0(react@19.0.0))(react-is@19.3.1)(react@19.0.0)(redux@5.0.1)
+    devDependencies:
+      '@types/react':
+        specifier: 19.0.10
+        version: 19.0.10
+      react:
+        specifier: 19.0.0
+        version: 19.0.0
 
 packages:
 
