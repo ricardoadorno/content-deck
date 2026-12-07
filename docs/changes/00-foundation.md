@@ -34,7 +34,9 @@ Referências: [Design](../design.md), [Architecture](../architecture.md) e [UI](
 
 ### Obrigações
 
-**BR-01 — abertura e preferências:** abrir o workspace sem conta; distinguir ausência de preferências, que usa padrões, de erro de leitura, que deve ser comunicado sem substituir dados existentes. Settings valida e mantém nome, tema e densidade; o shell apresenta os valores em uso. Valores padrão e regras concretas de validação ainda precisam ser definidos antes da implementação correspondente.
+**BR-01 — abertura e preferências:** abrir o workspace sem conta; distinguir ausência de preferências, que usa padrões, de erro de leitura, que deve ser comunicado sem substituir dados existentes. Settings valida e mantém nome, tema e densidade; o shell apresenta os valores em uso.
+
+**Decisão local para execução:** padrões iniciais e de restauração: nome `Content Deck`, tema `sistema`, densidade `confortável`. Nome precisa conter texto após remoção de espaços nas extremidades; gravar o nome assim normalizado. Tema e densidade aceitam somente as opções previstas em Product. Dados persistidos ilegíveis ou inválidos são falha de leitura, não ausência; não substituí-los automaticamente. São escolhas locais para iniciar a realização, revisáveis conforme evidência.
 
 **BR-02 — estado e falhas:** uma alteração válida é aplicada e só é informada como salva após confirmação da gravação. Adota-se a proposta de Context para falha: manter o valor em uso na sessão, sinalizar que não está salvo e permitir tentar novamente; ao recarregar, ler o último valor persistido. Dados inválidos não alteram o valor salvo. O tema sistema persiste como escolha e seu resultado acompanha mudanças do sistema enquanto selecionado.
 
@@ -48,11 +50,19 @@ Referências: [Design](../design.md), [Architecture](../architecture.md) e [UI](
 
 ### Coordenação e continuidade
 
-Base inspecionada em `b9a06f04b13f142702222a00b08bdce50aea2673`: `apps/` vazio, sem app ou testes versionados; Node `v26.14.0`, pnpm `10.6.5`. Scripts raiz referenciam app e testes ausentes e não demonstram checks funcionais. O lockfile contém entradas históricas que não comprovam os respectivos arquivos. A integração visual depende da [UI](01-deckjam-ui.md); a realização deve coordenar as duas Changes sem tratar instalação como jornada concluída. Antes de delegar, definir defaults e validação e delimitar fatias, ambiente, arquivos e comandos; não há tarefa de implementação delegada para Foundation.
+Base inspecionada em `b9a06f04b13f142702222a00b08bdce50aea2673`: `apps/` vazio, sem app ou testes versionados; Node `v26.14.0`, pnpm `10.6.5`. Scripts raiz referenciam app e testes ausentes e não demonstram checks funcionais. O lockfile contém entradas históricas que não comprovam os respectivos arquivos. A integração visual depende da [UI](01-deckjam-ui.md); a realização deve coordenar as duas Changes sem tratar instalação como jornada concluída.
+
+**FOUND-S-01 — implementação delegada:** base Git `e65e6542968b403689d82ce6c03f745b774e9a36` com esta decisão e registro Specs não commitados. Escopo: app Foundation e integração UI necessária, com BR/QR/VR/OR acima e verificação proporcional. Executor autorizado a alterar `apps/content-deck/`, `packages/ui/`, manifests/configurações técnicas raiz e lockfile; `docs/`, `.agents/` e `AGENTS.md` somente leitura. Sem isolamento de filesystem imposto pela ferramenta; Specs deve revisar o diff. Resolver acesso à UI somente pelos meios já disponíveis, sem expor credenciais; se bloqueado, relatar e avançar nas partes independentes sem substituir a biblioteca por outra. Retorno deve identificar comandos, evidências, lacunas e paths alterados.
+
+**Estado:** Executor retornou implementação parcial para revisão; Specs inspecionou os caminhos alterados e os testes, pediu e recebeu ajuste de foco do diálogo. Os caminhos técnicos alterados estão dentro da autorização; sem isolamento imposto, esta revisão não garante enforcement. A instalação reproduzível é bloqueio para concluir a integração. Concorrência entre abas e acessibilidade completa não foram demonstradas; verificar cenários restantes de VR-01 antes da aceitação.
 
 ### Resultados e evidências
 
-Inspeção somente leitura confirmou a ausência de app e testes na base indicada. Jornadas, persistência, integração e disponibilidade não demonstradas; nenhum teste de produto foi executado nesta revisão.
+Em diff não commitado sobre a base acima, o Executor criou app, Settings, testes e configuração e alinhou o requisito de Node no manifesto raiz à revisão de UI em cache. Em Node `v26.14.0` e pnpm `10.6.5`, relatou `pnpm check` aprovado (typecheck, cinco testes unitários e build) e `pnpm test:e2e` aprovado (seis jornadas Chromium: persistência real, falhas injetadas, tema de sistema, restauração, navegação estreita e foco de diálogo). Specs verificou `git diff --check` e inspecionou implementação e testes; os resultados de execução são reportados pelo Executor.
+
+Esses checks usaram symlinks locais para dependências em cache e `@deckjam/ui` na revisão `c86fc5e6fee9ca073ad708c8430967e26a1c12bb`, não uma instalação limpa. Para Chromium foram necessárias bibliotecas e fontes temporárias em `apps/content-deck/node_modules/.browser-libs/`, além do navegador em cache; o ambiente não é reproduzível pelo lockfile. Falha de autenticação impediu atualizar o lockfile e verificar a revisão atual da origem. As jornadas verificadas não demonstram instalação congelada, suporte geral de acessibilidade ou operação entre abas. Nenhuma aceitação final ou disponibilidade reproduzível declarada.
+
+**Atualização posterior:** o responsável instalou as dependências e atualizou o lockfile; a execução UI-S-02 verificou a interface instalada, ajustou texto longo e executou oito jornadas no Chromium. A instalação congelada em cópia limpa continuou bloqueada por autenticação não interativa; detalhes e limites na [Change UI](01-deckjam-ui.md). O registro anterior descreve o estado histórico, não o lockfile atual.
 
 ## Comunicação [Product · Context · Specs]
 
