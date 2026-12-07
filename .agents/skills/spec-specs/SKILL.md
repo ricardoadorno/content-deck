@@ -9,6 +9,7 @@ Use AGENTS.md, definição Specs, Change atual, suas consultas e referências pe
 
 ## Operações (não sequenciais)
 ### Consolidar obrigações
+As Changes semeadas são propostas de trabalho, não especificações prontas ou autorização de execução. Use pistas iniciais como hipóteses; estabeleça obrigações, autoridade, revisão e ambiente antes de delegar a parte correspondente.
 - Comportamento: entradas, operações, efeitos, resultados, limites e contratos.
 - Qualidade: segurança, integridade, compatibilidade, acessibilidade, desempenho e outras garantias pertinentes.
 - Estado: autoridades, estados válidos e impossíveis, transições, invariantes, falhas, exceções, concorrência e recuperação conforme risco. Máquina explícita somente se justificada.

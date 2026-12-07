@@ -1,4 +1,6 @@
-# Spec — contrato compartilhado
+# Content Deck — contrato compartilhado Spec
+
+Este repositório implementa o Content Deck. Comece pelo [mapa do projeto](docs/context.md); consulte [Product](docs/product.md), [Design](docs/design.md) e [Architecture](docs/architecture.md) conforme a necessidade. A biblioteca de UI adotada é `@deckjam/ui`; confirme a integração real e siga o design. Os documentos e Changes iniciais são sementes de direcionamento, não comprovação de implementação nem autorização geral para executar roadmap. Não substitua a aplicação existente; reconcilie o scaffold real com as fontes antes de mudanças dependentes. Não introduza estruturas separadas `product/`, `specs/` ou `changes/` na raiz para o Spec.
 
 ## Responsabilidades
 

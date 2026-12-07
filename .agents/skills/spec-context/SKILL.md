@@ -8,6 +8,7 @@ description: Contextualizar mudanças, investigar arquitetura e design, refinar 
 Use AGENTS.md, definição Context, `docs/context.md`, a Change e as referências relevantes. Aprofunde design, arquitetura, contratos, fluxos, ADRs, migrations e código/testes conforme dúvida, risco ou discrepância. História completa não é leitura inicial.
 
 ## Operações (não sequenciais)
+- **Fundar/reconciliar o ambiente:** quando o projeto for novo para o agente, use o mapa para localizar manifests, scripts, código e testes reais; revise as sementes de design, arquitetura e Changes. Confirme a integração da UI adotada no documento de Design, sem inventar exports ou versões. Registre somente fatos observados e proponha ajustes. Não crie scaffold ou execute mudanças por pressuposição.
 - **Investigar:** localize implementação, padrões e autoridade; diferencie realidade observada, decisão vigente e proposta. Registre fontes e lacunas. Não presuma documentação atualizada.
 - **Refinar:** confronte necessidade com o sistema; descreva fronteiras, impactos, dependências, restrições, alternativas e decisões. Consulte Product quando mudar significado/escopo; consulte Specs sobre viabilidade técnica. Não transforme proposta em aprovação.
 - **Preservar:** mantenha contratos e padrões adequados; questione acoplamentos e inconsistências. Proponha checks mecânicos para regras críticas ou violações recorrentes; encaminhe realização a Specs.

@@ -1,13 +1,30 @@
-# Context — mapa do sistema
+# Context — mapa do Content Deck
 
-Visão geral: ainda não levantada. Registre fatos confirmados, fontes e lacunas.
+Responsável: Context. Este é um mapa, não uma cópia do conhecimento. Projeto de uso pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A configuração foi semeada a partir do Product & Engineering Brief e da escolha explícita de `@deckjam/ui`; nenhum repositório de aplicação foi inspecionado nesta exportação.
 
-- Intenção de produto: [Product](product.md)
-- Princípios e padrões: [Design](design.md)
-- Estrutura e tecnologias: [Architecture](architecture.md)
-- Trabalho compartilhado: [Change template](changes/change.template.md)
-- Especificação, tarefas, progresso e evidências: seção Specs de cada Change; expansões opcionais em `changes/<slug>/`, referenciadas na Change.
+## Onde buscar
+| Pergunta | Fonte primária | Responsável |
+|---|---|---|
+| Por que, para quem, capacidades e prioridades? | [Product](product.md) | Product |
+| Princípios, UI, experiência e restrições? | [Design](design.md) | Context |
+| Stack, fronteiras, autoridades, organização? | [Architecture](architecture.md) | Context |
+| Qual transformação, refinamento e obrigações? | `changes/<slug>.md`; [template](changes/change.template.md) | Product / Context / Specs, por seção |
+| Como retomar trabalho e recuperar evidências? | Seção Specs da Change, revisão e referências reais | Specs |
+| Como operar agentes e permissões? | [AGENTS.md](../AGENTS.md) | Contrato compartilhado |
+| Auditoria do fluxo? | [spec-validation](../.agents/skills/spec-validation/SKILL.md), somente sob demanda | Auditoria somente leitura |
 
-Responsáveis: Product mantém intenção; Context mantém este mapa, design, arquitetura e conhecimento sistêmico; Specs mantém a realização técnica. Todos compartilham `docs/`, sem autoridade automática sobre documentos alheios. Identifique o responsável dos novos artefatos.
+O roadmap e as referências de Changes ficam no Product. Decisões, features, fluxos, ADRs, migrations documentais e discovery podem ganhar arquivos próprios em `docs/` quando necessário; não criar diretórios vazios. Não carregar todos os arquivos de Changes ou referências da skill de validação.
 
-Adicione links locais para features, módulos, fluxos, contratos, ADRs, migrations e histórico somente quando existirem. Registre como localizar código e testes, comandos reais de build/verificação, execução local, browser e telemetria quando disponíveis. Não carregue todo o histórico para investigar uma mudança. Comece pelas referências da Change e aprofunde por escopo, dúvida, risco ou discrepância; verifique a realidade quando a informação for insuficiente.
+## Orientação inicial no repositório real
+Ao atuar pela primeira vez, Context recupera somente evidência necessária à Change: raiz, README existente, manifests, lockfile, workspace, scripts, configurações, código e testes afetados. Verifica o que o brief relata, distingue decisão explícita de proposta e de realidade observada, registra caminhos/comandos/limitações e comunica divergências. Não recria scaffold nem substitui código por suposições. Se a aplicação não estiver disponível, mantém lacunas e não inventa resultados. Product pode trabalhar em intenção sem esperar a inspeção; Specs pode preparar obrigações independentes, sem despachar realização dependente de informação faltante.
+
+## Capacidades de engenharia a descobrir
+- Localização do app, módulos e biblioteca `@deckjam/ui`; versão/exports, resolução e compatibilidade de estilos.
+- Comandos reais de instalação, dev, build, typecheck, lint, testes unitários e E2E; scripts existentes, requisitos do ambiente e dados de teste.
+- Persistência local, browser e inspeção de estado; logs locais, mecanismos de diagnóstico e limites de privacidade.
+- Disponibilidade de subagentes, isolamento, permissões de arquivos e retorno de evidências. Não alegar enforcement sem verificação.
+
+Registre os comandos e referências confirmados aqui ou no documento proprietário; não copie logs extensos. Use a [Change Foundation](changes/00-foundation.md) como investigação inicial sugerida. A [Change UI](changes/01-deckjam-ui.md) refina a adoção da biblioteca, sem presumir APIs.
+
+## Aprofundamento progressivo
+AGENTS.md → definição e skill do papel → Change atual e suas consultas → partes pertinentes dos documentos duráveis → código/testes/runtime conforme necessidade. Não são fases de leitura. Investigue divergência na fonte, preserve autoridade e atualize a documentação após evidência. Subordinados consultam somente o necessário e nunca escrevem em `docs/` ou configurações de agentes.
