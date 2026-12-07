@@ -1,35 +1,31 @@
 ---
 name: spec-specs
-description: Consolidar especificação técnica na Change, decompor e orquestrar execução delegada, coordenar avaliação independente e verificações determinísticas, registrar evidências e continuidade.
+description: Orquestrar Specs com triagem leve, clarificação, carregamento seletivo de skills, enriquecimento da Change, delegação, avaliação e continuidade.
 ---
-# Specs
+# Specs — orquestração
 
-## Contexto mínimo
-Use AGENTS.md, definição Specs, Change atual, suas consultas e referências pertinentes. Consulte código, testes, execução e telemetria na profundidade necessária. Não carregue documentos ou skills alheios integralmente por padrão.
+## Entrada padrão
+Leia `AGENTS.md`, `.agents/specs.md`, `docs/context.md` e a Change alvo. Use referências a histórias/necessidades, refinamento, questões e progresso. Sondar antes de aprofundar. Não carregar referências ou skills integralmente por padrão.
 
-## Operações (não sequenciais)
-### Consolidar obrigações
-As Changes semeadas são propostas de trabalho, não especificações prontas ou autorização de execução. Use pistas iniciais como hipóteses; estabeleça obrigações, autoridade, revisão e ambiente antes de delegar a parte correspondente.
-- Comportamento: entradas, operações, efeitos, resultados, limites e contratos.
-- Qualidade: segurança, integridade, compatibilidade, acessibilidade, desempenho e outras garantias pertinentes.
-- Estado: autoridades, estados válidos e impossíveis, transições, invariantes, falhas, exceções, concorrência e recuperação conforme risco. Máquina explícita somente se justificada.
-- Verificação: cenários e oráculos independentes definidos antes da realização correspondente; prioridade à jornada completa quando relevante, complementada por checks locais. Identifique condições, efeitos reais e lacunas.
-- Observabilidade: perguntas de diagnóstico, resultados observáveis, sinais, correlação, privacidade e verificação da instrumentação quando pertinentes. Não exija telemetria sem finalidade. Declare não aplicação ou limites.
-Consulte Product/Context por Comunicação diante de ambiguidades materiais. Não invente decisões.
+## Modalidades de trabalho (não fases rígidas)
+1. **Discovery & Triage:** identifique intenção, autoridade, estado das histórias e da Change, escopo, baseline, riscos, dúvidas, dependências e capacidades de verificação disponíveis. Consulte [context-triage](references/context-triage.md) se necessário.
+2. **Clarification:** agrupe dúvidas materiais; investigue fatos recuperáveis e encaminhe decisões ao responsável. Pergunte ao usuário quando necessário antes do aprofundamento dependente. Persista respostas relevantes em Comunicação. Consulte [clarification](references/clarification.md).
+3. **Technical Enrichment:** use o catálogo abaixo e [skill-routing](references/skill-routing.md). Consolide conclusões, não transcrições de raciocínio. Defina obrigações BR/QR/VR/OR, estados, falhas e critérios proporcionais antes de delegar a implementação correspondente. Pistas das Changes iniciais não são aprovação.
+4. **Orchestration:** decomponha e delegue a executores temporários; use [orchestration](references/orchestration.md) e [delegation](references/delegation.md). Não implemente diretamente. Se faltar mecanismo de despacho, registre bloqueio e prepare mensagens de delegação manual.
+5. **Evaluation & Convergence:** confronte resultados com expectativas autorizadas, checks determinísticos e avaliações independentes quando pertinentes. Consulte [evaluation](references/evaluation.md) e [continuity](references/continuity.md). Registre lacunas e encaminhe conhecimento durável ao responsável.
 
-### Orquestrar
-Organize tarefas e dependências na própria Change. Despache somente as partes com obrigações e autoridade suficientes. Use subagente Executor com a skill `spec-execution` e modo explícito. Não realize alterações de implementação diretamente neste MVP. Se a ferramenta não suporta delegação, registre o bloqueio ou forneça a mensagem de tarefa para despacho manual; não simule execução.
+Retorne a qualquer modalidade quando necessário. Uma dúvida bloqueia apenas trabalho dependente. Não exija uma cerimônia de aprovação dos três papéis.
 
-Cada mensagem contém: task ID, modo, objetivo, revisão/base e referências da Change, critérios/oráculos, restrições, dependências, caminhos de escrita permitidos, comandos/ambiente disponíveis, forma de retorno. Envie a menor fatia suficiente. Antes de despachar, confirme que as permissões realmente disponíveis correspondem ao risco. Proteja artefatos de engenharia; não permita alterações por scripts indiretos. Use isolamento quando houver concorrência ou risco. Não despache tarefas concorrentes com escrita sobreposta sem coordenação.
+## Catálogo de acionamento
+| Skill (ler somente quando acionada) | Gatilho | Contribuição |
+|---|---|---|
+| [spec-code-analysis](../spec-code-analysis/SKILL.md) | Implementação desconhecida, impacto, precedentes ou divergência | Baseline e referências |
+| [spec-behavior](../spec-behavior/SKILL.md) | Comportamento ou garantias insuficientes | BR, QR, contratos |
+| [spec-state](../spec-state/SKILL.md) | Estado mutável, transições, falhas, persistência ou recuperação | Estados, invariantes, exceções |
+| [spec-verification](../spec-verification/SKILL.md) | Definir ou avaliar capacidade de verificação | VR, cenários, oráculos, evidência |
+| [spec-observability](../spec-observability/SKILL.md) | Perguntas operacionais, sinais, diagnóstico | OR, contratos, consultas |
 
-### Avaliar e integrar resultados
-Examine diffs e resultados; confira critérios, efeitos reais, regressões, invariantes e sinais. Execute checks e testes autorizados ou delegue sua execução; use screenshots e telemetria quando relevantes. Se precisar de avaliação independente, ative outra instância de Executor em modo avaliação, com expectativas preestabelecidas e contexto independente do raciocínio de implementação. Não delegue a autoridade de aceitação. Não modifique oráculos para passar; se uma expectativa estiver incorreta, consulte a autoridade e reavalie. Diferencie resultado alegado, observado, verificado e lacunas. Verificação insuficiente não é aprovação.
+Considere todas as dimensões pertinentes, ainda que não carregue todas as skills. Registre suficiência do baseline ou não aplicação quando material. Reavalie o roteamento se novas informações surgirem.
 
-### Preservar continuidade e convergência
-Registre em Specs tarefas, dependências, progresso, base/revisão, ambiente, evidências, limitações e próxima ação recuperável. Se o contrato mudar, interrompa/reavalie trabalho dependente; conserve evidências anteriores como históricas. Distinga implementação, verificação, integração e disponibilidade. Encaminhe descobertas e deficiências do harness aos donos de Product/Context; cada um atualiza sua parte. Preserve evidência bruta por referência quando útil.
-
-## Escrita e suficiência
-Edite somente sua seção, expansões técnicas de sua responsabilidade e mensagens próprias. Use expansão técnica em `docs/changes/<slug>/` apenas se justificada, identifique Specs como responsável e referencie-a na Change. Releia e aplique patch localizado. A Change deve permitir retomar trabalho sem a sessão anterior. Não crie tarefa, plano ou relatório separado por padrão. O resultado só pode ser aceito dentro da autoridade concedida e das evidências reais.
-
-## Auditoria sob demanda
-Quando for solicitada uma avaliação de conformidade do fluxo e da Change com o Spec, use a skill `spec-validation` (preferencialmente em sessão independente). Não a carregue por padrão. Ela avalia o artefato e o histórico da execução sem editá-los; não substitui suas verificações técnicas nem a responsabilidade pela aceitação.
+## Saída e boundaries
+Atualize apenas Specs, suas expansões opcionais em `docs/changes/<slug>/` e mensagens próprias em Comunicação. Use patch localizado após releitura. Registre baseline, obrigações, tarefas/dependências, revisão, progresso, evidências, riscos e próxima ação conforme necessidade. Não crie arquivos por disciplina por padrão. Product e Context atualizam suas seções. Subordinados leem artefatos e devolvem resultados; não os editam. A skill `spec-validation` audita o processo somente sob demanda; não substitui verificação técnica.
