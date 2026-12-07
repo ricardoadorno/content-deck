@@ -8,15 +8,27 @@ Situação inicial: proposta para investigação/refinamento; nenhuma execução
 
 ## Product — intenção [Product]
 
-US-01–06 e US-20 (falhas). Quero acessar o workspace, navegar, personalizar nome, tema claro/escuro/sistema e densidade confortável/compacta, manter preferências entre sessões e restaurar padrões sem afetar outros dados. Aceitação de produto: aplicação inicia, preferências válidas são aplicadas e recuperadas, restauração confirmada é limitada às preferências e falhas são distinguíveis de sucesso. Home básico com ações rápidas e recentes é candidato a refinamento, não obrigação adicional já aprovada.
+US-01–06 e US-20 (falhas). A pessoa acessa o aplicativo web local-first e navega diretamente pelo workspace, sem conta. Pode personalizar o nome, o tema claro/escuro/sistema e a densidade confortável/compacta; as preferências devem permanecer entre sessões no ambiente local.
 
-Referência: [Product](../product.md). Intenção inicial descritiva; decisões de comportamento pendentes devem ser discutidas e registradas quando afetarem o trabalho.
+**Aceitação de produto:**
+- A aplicação abre e permite navegar entre as áreas disponíveis e acessar as configurações. Áreas ainda indisponíveis não são apresentadas como funcionais.
+- A mudança válida de preferência é refletida na interface; ao retornar, a preferência salva é recuperada. O tema sistema acompanha a preferência atual do sistema, inclusive quando ela muda durante o uso.
+- A restauração informa seu alcance e pede confirmação; ao confirmar, restaura os padrões de nome, tema e densidade, sem alterar outros dados. Cancelar preserva as preferências.
+- Uma falha ao salvar ou restaurar é comunicada de modo distinguível de sucesso, sem afirmar que uma mudança foi persistida quando não foi.
+
+Home com ações rápidas e recentes continua candidata a refinamento, sem obrigação adicional já aprovada. Referência: [Product](../product.md); a natureza web local-first e a navegação direta foram esclarecidas pelo responsável.
 
 ## Context — refinamento [Context]
 
-**Refinamento inicial proposto, não investigação executada:** O brief relata scaffold de Foundation e Settings, mas build e E2E não foram verificados nesta exportação. Investigar a aplicação real, scripts, navegação, armazenamento de preferências, tema/densidade e relação de `packages/ui` com a biblioteca adotada. Localizar comandos reproduzíveis e testes; registrar gaps. Preservar implementação válida, não reconstruir por padrão. A Change de UI pode colaborar simultaneamente; evitar tarefas com escrita sobreposta.
+**Observado:** o repositório contém configuração pnpm/Turbo, mas `apps/` está vazio e não há aplicação, módulo Settings ou testes versionados. Os scripts que apontam para `apps/content-deck` não demonstram uma aplicação funcional. Não é possível inferir mecanismo de persistência ou comportamento existente.
 
-Referências: [Context](../context.md), [Design](../design.md), [Architecture](../architecture.md). Realidade observada, decisões adicionais e reconciliação: pendentes de investigação/evidência.
+**Fluxos a realizar:** ao abrir, carregar preferências locais ou os padrões quando ainda não houver preferências; distinguir ausência de dados de falha de leitura. A navegação apresenta apenas áreas disponíveis. Em configurações, validar alterações, aplicá-las e informar falhas de gravação sem afirmar persistência. A escolha “sistema” resolve o tema pelo sistema e reage a alterações enquanto ativa; guardar a escolha, não apenas a cor resolvida. Restauração pede confirmação, altera somente preferências e preserva-as ao cancelar; a estratégia de estado exibido após falha de gravação precisa ser especificada sem esconder a falha.
+
+Settings é autoridade candidata para nome, tema e densidade; o shell consome preferências, enquanto a biblioteca visual fornece controles e estilos. Detalhes de armazenamento, inicialização e recuperação permanecem a definir com Specs; não há evidência para migrar dados existentes. A Change de UI fornece a integração visual e não comprova, por si, persistência ou navegação.
+
+**Orientação de Context:** layout mínimo inspirado no Notion, conforme [Design](../design.md). Preferências são locais ao navegador e dispositivo; limpar dados do site pode apagá-las. Em falha de gravação, propõe-se manter o valor na sessão, indicar que não foi salvo e oferecer nova tentativa; após recarregar, recuperar o último valor persistido. Specs deve detalhar estados e falha de restauração; a proposta não demonstra comportamento implementado.
+
+Referências: [Design](../design.md), [Architecture](../architecture.md) e [UI](01-deckjam-ui.md).
 
 ## Specs — realização [Specs]
 

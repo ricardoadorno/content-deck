@@ -8,31 +8,33 @@ Situação inicial: proposta para investigação/refinamento; nenhuma execução
 
 ## Product — intenção [Product]
 
-Necessidade transversal: manter interface coerente com a identidade do Content Deck, acessível e consistente nos temas e densidades. A biblioteca de UI foi escolhida explicitamente pelo responsável; não é uma nova feature nem autorização para redesenhar toda a aplicação.
+Necessidade transversal: manter a interface web coerente com a identidade do Content Deck, acessível e consistente nos temas e densidades. A biblioteca de UI foi escolhida explicitamente pelo responsável; não é uma nova feature nem autorização para redesenhar toda a aplicação.
 
-Referência: [Product](../product.md). Intenção inicial descritiva; decisões de comportamento pendentes devem ser discutidas e registradas quando afetarem o trabalho.
+**Alcance e aceitação de produto:** inicialmente, considerar as superfícies da Foundation, em particular navegação e configurações, em coordenação com essa Change. A pessoa reconhece os controles e seus estados, consegue percorrer e operar essas jornadas por teclado e mantém uma experiência legível e consistente nos temas e densidades oferecidos. A adoção não deve retirar comportamentos necessários dessas jornadas. A escolha da biblioteca, isoladamente, não demonstra esses resultados.
+
+Se uma lacuna ou incompatibilidade exigir mudança relevante de experiência ou de alcance, a alternativa deve ser discutida antes de tratá-la como decisão de produto. Referência: [Product](../product.md).
 
 ## Context — refinamento [Context]
 
-**Refinamento inicial proposto, não investigação executada:** Decisão de adoção: `@deckjam/ui`. Localizar dependência, versão, exports, documentação, tokens, resolução no workspace/registry, estilos e suporte a tema/densidade. Confrontar `packages/ui` e componentes existentes; não duplicar recursos nem presumir API. Propor integração mínima e manter contratos; falta de componente ou incompatibilidade deve ser comunicada. Não modificar a biblioteca externa sem autorização. Consultar [Design](../design.md) e [Architecture](../architecture.md).
+**Decisão do responsável:** instalar a biblioteca a partir de `git+https://github.com/ricardoadorno/ui.git#main` e manter `packages/ui` para componentes de UI mais complexos que a biblioteca não cobre. O pacote local compõe a API pública da biblioteca quando útil, sem incorporar regras ou dados de domínio; não é um clone da biblioteca. Adicionar componentes conforme uma necessidade concreta.
 
-Referências: [Context](../context.md), [Design](../design.md), [Architecture](../architecture.md). Realidade observada, decisões adicionais e reconciliação: pendentes de investigação/evidência.
+**Investigação:** no checkout local da biblioteca, o manifesto declara `@deckjam/ui` 0.1.0, React/React DOM 19 como peers, exportações TSX e CSS fonte e Node `^22.22.0 || >=24`; o README indica Tailwind 4, exportações públicas e Storybook. O checkout local não comprova o conteúdo da `main` remota nem a instalação. O manifesto deste workspace permite Node `>=22.16.0`, intervalo mais amplo que o suportado pela biblioteca. A integração precisa confirmar versões efetivamente resolvidas, compilação TSX/CSS, temas e densidade no consumidor. A referência a `main` pode mudar: o lockfile deve registrar a revisão resolvida e a atualização deve ser deliberada.
+
+Existe a skill global `deckjam-ui`, que orienta a inspecionar exports, exemplos, tokens e compatibilidade; README e Storybook complementam seu uso. Não há evidência de necessidade de outra skill específica agora. Referências: [Design](../design.md), [Architecture](../architecture.md) e resultados de Specs abaixo.
 
 ## Specs — realização [Specs]
 
 ### Obrigações
 
-**Pistas iniciais (não especificação consolidada):** Candidatos: validar importações/build real, interação e teclado, estados visuais e temas/densidade quando suportados. Evidência visual pode complementar testes de comportamento. Não inventar componentes, versão ou resultados; se dependência indisponível, registrar bloqueio e discutir alternativa.
-
-Comportamento, qualidade, estado/exceções, verificação/oráculos e observabilidade: aprofundar proporcionalmente antes da delegação correspondente; justificar itens não aplicáveis. Respeitar questões e decisões de Product/Context.
+**Fatia autorizada — instalação:** registrar a dependência Git solicitada pelo responsável e criar `packages/ui` como pacote local para futura composição de componentes complexos ausentes da biblioteca, sem inventar componentes nem modificar a biblioteca externa. A instalação deve preservar a identidade real do pacote e ser reproduzível pelo lockfile; erro de autenticação ou resolução não constitui instalação. Confirmar o manifesto, a entrada no lockfile e resolução com pnpm; examinar documentação, exports e compatibilidade quando acessíveis. Não comprova integração na aplicação, temas, densidade, interação, teclado ou acessibilidade: essas obrigações permanecem para a realização da interface. Para esta fatia, diagnóstico é o resultado explícito dos comandos; telemetria não se aplica. Não expor credenciais.
 
 ### Coordenação e continuidade
 
-Nenhuma tarefa delegada. Revisão/base, escopo autorizado, dependências, ambiente e progresso ainda não registrados. A mudança pode amadurecer por contribuições independentes.
+**UI-S-01 — instalação bloqueada:** base `614906a1b9036b33fb19147a6402dc38566c5402` com alterações pré-existentes em documentos; execução delegada em modo implementação ao Executor. Escrita restrita a manifests, lockfile e configuração técnica necessária; `docs/`, `.agents/` e `AGENTS.md` são somente leitura para o Executor. O workspace não dispõe de isolamento de filesystem imposto pela ferramenta; Specs revisou o diff técnico. Dependência: acesso Git à origem solicitada. Não há aplicação presente para validar uma jornada visual nesta fatia.
 
 ### Resultados e evidências
 
-Não executado nesta exportação. Implementação no repositório real: desconhecida; verificação, integração e disponibilidade: não demonstradas. Registrar resultados reais, lacunas e conhecimento a reconciliar quando houver execução.
+O Executor criou `packages/ui/package.json` com o pacote privado `@content-deck/ui` e a origem Git solicitada para `@deckjam/ui`; revisão do diff técnico confirmou que o lockfile não foi modificado. `pnpm add` encontrou incompatibilidade entre store existente e pnpm 10; a tentativa com `--lockfile-only --ignore-scripts` alcançou Git, mas o acesso SSH falhou por chave pública. Após a informação de que o acesso havia sido configurado, nova consulta Git HTTPS sem prompt falhou por falta de credencial disponível no processo. `pnpm --filter @content-deck/ui list --depth 0` não mostrou dependência instalada. O manifesto é intenção declarada, não prova de instalação; integração, resolução reproduzível e disponibilidade não demonstradas. Próxima ação: disponibilizar autenticação Git no ambiente de execução e repetir a instalação, gerando e verificando lockfile; resolver o store pnpm de modo não destrutivo. Node `v26.14.0`, pnpm `10.6.5`.
 
 ## Comunicação [Product · Context · Specs]
 

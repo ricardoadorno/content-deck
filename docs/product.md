@@ -5,7 +5,7 @@ Responsável: Product. Fonte inicial: Content Deck — Product & Engineering Bri
 ## Visão e problema
 Workspace pessoal de investigação, organização, exploração e produção de conteúdo digital, no ecossistema DeckJam (Information & Creative Systems). Reduzir a distância entre encontrar informação interessante e utilizá-la em uma produção concreta: transformar referências, ideias e materiais em repertório recuperável, classificável, relacionável e manipulável.
 
-Uso pessoal inicialmente, independente dos demais produtos DeckJam; SaaS é possibilidade posterior, não compromisso. Laboratório de representação, classificação, recuperação, composição, alternativas e decisões criativas, proveniência e futura colaboração humano-agente.
+Uso pessoal inicialmente, independente dos demais produtos DeckJam. O responsável definiu uma aplicação web local-first: a pessoa acessa e navega pelo workspace, com seus dados mantidos localmente entre sessões; não há conta ou sincronização no MVP. SaaS é possibilidade posterior, não compromisso. Laboratório de representação, classificação, recuperação, composição, alternativas e decisões criativas, proveniência e futura colaboração humano-agente.
 
 **Loop:** capturar → organizar → explorar → selecionar → compor → revisar → reutilizar. Atividades independentes e iterativas, sem impor sequência linear.
 

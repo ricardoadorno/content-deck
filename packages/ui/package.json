@@ -1,0 +1,9 @@
+{
+  "name": "@content-deck/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@deckjam/ui": "git+https://github.com/ricardoadorno/ui.git#main"
+  }
+}

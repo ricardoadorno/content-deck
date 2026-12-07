@@ -1,6 +1,6 @@
 # Context — mapa do Content Deck
 
-Responsável: Context. Este é um mapa, não uma cópia do conhecimento. Projeto de uso pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A configuração foi semeada a partir do Product & Engineering Brief e da escolha explícita de `@deckjam/ui`; nenhum repositório de aplicação foi inspecionado nesta exportação.
+Responsável: Context. Este é um mapa, não uma cópia do conhecimento. Projeto pessoal DeckJam para investigação e criação, em fundação técnica/MVP. A inspeção da raiz encontrou configurações de workspace, mas nenhum código de aplicação em `apps/`; detalhes e lacunas estão em [Architecture](architecture.md) e nas Changes pertinentes.
 
 ## Onde buscar
 | Pergunta | Fonte primária | Responsável |
@@ -8,6 +8,7 @@ Responsável: Context. Este é um mapa, não uma cópia do conhecimento. Projeto
 | Por que, para quem, capacidades e prioridades? | [Product](product.md) | Product |
 | Princípios, UI, experiência e restrições? | [Design](design.md) | Context |
 | Stack, fronteiras, autoridades, organização? | [Architecture](architecture.md) | Context |
+| Jornadas, estados e composição entre áreas? | [Fluxos](flows.md) | Context |
 | Qual transformação, refinamento e obrigações? | `changes/<slug>.md`; [template](changes/change.template.md) | Product / Context / Specs, por seção |
 | Como retomar trabalho e recuperar evidências? | Seção Specs da Change, revisão e referências reais | Specs |
 | Como operar agentes e permissões? | [AGENTS.md](../AGENTS.md) | Contrato compartilhado |
