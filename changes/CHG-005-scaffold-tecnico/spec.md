@@ -10,6 +10,8 @@ A raiz expõe os comandos do contrato. A verificação de grafo usa dependency-c
 
 ## Verificação
 
+O [VAL-005](validation-ticket.md) detalha o roteiro reproduzível e as capturas da superfície técnica.
+
 - Instalar em diretório limpo com lockfile congelado e executar `pnpm check`.
 - Conferir rotas, recarga, teclado, aplicação do tema e axe com Playwright sobre o build estático.
 - Executar CI com Node/pnpm alinhados e a UI presente no mesmo checkout. Confirmar que o lockfile liga o App ao workspace em `packages/@deckjam/ui` e que a etapa de instalação não precisa de credencial exclusiva para a UI.

@@ -15,3 +15,7 @@ A partir da raiz, `pnpm --filter @deckjam/ui dev` serve o playground. `pnpm --fi
 ## Evolução de uma capacidade
 
 Começar pela unidade que detém a regra ou o mecanismo. Explicitar o import público quando outra unidade precisar atravessar a fronteira. Atualizar o desenho e os contratos afetados na Change. Cobrir a integração com as evidências que correspondem à responsabilidade alterada. [Topologia](../architecture/topology.md) · [Estratégia de verificação](../design/verification.md)
+
+## Fluxos do produto
+
+- [Fluxos técnicos do primeiro recorte](primeiro-recorte.md) descreve escrita, transições, navegação e troca de arquivos.

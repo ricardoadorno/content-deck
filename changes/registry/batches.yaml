@@ -1022,3 +1022,674 @@ batches:
     related_batches:
       - BATCH-016
       - BATCH-017
+  - id: BATCH-019
+    agent: spec
+    scope:
+      needs:
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Refinamento para planejamento
+          anchor: refinamento-para-planejamento
+    inputs:
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escrever e revisar no Studio
+        anchor: escrever-e-revisar-no-studio
+      - artifact: design
+        path: docs/design/persistence.md
+        heading: Unidade de autoridade
+        anchor: unidade-de-autoridade
+      - artifact: design
+        path: docs/design/content-processing.md
+        heading: Texto editável
+        anchor: texto-editável
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Refinamento para planejamento
+        anchor: refinamento-para-planejamento
+    related_batches:
+      - BATCH-013
+      - BATCH-017
+  - id: BATCH-020
+    agent: spec
+    scope:
+      needs:
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Diretrizes de produto para o editor
+          anchor: diretrizes-de-produto-para-o-editor
+    inputs:
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Refinamento para planejamento
+        anchor: refinamento-para-planejamento
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Comportamento do editor
+        anchor: comportamento-do-editor
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Diretrizes de produto para o editor
+        anchor: diretrizes-de-produto-para-o-editor
+    related_batches:
+      - BATCH-019
+  - id: BATCH-021
+    agent: spec
+    scope:
+      needs:
+        - id: N01
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N01 Workspace
+          anchor: n01-workspace
+        - id: N02
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N05
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+        - id: N10
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N10 DeckJam UI
+          anchor: n10-deckjam-ui
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Specification
+          anchor: specification
+    inputs:
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escrever e revisar no Studio
+        anchor: escrever-e-revisar-no-studio
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escolher trabalho no Studio
+        anchor: escolher-trabalho-no-studio
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Importar e exportar conteúdos do Studio
+        anchor: importar-e-exportar-conteúdos-do-studio
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Guardar referências na Library
+        anchor: guardar-referências-na-library
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Diretrizes de produto para o editor
+        anchor: diretrizes-de-produto-para-o-editor
+      - artifact: architecture
+        path: docs/architecture/overview.md
+        heading: Composição em fatias verticais
+        anchor: composição-em-fatias-verticais
+      - artifact: design
+        path: docs/design/persistence.md
+        heading: Unidade de autoridade
+        anchor: unidade-de-autoridade
+      - artifact: design
+        path: docs/design/content-processing.md
+        heading: Texto editável
+        anchor: texto-editável
+      - artifact: design
+        path: docs/design/content-processing.md
+        heading: Troca de arquivos
+        anchor: troca-de-arquivos
+      - artifact: spec
+        path: changes/CHG-005-scaffold-tecnico/spec.md
+        heading: Checkout executável e verificável
+        anchor: checkout-executável-e-verificável
+      - artifact: change
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Integração da UI no workspace
+        anchor: integração-da-ui-no-workspace
+    outputs:
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Integração entre as Changes
+        anchor: integração-entre-as-changes
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-001 Editor e persistência
+        anchor: chg-001-editor-e-persistência
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-002 Listas, busca e preferências
+        anchor: chg-002-listas-busca-e-preferências
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-003 Intercâmbio do Studio
+        anchor: chg-003-intercâmbio-do-studio
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-004 Acervo e intercâmbio da Library
+        anchor: chg-004-acervo-e-intercâmbio-da-library
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-005 Fundação e evidência
+        anchor: chg-005-fundação-e-evidência
+      - artifact: spec
+        operation: created
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Decomposição inicial
+        anchor: decomposição-inicial
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: change
+        operation: updated
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: change
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-01 Criar e retomar um rascunho
+        anchor: tkt-001-01-criar-e-retomar-um-rascunho
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-02 Formatar Markdown no campo
+        anchor: tkt-001-02-formatar-markdown-no-campo
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-03 Revisar concluir e reabrir
+        anchor: tkt-001-03-revisar-concluir-e-reabrir
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-04 Organizar tags compartilhadas
+        anchor: tkt-001-04-organizar-tags-compartilhadas
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/tickets.md
+        heading: TKT-002-01 Escolher trabalho nas listas
+        anchor: tkt-002-01-escolher-trabalho-nas-listas
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/tickets.md
+        heading: TKT-002-02 Buscar e personalizar o Studio
+        anchor: tkt-002-02-buscar-e-personalizar-o-studio
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-003-arquivos-studio/tickets.md
+        heading: TKT-003-01 Importar conteúdos com prévia e conflitos
+        anchor: tkt-003-01-importar-conteúdos-com-prévia-e-conflitos
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-003-arquivos-studio/tickets.md
+        heading: TKT-003-02 Exportar conteúdos selecionados
+        anchor: tkt-003-02-exportar-conteúdos-selecionados
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-004-referencias-library/tickets.md
+        heading: TKT-004-01 Guardar referências no mural
+        anchor: tkt-004-01-guardar-referências-no-mural
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-004-referencias-library/tickets.md
+        heading: TKT-004-02 Trocar referências selecionadas
+        anchor: tkt-004-02-trocar-referências-selecionadas
+    related_batches:
+      - BATCH-013
+      - BATCH-014
+      - BATCH-015
+      - BATCH-018
+      - BATCH-019
+      - BATCH-020
+  - id: BATCH-022
+    agent: spec
+    scope:
+      needs:
+        - id: N01
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N01 Workspace
+          anchor: n01-workspace
+        - id: N02
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N05
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+        - id: N10
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N10 DeckJam UI
+          anchor: n10-deckjam-ui
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Specification
+          anchor: specification
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Specification
+          anchor: specification
+    inputs:
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação do editor
+        anchor: aceitação-do-editor
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação das listas e da busca
+        anchor: aceitação-das-listas-e-da-busca
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação dos arquivos do Studio
+        anchor: aceitação-dos-arquivos-do-studio
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação da Library
+        anchor: aceitação-da-library
+      - artifact: design
+        path: docs/design/verification.md
+        heading: Estratégia de verificação
+        anchor: estratégia-de-verificação
+      - artifact: contracts
+        path: docs/contracts/toolchain.md
+        heading: Contrato da toolchain
+        anchor: contrato-da-toolchain
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Decomposição inicial
+        anchor: decomposição-inicial
+      - artifact: plan
+        path: changes/CHG-005-scaffold-tecnico/plan.md
+        heading: Verificação do scaffold
+        anchor: verificação-do-scaffold
+    outputs:
+      - artifact: spec
+        operation: updated
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Validação automatizada por Change
+        anchor: validação-automatizada-por-change
+      - artifact: spec
+        operation: updated
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Execução e evidências
+        anchor: execução-e-evidências
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/validation-ticket.md
+        heading: VAL-001 Validar a jornada de escrita no Studio
+        anchor: val-001-validar-a-jornada-de-escrita-no-studio
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-01 Criar e retomar um rascunho
+        anchor: tkt-001-01-criar-e-retomar-um-rascunho
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-02 Formatar Markdown no campo
+        anchor: tkt-001-02-formatar-markdown-no-campo
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-03 Revisar concluir e reabrir
+        anchor: tkt-001-03-revisar-concluir-e-reabrir
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/tickets.md
+        heading: TKT-001-04 Organizar tags compartilhadas
+        anchor: tkt-001-04-organizar-tags-compartilhadas
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/validation-ticket.md
+        heading: VAL-002 Validar a escolha de trabalho no Studio
+        anchor: val-002-validar-a-escolha-de-trabalho-no-studio
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/tickets.md
+        heading: TKT-002-01 Escolher trabalho nas listas
+        anchor: tkt-002-01-escolher-trabalho-nas-listas
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/tickets.md
+        heading: TKT-002-02 Buscar e personalizar o Studio
+        anchor: tkt-002-02-buscar-e-personalizar-o-studio
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-003-arquivos-studio/validation-ticket.md
+        heading: VAL-003 Validar a troca de arquivos do Studio
+        anchor: val-003-validar-a-troca-de-arquivos-do-studio
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/tickets.md
+        heading: TKT-003-01 Importar conteúdos com prévia e conflitos
+        anchor: tkt-003-01-importar-conteúdos-com-prévia-e-conflitos
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/tickets.md
+        heading: TKT-003-02 Exportar conteúdos selecionados
+        anchor: tkt-003-02-exportar-conteúdos-selecionados
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-004-referencias-library/validation-ticket.md
+        heading: VAL-004 Validar o acervo e a troca da Library
+        anchor: val-004-validar-o-acervo-e-a-troca-da-library
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-004-referencias-library/tickets.md
+        heading: TKT-004-01 Guardar referências no mural
+        anchor: tkt-004-01-guardar-referências-no-mural
+      - artifact: ticket
+        operation: updated
+        path: changes/CHG-004-referencias-library/tickets.md
+        heading: TKT-004-02 Trocar referências selecionadas
+        anchor: tkt-004-02-trocar-referências-selecionadas
+      - artifact: change
+        operation: updated
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Specification
+        anchor: specification
+      - artifact: ticket
+        operation: created
+        path: changes/CHG-005-scaffold-tecnico/validation-ticket.md
+        heading: VAL-005 Validar a fundação e o DeckJam UI
+        anchor: val-005-validar-a-fundação-e-o-deckjam-ui
+      - artifact: spec
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/spec.md
+        heading: Verificação
+        anchor: verificação
+      - artifact: change
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Specification
+        anchor: specification
+    related_batches:
+      - BATCH-021
+  - id: BATCH-023
+    agent: engineering
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Engineering
+          anchor: engineering
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Engineering
+          anchor: engineering
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Engineering
+          anchor: engineering
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Engineering
+          anchor: engineering
+    inputs:
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Integração entre as Changes
+        anchor: integração-entre-as-changes
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-001 Editor e persistência
+        anchor: chg-001-editor-e-persistência
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-002 Listas, busca e preferências
+        anchor: chg-002-listas-busca-e-preferências
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-003 Intercâmbio do Studio
+        anchor: chg-003-intercâmbio-do-studio
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-004 Acervo e intercâmbio da Library
+        anchor: chg-004-acervo-e-intercâmbio-da-library
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Diretrizes de produto para o editor
+        anchor: diretrizes-de-produto-para-o-editor
+    outputs:
+      - artifact: contracts
+        operation: created
+        path: docs/contracts/acervo-local.md
+        heading: Contrato do acervo local
+        anchor: contrato-do-acervo-local
+      - artifact: contracts
+        operation: created
+        path: docs/contracts/intercambio-local.md
+        heading: Contratos de intercâmbio local
+        anchor: contratos-de-intercâmbio-local
+      - artifact: docs
+        operation: created
+        path: docs/flows/primeiro-recorte.md
+        heading: Fluxos técnicos do primeiro recorte
+        anchor: fluxos-técnicos-do-primeiro-recorte
+      - artifact: plan
+        operation: created
+        path: changes/refinement/plans/PLN-001-integracao-primeiro-recorte.md
+        heading: Passagem para execução
+        anchor: passagem-para-execução
+      - artifact: change
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Engineering
+        anchor: engineering
+      - artifact: change
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Engineering
+        anchor: engineering
+      - artifact: change
+        operation: created
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Engineering
+        anchor: engineering
+      - artifact: change
+        operation: created
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Engineering
+        anchor: engineering
+    related_batches:
+      - BATCH-021
+      - BATCH-022
+  - id: BATCH-024
+    agent: execution
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: plan
+        path: changes/refinement/plans/PLN-001-integracao-primeiro-recorte.md
+        heading: Passagem para execução
+        anchor: passagem-para-execução
+      - artifact: plan
+        path: changes/refinement/plans/PLN-001-integracao-primeiro-recorte.md
+        heading: Ordem de integração
+        anchor: ordem-de-integração
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Execução e evidências
+        anchor: execução-e-evidências
+      - artifact: ticket
+        path: changes/CHG-005-scaffold-tecnico/validation-ticket.md
+        heading: Evidência e inspeção
+        anchor: evidência-e-inspeção
+    outputs: []
+    related_batches:
+      - BATCH-022
+      - BATCH-023

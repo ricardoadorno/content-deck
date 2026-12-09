@@ -2,7 +2,7 @@
 
 ## Texto editável
 
-Markdown é a direção técnica para texto interoperável. O uso de Markdown como comportamento visível do editor do primeiro recorte continua em decisão de produto. A infraestrutura mantém estas responsabilidades distintas.
+Markdown é a direção técnica para texto interoperável. Produto aprovou formatação no próprio campo para o primeiro recorte. A [composição do editor](../flows/primeiro-recorte.md#markdown-no-campo) detalha a apresentação sem modificar a fonte. A infraestrutura mantém estas responsabilidades distintas.
 
 | Responsabilidade | Mecanismo previsto | Representação que atravessa a fronteira |
 | --- | --- | --- |
@@ -17,4 +17,4 @@ Operações estruturais podem alterar a formatação ao serializar. Um fluxo que
 
 O Studio recebe JSONC, oferece prévia e seleção, e exporta JSON com o subconjunto escolhido. O parser precisa reconhecer a gramática JSONC e a validação deve ocorrer antes de aplicar operações. Prévia e confirmação são fronteiras diferentes. Entre elas, o estado persistido pode mudar em outra aba. A confirmação valida a versão atual e registra somente as resoluções escolhidas. [Requisitos de troca no Studio](../../changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#importar-e-exportar-conteúdos-do-studio)
 
-A Library tem fluxo próprio para referências de texto e imagem. As APIs File e Blob fornecem os mecanismos do navegador para conteúdo binário. Formato de arquivo, metadados, limites, compatibilidade e tratamento de entradas inválidas serão definidos nos contratos das respectivas Changes.
+A Library tem fluxo próprio para referências de texto e imagem. As APIs File e Blob fornecem os mecanismos do navegador para conteúdo binário. Os [contratos de intercâmbio v1](../contracts/intercambio-local.md) definem formato, metadados, limites e tratamento de entradas inválidas para os dois fluxos.

@@ -21,6 +21,8 @@ Estabelecer a fundação verificável do repositório, com monorepo pnpm/Turbo, 
 | BATCH-017 | co-refined | [Documentação técnica](../../docs/README.md) e [Contrato da toolchain](../../docs/contracts/toolchain.md) |
 | BATCH-018 | co-refined | [Workspace com escopo](../../docs/architecture/topology.md#workspace-com-escopo) e [Integração da UI no workspace](#integração-da-ui-no-workspace) |
 | BATCH-016 | co-refined | [Fundação executável](plan.md#fundação-executável) e [Consumo de DeckJam UI](plan.md#consumo-de-deckjam-ui) |
+| BATCH-021 | co-refined | [CHG-005 Fundação e evidência](../refinement/SPEC-001-primeiro-recorte.md#chg-005-fundação-e-evidência) |
+| BATCH-022 | co-refined | [VAL-005 Validar a fundação e o DeckJam UI](validation-ticket.md) |
 
 ## Registro da transformação
 
@@ -30,7 +32,13 @@ Apps, Modules e Packages seguem a [constituição técnica](../../docs/architect
 
 ### Specification
 
+A automação de jornada e a coleta de evidências estão no [VAL-005](validation-ticket.md).
+
 A [especificação do scaffold](spec.md) delimita o checkout executável, a superfície técnica, as verificações e a unidade de execução.
+
+O refinamento conjunto registra a fronteira com o produto e a evidência de checkout em [CHG-005 Fundação e evidência](../refinement/SPEC-001-primeiro-recorte.md#chg-005-fundação-e-evidência).
+
+A avaliação da fundação existente segue com Validator, conforme a Spec e o contrato da toolchain.
 
 ### Execution
 

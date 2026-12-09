@@ -11,6 +11,8 @@ IndexedDB persiste dados por origem do navegador. Dexie é o acesso proposto par
 | Arquivos | Conflitos usam identidade estável. A confirmação relê o estado atual junto à escrita. Datas fornecidas e permitidas pelo contrato são preservadas. |
 | Library e tags | Tags têm identidade estável compartilhada pelo Studio e pela Library. Operações de renomeação precisam conservar associações. Referências de imagem devem ser avaliadas com binários reais. |
 
+O [contrato do acervo local](../contracts/acervo-local.md#fronteiras-e-autoridade) fixa as superfícies e o versionamento para o primeiro recorte.
+
 ## Evolução e falhas
 
 Schema, índices e migrações surgem com o primeiro dado real. Migrar de uma versão anterior exige preservar os dados válidos e verificar as invariantes na origem já existente. Operações com múltiplas escritas usam transações quando as alterações precisam acontecer em conjunto. Uma falha de armazenamento deve chegar à operação que responde ao usuário, incluindo falta de espaço, indisponibilidade e conflito da versão do banco entre abas. Consultas reativas com `dexie-react-hooks` entram onde a interface precisar acompanhar alterações.
