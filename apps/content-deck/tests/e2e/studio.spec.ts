@@ -12,6 +12,63 @@ const region = (page: Page, name: string) => page.getByRole('region', exact(name
 const allPieces = (page: Page) => page.getByRole('table', exact('Todas as peças'))
 const piece = (page: Page, name: string) => allPieces(page).getByRole('button', exact(name))
 
+test('schema and values are revision checked and required values block ready without losing drafts', async ({ page }) => {
+  await page.goto('/')
+  const result = await page.evaluate(async () => {
+    const path = '/src/modules/studio/artifacts.ts'
+    const studio = await import(/* @vite-ignore */ path)
+    const definition = { id: 'schema-test', version: 1, label: 'Schema', fields: [
+      { id: 'nota', label: 'Nota', type: 'shortText', required: true },
+    ] }
+    await studio.saveEditorialSchema(definition, null)
+    const draft = { id: 'schema-piece', title: '', content: '', stateId: 'draft', tagIds: [], schemaId: definition.id, schemaValues: {} }
+    const first = await studio.saveArtifact(draft, null)
+    let blocked = false, conflict = false, incompatible = false
+    try { await studio.saveArtifact({ ...draft, stateId: 'ready' }, first.revision) } catch { blocked = true }
+    const second = await studio.saveArtifact({ ...draft, schemaValues: { nota: 'ok' } }, first.revision)
+    try { await studio.saveArtifact({ ...draft, title: 'conflito' }, first.revision) } catch { conflict = true }
+    const ready = await studio.saveArtifact({ ...draft, stateId: 'ready', schemaValues: { nota: 'ok' } }, second.revision)
+    try { await studio.saveEditorialSchema({ ...definition, version: 2, fields: [] }, 1) } catch { incompatible = true }
+    return { blocked, conflict, incompatible, ready, stored: await studio.listArtifacts(), schemas: await studio.listEditorialSchemas() }
+  })
+  expect(result.blocked).toBe(true)
+  expect(result.conflict).toBe(true)
+  expect(result.incompatible).toBe(true)
+  expect(result.ready.revision).toBe(3)
+  expect(result.stored[0].schemaValues).toEqual({ nota: 'ok' })
+  expect(result.schemas.find((schema: { id: string }) => schema.id === 'schema-test')?.version).toBe(1)
+})
+
+test('damaged schema definitions leave existing pieces readable and disable writing', async ({ page }) => {
+  await loadStudio(page)
+  await startPiece(page, 'Peça preservada')
+  await expectSaved(page)
+  await button(page, 'Voltar ao Studio').click()
+  await page.evaluate(async name => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open(name)
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('studio-settings', 'readwrite')
+      tx.objectStore('studio-settings').put({ malformed: true }, 'editorial-schemas')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+    db.close()
+  }, DB_NAME)
+  await page.reload()
+  await button(page, 'Studio').click()
+  await expect(page.getByText(/Não foi possível ler os schemas/)).toBeVisible()
+  await expect(button(page, 'Nova peça')).toBeDisabled()
+  await piece(page, 'Peça preservada').click()
+  await expect(title(page)).toHaveValue('Peça preservada')
+  await title(page).fill('Alteração não confirmada')
+  await expect(saving(page)).toHaveText('Alterações pendentes')
+  expect((await readPieces(page))[0].title).toBe('Peça preservada')
+})
+
 type StoredPiece = {
   id: string
   title: string
@@ -19,6 +76,7 @@ type StoredPiece = {
   revision: number
   stateId?: string
   tagIds?: string[]
+  createdAt?: number
   updatedAt?: number
 }
 
@@ -148,6 +206,30 @@ test('saves a blank draft immediately and restores both pieces from durable data
     expect.objectContaining({ title: 'Segunda', content: '' }),
   ]))
   expect(await readPieces(page)).toHaveLength(2)
+})
+
+test('creation timestamp is retained across edits and old database versions cannot write', async ({ page }) => {
+  await loadStudio(page)
+  await startPiece(page)
+  await expectSaved(page)
+  const [initial] = await readPieces(page)
+  expect(initial.createdAt).toEqual(expect.any(Number))
+  expect(initial.updatedAt).toBe(initial.createdAt)
+
+  await title(page).fill('Com data')
+  await expectSaved(page)
+  const [edited] = await readPieces(page)
+  expect(edited.createdAt).toBe(initial.createdAt)
+  expect(edited.revision).toBeGreaterThan(initial.revision)
+
+  const olderVersion = await page.evaluate(name => new Promise<string>(resolve => {
+    const request = indexedDB.open(name, 2)
+    request.onsuccess = () => { request.result.close(); resolve('opened') }
+    request.onerror = () => resolve(request.error?.name ?? 'unknown')
+  }), DB_NAME)
+  expect(olderVersion).toBe('VersionError')
+  await page.reload()
+  expect((await readPieces(page))[0].createdAt).toBe(initial.createdAt)
 })
 
 test('reuses the failed creation and preserves the last commit on later failure', async ({ page }) => {
@@ -301,7 +383,9 @@ test('upgrade waits for older connections and retains exact literal bytes and id
 
   await title(upgraded).fill('Legado renomeado')
   await expectSaved(upgraded)
-  expect(await readPieces(upgraded)).toEqual([
+  const updatedLegacy = await readPieces(upgraded)
+  expect(updatedLegacy[0].createdAt).toBeUndefined()
+  expect(updatedLegacy).toEqual([
     expect.objectContaining({ ...legacy, title: 'Legado renomeado', revision: 8, stateId: 'draft', tagIds: [] }),
   ])
 })

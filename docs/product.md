@@ -54,6 +54,8 @@ A ordem indica prioridades/dependências candidatas, não pipeline nem autoriza�
 
 Histórias US-01–20 do brief estão distribuídas nas seções Product das Changes pertinentes, sem criar arquivos separados. A Change de UI é uma sugestão técnica adicional motivada pela escolha explícita de biblioteca. Não considerar itens concluídos sem evidência.
 
+Em 7 de dezembro de 2026, o responsável trouxe a temporada editorial como contexto de uso e pediu acompanhamento de rascunhos, datas, schema editorial e importação e exportação inteligentes, inclusive para seu agente. O Studio já possui uma Change para criação, escrita, estados e tags. As propostas complementares estão em [Datas e acompanhamento de conteúdos](changes/datas-editoriais.md) e [Schema editorial e importação e exportação inteligentes](changes/schema-importacao-exportacao.md); são rascunhos sem aprovação de realização. Volumes e distribuições da temporada são referências flexíveis, não cotas do produto.
+
 ## Critério de conclusão
 Capturar, organizar, recuperar referências, utilizá-las em investigações, produzir peça textual, consultar sua origem e preservar o acervo entre sessões e por backup. Build reproduzível, jornadas críticas verificadas, falhas tratadas, observabilidade suficiente e conhecimento coerente com a realidade. Valor inicial: uso em atividades reais de investigação e criação, não quantidade de features.
 

@@ -2,7 +2,10 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@deckjam/ui'
 import { Alert, AlertDescription } from '@deckjam/ui/components/alert'
 import { Input } from '@deckjam/ui/components/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@deckjam/ui/components/select'
 import { ConflictError, saveClassification, type Classification } from './artifacts'
+import { TAG_COLORS, type TagColor } from './tagColors'
+import { TagColorMark } from './TagColorMark'
 
 export type Catalog = { states: Classification[]; tags: Classification[] }
 export type CatalogKind = keyof Catalog
@@ -27,6 +30,7 @@ export function StudioClassification({
   const [open, setOpen] = useState(false)
   const [target, setTarget] = useState<Classification | null>(null)
   const [name, setName] = useState('')
+  const [color, setColor] = useState<TagColor | undefined>()
   const [saving, setSaving] = useState(false)
   const [failure, setFailure] = useState<'write' | 'conflict' | null>(null)
   const trigger = useRef<HTMLElement | null>(null)
@@ -40,6 +44,7 @@ export function StudioClassification({
     setAction(next)
     setTarget(null)
     setName('')
+    setColor(undefined)
     setFailure(null)
     setOpen(true)
   }
@@ -52,6 +57,7 @@ export function StudioClassification({
   function selectTarget(item: Classification) {
     setTarget(item)
     setName(item.name)
+    setColor(item.color)
     setFailure(null)
     requestAnimationFrame(() => input.current?.focus())
   }
@@ -63,7 +69,7 @@ export function StudioClassification({
     setSaving(true)
     setFailure(null)
     try {
-      const entry = await saveClassification(action.kind, { id: target?.id ?? newId.current, name: name.trim() }, target?.name ?? null)
+      const entry = await saveClassification(action.kind, { id: target?.id ?? newId.current, name: name.trim(), ...(action.kind === 'tags' && color ? { color } : {}) }, target)
       onCatalogChange(action.kind, entry)
       setOpen(false)
     } catch (error) {
@@ -108,20 +114,20 @@ export function StudioClassification({
           <div className="studio-chip-list">
             {catalog.tags.map(tag => (
               <Button key={tag.id} className="studio-chip" type="button" size="sm" variant={tagIds.includes(tag.id) ? 'secondary' : 'outline'}
-                aria-pressed={tagIds.includes(tag.id)} onClick={() => toggleTag(tag.id)}>{tag.name}</Button>
+                aria-pressed={tagIds.includes(tag.id)} onClick={() => toggleTag(tag.id)}><TagColorMark color={tag.color} />{tag.name}</Button>
             ))}
           </div>
         ) : <p className="hint">Nenhuma tag criada.</p>}
         <div className="studio-toolbar">
           <Button type="button" size="sm" variant="ghost" onClick={event => begin({ kind: 'tags', mode: 'create' }, event.currentTarget)}>Criar tag</Button>
           <Button type="button" size="sm" variant="ghost" disabled={!catalog.tags.length}
-            onClick={event => begin({ kind: 'tags', mode: 'rename' }, event.currentTarget)}>Renomear tag</Button>
+            onClick={event => begin({ kind: 'tags', mode: 'rename' }, event.currentTarget)}>Editar tag</Button>
         </div>
       </fieldset>
       <Dialog open={open} onOpenChange={next => { if (!savingRef.current) setOpen(next) }}>
         <DialogContent finalFocus={trigger} showCloseButton={!saving}>
           <DialogHeader>
-            <DialogTitle>{action.mode === 'create' ? 'Criar' : 'Renomear'} {label}</DialogTitle>
+            <DialogTitle>{action.mode === 'create' ? 'Criar' : action.kind === 'tags' ? 'Editar' : 'Renomear'} {label}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>
           </DialogHeader>
           <form className="studio-catalog-form" onSubmit={event => void submit(event)}>
@@ -131,7 +137,7 @@ export function StudioClassification({
                 <div className="studio-chip-list">
                   {catalog[action.kind].map(item => (
                     <Button key={item.id} className="studio-chip" type="button" size="sm" variant={target?.id === item.id ? 'secondary' : 'outline'}
-                      aria-pressed={target?.id === item.id} onClick={() => selectTarget(item)}>{item.name}</Button>
+                      aria-pressed={target?.id === item.id} onClick={() => selectTarget(item)}>{action.kind === 'tags' && <TagColorMark color={item.color} />}{item.name}</Button>
                   ))}
                 </div>
               </fieldset>
@@ -141,6 +147,13 @@ export function StudioClassification({
               <Input ref={input} id="studio-classification-name" value={name} disabled={saving || (action.mode === 'rename' && !target)}
                 onChange={event => setName(event.target.value)} required />
             </div>
+            {action.kind === 'tags' && <div className="control-group">
+              <label htmlFor="studio-tag-color">Cor da tag</label>
+              <Select value={color ?? 'none'} disabled={saving || (action.mode === 'rename' && !target)} onValueChange={value => setColor(value && value !== 'none' && Object.hasOwn(TAG_COLORS, value) ? value as TagColor : undefined)}>
+                <SelectTrigger id="studio-tag-color"><SelectValue /></SelectTrigger>
+                <SelectContent><SelectItem value="none">Sem cor</SelectItem>{Object.entries(TAG_COLORS).map(([id, entry]) => <SelectItem key={id} value={id}>{entry.label}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>}
             {failure && (
               <Alert variant="destructive">
                 <AlertDescription>{failure === 'conflict'

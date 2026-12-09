@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '@deckjam/ui'
 import { Alert, AlertDescription } from '@deckjam/ui/components/alert'
 import { Badge } from '@deckjam/ui/components/badge'
+import { TagColorMark } from './TagColorMark'
 import { Input } from '@deckjam/ui/components/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@deckjam/ui/components/table'
+import { formatInstant, instantFromMilliseconds } from '../editorial-dates/dates'
 import {
   DRAFT_STATE_ID, REVIEW_STATE_ID, readViewFilters, saveViewFilters,
   type Artifact, type Classification, type ViewFilters, type ViewId,
@@ -16,7 +18,11 @@ const VIEWS = {
 } as const
 const EMPTY_FILTERS: ViewFilters = { text: '', stateId: null, tagIds: [] }
 const COMPACT_LIMIT = 4
-const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+function displayInstant(value: number) {
+  try { return <time dateTime={instantFromMilliseconds(value).toString()}>{formatInstant(value)}</time> }
+  catch { return <span>Data indisponível ({value} ms desde 1970)</span> }
+}
 
 function defaults(id: ViewId): ViewFilters {
   return { ...EMPTY_FILTERS, stateId: VIEWS[id].stateId }
@@ -157,7 +163,7 @@ export function StudioView({ id, items, states, tags, readState, onOpen }: Props
       <div className="studio-active-filters" role="group" aria-label="Filtros ativos">
         {!(active.stateId || active.tagIds.length || active.text.trim()) && <span className="hint">Sem filtros</span>}
         {active.stateId && <Badge variant="outline">Estado: {stateName(active.stateId)}</Badge>}
-        {active.tagIds.map(tag => <Badge key={tag} variant="outline">Tag: {tagName(tag)}</Badge>)}
+        {active.tagIds.map(tag => <Badge key={tag} variant="outline"><TagColorMark color={tags.find(item => item.id === tag)?.color} />Tag: {tagName(tag)}</Badge>)}
         {active.text.trim() && <Badge variant="outline">Texto: {active.text.trim()}</Badge>}
       </div>
       {filterRead === 'error' && readState === 'ready' && (
@@ -197,7 +203,7 @@ export function StudioView({ id, items, states, tags, readState, onOpen }: Props
             <div className="studio-chip-list">
               {tags.map(tag => (
                 <Button key={tag.id} className="studio-chip" type="button" size="sm" variant={active.tagIds.includes(tag.id) ? 'secondary' : 'outline'}
-                  aria-pressed={active.tagIds.includes(tag.id)} onClick={() => toggleTag(tag.id)}>{tag.name}</Button>
+                aria-pressed={active.tagIds.includes(tag.id)} onClick={() => toggleTag(tag.id)}><TagColorMark color={tag.color} />{tag.name}</Button>
               ))}
             </div>
           </fieldset>
@@ -263,14 +269,14 @@ export function StudioView({ id, items, states, tags, readState, onOpen }: Props
                     <TableCell><Badge variant="secondary">{stateName(item.stateId)}</Badge></TableCell>
                     <TableCell>
                       <div className="studio-chip-list">
-                        {item.tagIds.length ? item.tagIds.map(tag => <Badge key={tag} variant="outline">{tagName(tag)}</Badge>) : <span className="hint">Sem tags</span>}
+                        {item.tagIds.length ? item.tagIds.map(tag => <Badge key={tag} variant="outline"><TagColorMark color={tags.find(item => item.id === tag)?.color} />{tagName(tag)}</Badge>) : <span className="hint">Sem tags</span>}
                       </div>
                     </TableCell>
                     {!compact && (
                       <TableCell>
                         {item.updatedAt === undefined
                           ? <span className="hint">Sem data</span>
-                          : <time dateTime={new Date(item.updatedAt).toISOString()}>{dateFormat.format(item.updatedAt)}</time>}
+                          : displayInstant(item.updatedAt)}
                       </TableCell>
                     )}
                   </TableRow>

@@ -1,16 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
-import { Button } from '@deckjam/ui'
+import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@deckjam/ui'
 import { Alert, AlertDescription } from '@deckjam/ui/components/alert'
 import { Input } from '@deckjam/ui/components/input'
 import { Textarea } from '@deckjam/ui/components/textarea'
 import {
-  ConflictError, DRAFT_STATE_ID, RevisionLimitError, listArtifacts, listClassification, saveArtifact,
+  ConflictError, DRAFT_STATE_ID, READY_STATE_ID, RevisionLimitError, deleteArtifact, listArtifacts, listClassification, listEditorialSchemas, listStandardCatalogs, saveArtifact,
   type Artifact, type Classification, type Draft,
 } from './artifacts'
 import { StudioClassification, type Catalog, type CatalogKind } from './StudioClassification'
 import { StudioEditor } from './StudioEditor'
 import { StudioView } from './StudioViews'
+import { StudioEditorial } from './StudioEditorial'
+import { StudioExchange } from './StudioExchange'
+import { StudioDates } from './StudioDates'
+import { StudioStandardFields } from './StudioStandardFields'
+import type { StandardCatalogs } from '../editorial-schema/EditorialStandardFields'
+import { isCivilDate, isInstant } from '../editorial-dates/dates'
+import { DEFAULT_SCHEMA, validateFieldValues, type EditorialSchema } from '../editorial-schema/schema'
 import './studio.css'
 
 type Failure = 'conflict' | 'limit' | 'write'
@@ -37,8 +44,11 @@ const fresh = (): Draft => ({
 function changed({ draft, confirmed }: DraftSession) {
   return !confirmed || draft.title !== confirmed.title || draft.content !== confirmed.content
     || draft.stateId !== confirmed.stateId
+    || draft.dueDate !== confirmed.dueDate
     || draft.tagIds.length !== confirmed.tagIds.length || draft.tagIds.some(tag => !confirmed.tagIds.includes(tag))
     || (draft.body !== confirmed.body && JSON.stringify(draft.body) !== JSON.stringify(confirmed.body))
+    || draft.schemaId !== confirmed.schemaId || JSON.stringify(draft.schemaValues) !== JSON.stringify(confirmed.schemaValues)
+    || JSON.stringify(draft.standardValues) !== JSON.stringify(confirmed.standardValues)
 }
 
 function newestFirst(a: Artifact, b: Artifact) {
@@ -50,8 +60,8 @@ function newestFirst(a: Artifact, b: Artifact) {
   return a.id.localeCompare(b.id)
 }
 
-function draftFrom({ id, title, content, stateId, tagIds, body }: Artifact): Draft {
-  return { id, title, content, stateId, tagIds, ...(body ? { body } : {}) }
+function draftFrom({ id, title, content, stateId, tagIds, body, schemaId, schemaValues, dueDate, standardValues }: Artifact): Draft {
+  return { id, title, content, stateId, tagIds, ...(body ? { body } : {}), ...(schemaId ? { schemaId } : {}), ...(schemaValues ? { schemaValues } : {}), ...(dueDate !== undefined ? { dueDate } : {}), ...(standardValues ? { standardValues } : {}) }
 }
 
 function StudioFailure({ session, retry, disabled }: { session: DraftSession; retry: () => void; disabled: boolean }) {
@@ -105,10 +115,25 @@ function StudioFailure({ session, retry, disabled }: { session: DraftSession; re
 export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }: StudioProps) {
   const [items, setItems] = useState<Artifact[]>([])
   const [catalog, setCatalog] = useState<Catalog>({ states: [], tags: [] })
+  const [schemas, setSchemas] = useState<EditorialSchema[]>([DEFAULT_SCHEMA])
+  const [standardCatalogs, setStandardCatalogs] = useState<StandardCatalogs>({ category: [], channel: [], format: [] })
+  const [standardPending, setStandardPending] = useState(false)
+  const standardPendingRef = useRef(false)
+  const [standardSaving, setStandardSaving] = useState(false)
+  const standardSavingRef = useRef(false)
+  const [editorialPending, setEditorialPending] = useState(false)
+  const editorialPendingRef = useRef(false)
+  const [editorialSaving, setEditorialSaving] = useState(false)
+  const editorialSavingRef = useRef(false)
+  const [schemasReady, setSchemasReady] = useState(false)
   const [readState, setReadState] = useState<'loading' | 'ready' | 'error'>('loading')
   const [catalogRead, setCatalogRead] = useState<'idle' | 'loading' | 'error'>('idle')
   const [session, setSession] = useState<DraftSession | null>(null)
   const [waitingToReturn, setWaitingToReturn] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const deletingRef = useRef(false)
   const current = useRef<DraftSession | null>(null)
   const pendingCreation = useRef<Draft | null>(null)
   const writeInFlight = useRef<Promise<void> | null>(null)
@@ -122,7 +147,7 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   const newButton = useRef<HTMLButtonElement>(null)
   const dashboardHeading = useRef<HTMLHeadingElement>(null)
   const dirty = session !== null && changed(session)
-  const unconfirmed = dirty || !!session?.writing
+  const unconfirmed = dirty || !!session?.writing || editorialPending || editorialSaving || standardPending || standardSaving || deleting
   const editorSession = (!active || session?.draft.id === artifactId) ? session : null
 
   function commit(next: DraftSession | null) {
@@ -134,13 +159,14 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   useBlocker({
     enableBeforeUnload: false,
     shouldBlockFn: async ({ next }) => {
+      if (deletingRef.current) return true
       const leaving = current.current
       if (!leaving) return false
-      if (next.routeId !== '/studio' && next.routeId !== '/studio/$artifactId') return false
       if (next.routeId === '/studio/$artifactId' && next.params.artifactId === leaving.draft.id) return false
+      if (editorialSavingRef.current || standardSavingRef.current) return true
       if (writeInFlight.current) await writeInFlight.current
       const draft = current.current
-      if (draft?.draft.id !== leaving.draft.id || !changed(draft)) return false
+      if (draft?.draft.id !== leaving.draft.id || (!changed(draft) && !editorialPendingRef.current && !standardPendingRef.current)) return false
       return !window.confirm('Descartar as alterações não salvas desta peça?')
     },
   })
@@ -151,8 +177,11 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
     const catalogVersion = ++catalogReadVersion.current
     setReadState('loading')
     try {
-      const [pieces, classification] = await Promise.all([listArtifacts(), listClassification()])
+      const [pieces, classification, editorialSchemas, standardOptions] = await Promise.all([listArtifacts(), listClassification(), listEditorialSchemas().then(value => ({ ok: true as const, value }), () => ({ ok: false as const })), listStandardCatalogs().then(value => ({ ok: true as const, value }), () => ({ ok: false as const }))])
       setItems(pieces)
+      setSchemasReady(editorialSchemas.ok && standardOptions.ok)
+      if (editorialSchemas.ok) setSchemas(editorialSchemas.value)
+      if (standardOptions.ok) setStandardCatalogs(standardOptions.value)
       if (catalogVersion === catalogReadVersion.current) {
         setCatalog(classification)
         setCatalogRead('idle')
@@ -191,6 +220,11 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   }, [active])
 
   useEffect(() => {
+    setDeleteOpen(false)
+    setDeleteError(null)
+  }, [artifactId])
+
+  useEffect(() => {
     if (!unconfirmed) return
     const warn = (event: BeforeUnloadEvent) => {
       event.preventDefault()
@@ -219,7 +253,7 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
 
   function persist() {
     const initial = current.current
-    if (!initial || initial.writing || !changed(initial) || readState !== 'ready' || reading.current) return
+    if (!initial || deletingRef.current || initial.writing || !changed(initial) || readState !== 'ready' || !schemasReady || reading.current || (initial.draft.dueDate !== undefined && !isCivilDate(initial.draft.dueDate))) return
     if (initial.failure && initial.failure !== 'write') return
 
     const write = writeDraft(initial)
@@ -248,10 +282,10 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   }
 
   useEffect(() => {
-    if (!dirty || session.writing || session.failure || readState !== 'ready') return
+    if (!dirty || session.writing || session.failure || readState !== 'ready' || !schemasReady) return
     const timer = window.setTimeout(() => void persist(), SAVE_DELAY)
     return () => window.clearTimeout(timer)
-  }, [dirty, session, readState])
+  }, [dirty, session, readState, schemasReady])
 
   useLayoutEffect(() => {
     if (!active) {
@@ -261,6 +295,10 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
     const previous = current.current
     if (previous?.draft.id === artifactId) return
     if (previous) {
+      editorialPendingRef.current = false
+      setEditorialPending(false)
+      standardPendingRef.current = false
+      setStandardPending(false)
       restoreFocus.current = artifactId === undefined
       setWaitingToReturn(false)
       commit(null)
@@ -283,7 +321,7 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   }, [active, artifactId, items, readState])
 
   function create() {
-    if (current.current || pendingCreation.current || readState !== 'ready' || reading.current) return
+    if (current.current || pendingCreation.current || readState !== 'ready' || !schemasReady || reading.current) return
     origin.current = null
     const pending = fresh()
     pendingCreation.current = pending
@@ -300,7 +338,7 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
 
   function update(change: Partial<Draft>) {
     const latest = current.current
-    if (!latest) return
+    if (!latest || deletingRef.current) return
     setWaitingToReturn(false)
     const next = { ...latest, draft: { ...latest.draft, ...change } }
     if (next.failure && next.failure !== 'conflict' && !changed(next)) next.failure = null
@@ -318,17 +356,44 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
   }
 
   function back() {
+    if (deletingRef.current || editorialSavingRef.current || standardSavingRef.current) return
     const latest = current.current
     if (!latest) {
       origin.current = null
       restoreFocus.current = true
     }
-    if (latest && (latest.writing || (changed(latest) && !latest.failure && readState === 'ready'))) {
+    if (latest && (latest.writing || (changed(latest) && !latest.failure && readState === 'ready' && schemasReady && (latest.draft.dueDate === undefined || isCivilDate(latest.draft.dueDate))))) {
       setWaitingToReturn(true)
       if (!latest.writing) void persist()
       return
     }
     void onReturn()
+  }
+
+  async function removeCurrent() {
+    const latest = current.current
+    if (deletingRef.current || !latest?.confirmed || latest.writing || changed(latest)
+      || editorialPendingRef.current || editorialSavingRef.current || standardPendingRef.current || standardSavingRef.current) return
+    deletingRef.current = true
+    setDeleting(true)
+    setDeleteError(null)
+    let removed = false
+    try {
+      await deleteArtifact(latest.confirmed.id, latest.confirmed.revision)
+      setItems(previous => previous.filter(item => item.id !== latest.confirmed!.id))
+      restoreFocus.current = true
+      commit(null)
+      setDeleteOpen(false)
+      removed = true
+    } catch (error) {
+      setDeleteError(error instanceof ConflictError
+        ? 'Esta peça foi alterada ou excluída em outra aba. Atualize a lista antes de tentar novamente.'
+        : 'Não foi possível excluir a peça. Tente novamente.')
+    } finally {
+      deletingRef.current = false
+      setDeleting(false)
+    }
+    if (removed) await onReturn()
   }
 
   useEffect(() => {
@@ -349,6 +414,10 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
           </Button>
         </Alert>
       )}
+      {readState === 'ready' && !schemasReady && <Alert variant="destructive" className="operation-alert">
+        <AlertDescription>Não foi possível ler os schemas ou os catálogos editoriais. Você pode consultar as peças, mas a gravação está indisponível para proteger seus dados.</AlertDescription>
+        <Button type="button" variant="outline" size="sm" onClick={() => void read()}>Tentar ler schemas novamente</Button>
+      </Alert>}
       <div hidden={artifactId !== undefined}>
         <header className="studio-dashboard-header">
           <h1 ref={dashboardHeading} tabIndex={-1}>Studio</h1>
@@ -356,7 +425,10 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
             {readState !== 'error' && (
               <Button type="button" variant="outline" disabled={readState === 'loading'} onClick={() => void read()}>Atualizar lista</Button>
             )}
-            <Button ref={newButton} type="button" disabled={readState !== 'ready'} onClick={create}>Nova peça</Button>
+            <Button ref={newButton} type="button" disabled={readState !== 'ready' || !schemasReady} onClick={create}>Nova peça</Button>
+            <div hidden={readState !== 'ready' || !schemasReady}>
+              <StudioExchange items={items} schemas={schemas} onImported={() => void read()} />
+            </div>
           </div>
         </header>
         {readState === 'loading' && <p role="status" className="sr-only">Carregando peças…</p>}
@@ -371,7 +443,7 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
       {artifactId !== undefined && !editorSession && (
         <div className="studio-editor-page">
           <header className="studio-editor-header">
-            <Button type="button" variant="ghost" onClick={back}>Voltar ao Studio</Button>
+            <Button type="button" variant="ghost" disabled={editorialSaving || standardSaving} onClick={back}>Voltar ao Studio</Button>
           </header>
           {readState === 'ready' && <h1>Peça não encontrada</h1>}
           {readState === 'loading' && <p role="status">Carregando peça…</p>}
@@ -381,7 +453,23 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
         <div className="studio-editor-page">
           <h1 className="sr-only">Editar peça</h1>
           <header className="studio-editor-header">
-            <Button type="button" variant="ghost" onClick={back}>Voltar ao Studio</Button>
+            <Button type="button" variant="ghost" disabled={editorialSaving || standardSaving} onClick={back}>Voltar ao Studio</Button>
+            <Dialog open={deleteOpen} onOpenChange={open => { if (!deletingRef.current) { setDeleteOpen(open); setDeleteError(null) } }}>
+              <DialogTrigger render={<Button type="button" variant="outline" className="studio-delete-action" disabled={!editorSession.confirmed || unconfirmed || readState !== 'ready'} />}>
+                Excluir página
+              </DialogTrigger>
+              <DialogContent showCloseButton={!deleting}>
+                <DialogHeader>
+                  <DialogTitle>Excluir esta página?</DialogTitle>
+                  <DialogDescription>A página e seu conteúdo serão excluídos permanentemente. Esta ação não pode ser desfeita.</DialogDescription>
+                </DialogHeader>
+                {deleteError && <Alert variant="destructive"><AlertDescription>{deleteError}</AlertDescription></Alert>}
+                <DialogFooter>
+                  <Button type="button" variant="outline" disabled={deleting} onClick={() => setDeleteOpen(false)}>Cancelar</Button>
+                  <Button type="button" variant="destructive" disabled={deleting} onClick={() => void removeCurrent()}>{deleting ? 'Excluindo…' : 'Excluir página'}</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </header>
           <div className="studio-editor-grid">
             <section className="studio-writing" aria-label="Área de escrita">
@@ -399,10 +487,30 @@ export function Studio({ active, artifactId, onOpen, onReturn, onSessionChange }
               {waitingToReturn && <p className="hint">Voltando ao Studio após salvar…</p>}
               <StudioFailure session={editorSession} retry={() => { titleInput.current?.focus(); void persist() }} disabled={readState !== 'ready'} />
             </section>
+            <div className="studio-editor-sidebar">
+            <StudioDates confirmed={editorSession.confirmed} dueDate={editorSession.draft.dueDate} disabled={readState !== 'ready' || !schemasReady}
+              onChange={dueDate => update({ dueDate })} />
+            <StudioStandardFields draft={editorSession.draft} catalogs={standardCatalogs} disabled={readState !== 'ready' || !schemasReady || editorialSaving}
+              onChange={update} onCatalogsChange={setStandardCatalogs} onPendingChange={pending => { standardPendingRef.current = pending; setStandardPending(pending) }}
+              onSavingChange={saving => { standardSavingRef.current = saving; setStandardSaving(saving) }} />
             <StudioClassification catalog={catalog} stateId={editorSession.draft.stateId} tagIds={editorSession.draft.tagIds}
-              disabled={readState !== 'ready' || catalogRead !== 'idle'} catalogRead={catalogRead}
-              onStateChange={stateId => update({ stateId })} onTagsChange={tagIds => update({ tagIds })}
+              disabled={readState !== 'ready' || !schemasReady || catalogRead !== 'idle'} catalogRead={catalogRead}
+              onStateChange={stateId => {
+                const schema = schemas.find(item => item.id === (editorSession.draft.schemaId ?? DEFAULT_SCHEMA.id))
+                if (stateId === READY_STATE_ID && (editorialPendingRef.current || !schema || !validateFieldValues(schema, editorSession.draft.schemaValues ?? {}, {
+                  civilDate: isCivilDate, instant: isInstant,
+                  classifications: { states: catalog.states.map(item => item.id), tags: catalog.tags.map(item => item.id) },
+                }).canMarkReady)) {
+                  window.alert('Preencha os campos adicionais obrigatórios e salve suas alterações antes de marcar como pronto.')
+                  return
+                }
+                update({ stateId })
+              }} onTagsChange={tagIds => update({ tagIds })}
               onCatalogChange={catalogChange} onReload={() => void reloadCatalog()} />
+            <StudioEditorial key={editorSession.draft.id} draft={editorSession.draft} schemas={schemas} catalog={catalog} disabled={readState !== 'ready' || !schemasReady || standardSaving}
+              onChange={update} onSchemasChange={setSchemas} onPendingChange={pending => { editorialPendingRef.current = pending; setEditorialPending(pending) }}
+              onSavingChange={saving => { editorialSavingRef.current = saving; setEditorialSaving(saving) }} />
+            </div>
           </div>
         </div>
       )}

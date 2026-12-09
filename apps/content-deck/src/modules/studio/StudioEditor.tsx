@@ -57,6 +57,21 @@ const schema = new Schema({
   },
 })
 
+/** Return null if opening and serializing the document would discard information. */
+export function projectStudioBody(document: Record<string, unknown>): string | null {
+  try {
+    const doc = schema.nodeFromJSON(document)
+    if (doc.type !== schema.topNodeType) return null
+    doc.check()
+    const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical)
+      : value !== null && typeof value === 'object'
+        ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => [key, canonical(item)]))
+        : value
+    if (JSON.stringify(canonical(doc.toJSON())) !== JSON.stringify(canonical(document))) return null
+    return doc.textBetween(0, doc.content.size, '\n', '\n')
+  } catch { return null }
+}
+
 function paragraphs(text: string) {
   return text.split('\n').map(line => schema.nodes.paragraph.create(null, line ? schema.text(line) : undefined))
 }

@@ -12,6 +12,7 @@
   "dependencies": {
     "@content-deck/ui": "workspace:*",
     "@deckjam/ui": "git+https://github.com/ricardoadorno/ui.git#main",
+    "@js-temporal/polyfill": "0.5.1",
     "@tanstack/react-router": "1.171.0",
     "prosemirror-commands": "1.7.2",
     "prosemirror-history": "1.5.3",

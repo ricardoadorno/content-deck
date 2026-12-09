@@ -35,6 +35,16 @@ Estados de carregamento, vazio, erro e sucesso devem ser distinguíveis. O vazio
 
 O loop de capturar, organizar, explorar, selecionar, compor, revisar e reutilizar representa capacidades combináveis, não uma sequência imposta. [Fluxos](flows.md) registra como as áreas cooperam e distingue a fundação do produto futuro.
 
+### Padrões básicos de informação e feedback
+
+Estes padrões orientam novas jornadas e ajustes autorizados; a seção de aplicação abaixo identifica o que já foi observado no produto. Regras de negócio e prioridades específicas permanecem nas Changes correspondentes.
+
+- **Datas e horários.** Identificar o significado do valor pelo rótulo, como criação, última edição ou prazo. Exibir data civil como o dia escolhido, sem deslocá-lo por fuso; apresentar instantes no fuso local do dispositivo, com data e horário quando necessários para distingui-los. Usar formato legível coerente com a localidade da interface. Distinguir “sem prazo” de data desconhecida e de falha de leitura; não apresentar um valor presumido como fato. O contrato técnico está em [Architecture](architecture.md#datas-e-horários); a semântica de prazo e edição continua em refinamento na [Change de datas](changes/datas-editoriais.md).
+- **Campos e classificações.** Dar rótulo acessível, indicar regras e obrigatoriedade quando aplicáveis e associar erros ao campo com orientação para correção. Representar tags e categorias como classificações reconhecíveis. Manter um caminho simples para iniciar rascunho e preservar valores ainda não confirmados durante correções e falhas.
+- **Operações e recuperação.** Distinguir carregamento, alteração pendente, gravação em andamento, confirmação, falha e conflito quando relevantes. Só anunciar sucesso após confirmação; explicar efeito parcial e próxima ação disponível. Não usar apenas cor, ícone ou posição para comunicar estado. Confirmações devem identificar os dados e consequências da ação quando ela puder substituí-los ou descartá-los.
+- **Listas e seleção.** Identificar filtros ativos, distinguir acervo vazio de nenhum resultado e erro, e preservar o acesso aos itens em telas estreitas e por teclado. Operações em lote precisam deixar claras a seleção, o resultado e os itens que exigem atenção. A composição exata e os filtros adicionais dependem da necessidade autorizada de cada jornada.
+- **Troca de dados.** Quando houver importação ou exportação, tornar claros os campos selecionados, o formato, limitações e possíveis perdas antes de confirmar a operação. Apresentar conflitos e falhas por item quando pertinente; não presumir que uma exportação parcial seja backup completo. A capacidade e suas escolhas ainda são objeto da [Change de schema](changes/schema-importacao-exportacao.md).
+
 ## UI — decisão de adoção
 **Usar `@deckjam/ui` como biblioteca de UI do Content Deck.** Para introduzir um componente, verificar exports, contratos, tokens, estilos, exemplos, acessibilidade e suporte a tema e densidade na revisão instalada. O app importa os estilos públicos e usa Button, Dialog, Input, Textarea, Alert e AlertDescription. A origem Git, a resolução no workspace e as condições de instalação estão em [Architecture](architecture.md#topologia-e-estado-observado).
 

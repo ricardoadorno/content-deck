@@ -101,6 +101,16 @@
   border-radius: 999px;
 }
 
+.studio-tag-color {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: 0 0 auto;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  margin-inline-end: 0.3rem;
+}
+
 .studio-chip[aria-pressed='true'] {
   border-color: var(--primary);
 }
@@ -194,6 +204,10 @@
   margin-inline-start: calc(var(--space-unit) * -2);
 }
 
+.studio-editor-header > .studio-delete-action {
+  margin-inline-start: auto;
+}
+
 .studio-editor-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -205,6 +219,12 @@
 .studio-inspector {
   display: grid;
   gap: calc(var(--space-unit) * 3);
+  min-inline-size: 0;
+}
+
+.studio-editor-sidebar {
+  display: grid;
+  gap: calc(var(--space-unit) * 6);
   min-inline-size: 0;
 }
 
