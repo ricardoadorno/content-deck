@@ -1,0 +1,548 @@
+version: '1.5'
+batches:
+- id: BATCH-001
+  run: RUN-001
+  agent: investigation
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    - id: NEED-003
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Export
+      anchor: export
+    changes: []
+  inputs: []
+  outputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Content Schema
+    anchor: content-schema
+    operation: created
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Import
+    anchor: import
+    operation: created
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Export
+    anchor: export
+    operation: created
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Shared Findings
+    anchor: shared-findings
+    operation: created
+- id: BATCH-002
+  run: RUN-001
+  agent: exploration
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    changes: []
+  inputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Content Schema
+    anchor: content-schema
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Import
+    anchor: import
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Shared Findings
+    anchor: shared-findings
+  outputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Representation Alternatives
+    anchor: representation-alternatives
+    operation: created
+  related_batches:
+  - BATCH-001
+- id: BATCH-003
+  run: RUN-001
+  agent: investigation
+  scope:
+    needs:
+    - id: NEED-004
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editor
+      anchor: editor
+    - id: NEED-005
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editing Experience
+      anchor: editing-experience
+    changes: []
+  inputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Shared Findings
+    anchor: shared-findings
+  outputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Editor
+    anchor: editor
+    operation: created
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Editing Experience
+    anchor: editing-experience
+    operation: created
+  related_batches:
+  - BATCH-001
+- id: BATCH-004
+  run: RUN-001
+  agent: handoff
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    - id: NEED-003
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Export
+      anchor: export
+    - id: NEED-004
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editor
+      anchor: editor
+    - id: NEED-005
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editing Experience
+      anchor: editing-experience
+    changes:
+    - artifact: change
+      path: changes/CHG-001-content-model/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-002-import-export/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-003-editor/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Content Schema
+    anchor: content-schema
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Import
+    anchor: import
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Export
+    anchor: export
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Editor
+    anchor: editor
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Editing Experience
+    anchor: editing-experience
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Representation Alternatives
+    anchor: representation-alternatives
+  outputs:
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Model Guarantees
+    anchor: model-guarantees
+    operation: created
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Format Compatibility
+    anchor: format-compatibility
+    operation: created
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Editing Guarantees
+    anchor: editing-guarantees
+    operation: created
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Problem & Requirements
+    anchor: problem--requirements
+    operation: created
+  - artifact: change
+    path: changes/CHG-002-import-export/change.md
+    heading: Problem & Requirements
+    anchor: problem--requirements
+    operation: created
+  - artifact: change
+    path: changes/CHG-003-editor/change.md
+    heading: Problem & Requirements
+    anchor: problem--requirements
+    operation: created
+  related_batches:
+  - BATCH-001
+  - BATCH-002
+  - BATCH-003
+- id: BATCH-005
+  run: RUN-001
+  agent: engineering
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    - id: NEED-003
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Export
+      anchor: export
+    changes:
+    - artifact: change
+      path: changes/CHG-001-content-model/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-002-import-export/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Model Guarantees
+    anchor: model-guarantees
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Format Compatibility
+    anchor: format-compatibility
+  - artifact: problem
+    path: changes/refinement/problems/PRB-001-content.md
+    heading: Representation Alternatives
+    anchor: representation-alternatives
+  outputs:
+  - artifact: plan
+    path: changes/CHG-001-content-model/plan.md
+    heading: Canonical Content Model
+    anchor: canonical-content-model
+    operation: created
+  - artifact: plan
+    path: changes/CHG-002-import-export/plan.md
+    heading: Conversion Strategy
+    anchor: conversion-strategy
+    operation: created
+  - artifact: contracts
+    path: docs/contracts/content-model.md
+    heading: Content Representation Contract
+    anchor: content-representation-contract
+    operation: created
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Engineering
+    anchor: engineering
+    operation: updated
+  - artifact: change
+    path: changes/CHG-002-import-export/change.md
+    heading: Engineering
+    anchor: engineering
+    operation: updated
+  related_batches:
+  - BATCH-004
+- id: BATCH-006
+  run: RUN-001
+  agent: engineering
+  scope:
+    needs:
+    - id: NEED-004
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editor
+      anchor: editor
+    - id: NEED-005
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editing Experience
+      anchor: editing-experience
+    changes:
+    - artifact: change
+      path: changes/CHG-003-editor/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: requirements
+    path: changes/refinement/requirements/REQ-001-content.md
+    heading: Editing Guarantees
+    anchor: editing-guarantees
+  - artifact: contracts
+    path: docs/contracts/content-model.md
+    heading: Content Representation Contract
+    anchor: content-representation-contract
+  outputs:
+  - artifact: plan
+    path: changes/CHG-003-editor/plan.md
+    heading: Editing Operations
+    anchor: editing-operations
+    operation: created
+  - artifact: change
+    path: changes/CHG-003-editor/change.md
+    heading: Engineering
+    anchor: engineering
+    operation: updated
+  related_batches:
+  - BATCH-004
+  - BATCH-005
+- id: BATCH-007
+  run: RUN-001
+  agent: spec
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    - id: NEED-003
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Export
+      anchor: export
+    - id: NEED-004
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editor
+      anchor: editor
+    - id: NEED-005
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Editing Experience
+      anchor: editing-experience
+    changes:
+    - artifact: change
+      path: changes/CHG-001-content-model/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-002-import-export/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-003-editor/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: plan
+    path: changes/CHG-001-content-model/plan.md
+    heading: Canonical Content Model
+    anchor: canonical-content-model
+  - artifact: plan
+    path: changes/CHG-002-import-export/plan.md
+    heading: Conversion Strategy
+    anchor: conversion-strategy
+  - artifact: plan
+    path: changes/CHG-003-editor/plan.md
+    heading: Editing Operations
+    anchor: editing-operations
+  - artifact: contracts
+    path: docs/contracts/content-model.md
+    heading: Content Representation Contract
+    anchor: content-representation-contract
+  outputs:
+  - artifact: spec
+    path: changes/CHG-001-content-model/specs/main.md
+    heading: Representation Invariants
+    anchor: representation-invariants
+    operation: created
+  - artifact: spec
+    path: changes/CHG-002-import-export/specs/main.md
+    heading: Normalization Mechanism
+    anchor: normalization-mechanism
+    operation: created
+  - artifact: spec
+    path: changes/CHG-003-editor/specs/main.md
+    heading: Editor Operations
+    anchor: editor-operations
+    operation: created
+  - artifact: ticket
+    path: changes/CHG-001-content-model/tickets/TKT-001.md
+    heading: Implementation Scope
+    anchor: implementation-scope
+    operation: created
+  - artifact: ticket
+    path: changes/CHG-002-import-export/tickets/TKT-001.md
+    heading: Implementation Scope
+    anchor: implementation-scope
+    operation: created
+  - artifact: ticket
+    path: changes/CHG-003-editor/tickets/TKT-001.md
+    heading: Implementation Scope
+    anchor: implementation-scope
+    operation: created
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Specification
+    anchor: specification
+    operation: updated
+  - artifact: change
+    path: changes/CHG-002-import-export/change.md
+    heading: Specification
+    anchor: specification
+    operation: updated
+  - artifact: change
+    path: changes/CHG-003-editor/change.md
+    heading: Specification
+    anchor: specification
+    operation: updated
+  related_batches:
+  - BATCH-005
+  - BATCH-006
+- id: BATCH-008
+  run: RUN-001
+  agent: execution
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    - id: NEED-002
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Import
+      anchor: import
+    - id: NEED-003
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Export
+      anchor: export
+    changes:
+    - artifact: change
+      path: changes/CHG-001-content-model/change.md
+      heading: Identity
+      anchor: identity
+    - artifact: change
+      path: changes/CHG-002-import-export/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: ticket
+    path: changes/CHG-001-content-model/tickets/TKT-001.md
+    heading: Implementation Scope
+    anchor: implementation-scope
+  - artifact: ticket
+    path: changes/CHG-002-import-export/tickets/TKT-001.md
+    heading: Implementation Scope
+    anchor: implementation-scope
+  outputs:
+  - artifact: ticket
+    path: changes/CHG-001-content-model/tickets/TKT-001.md
+    heading: Progress and Results
+    anchor: progress-and-results
+    operation: updated
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Execution
+    anchor: execution
+    operation: updated
+  - artifact: ticket
+    path: changes/CHG-002-import-export/tickets/TKT-001.md
+    heading: Progress and Results
+    anchor: progress-and-results
+    operation: updated
+  - artifact: change
+    path: changes/CHG-002-import-export/change.md
+    heading: Execution
+    anchor: execution
+    operation: updated
+  related_batches:
+  - BATCH-007
+- id: BATCH-009
+  run: RUN-001
+  agent: validation
+  scope:
+    needs:
+    - id: NEED-001
+      artifact: problem
+      path: changes/refinement/problems/PRB-001-content.md
+      heading: Content Schema
+      anchor: content-schema
+    changes:
+    - artifact: change
+      path: changes/CHG-001-content-model/change.md
+      heading: Identity
+      anchor: identity
+  inputs:
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Execution
+    anchor: execution
+  - artifact: ticket
+    path: changes/CHG-001-content-model/tickets/TKT-001.md
+    heading: Progress and Results
+    anchor: progress-and-results
+  - artifact: spec
+    path: changes/CHG-001-content-model/specs/main.md
+    heading: Representation Invariants
+    anchor: representation-invariants
+  outputs:
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Validation
+    anchor: validation
+    operation: updated
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Evidence Availability
+    anchor: evidence-availability
+    operation: created
+  - artifact: change
+    path: changes/CHG-001-content-model/change.md
+    heading: Closure
+    anchor: closure
+    operation: updated
+  related_batches:
+  - BATCH-008

@@ -1,5 +1,0 @@
-# Regras de negócio e comportamento
-
-Regra candidata: ID/âncora, enunciado, autoridade e origem, condições, efeito observável, exceções, precedência, vigência, revisão, exemplos e dependentes. Não transformar hipótese em política aprovada. Use tabelas de decisão para combinações relevantes e marque célula desconhecida como questão, não default. Example Mapping: regra, exemplos positivos/negativos e perguntas. BDD descritivo: dado contexto, quando ação, então resultado percebido; não prescrever teste técnico.
-
-Estado semântico: identifique dimensões independentes, acontecimentos, transições permitidas/proibidas e efeitos temporais. Exemplo hipotético: referência arquivada versus associação a coleção; a visibilidade na biblioteca e a preservação da origem em uma peça podem ser dimensões distintas. Não aprovar arquivamento ou exclusão sem autoridade. Distinguir ausência, rejeição, efeito parcial, recuperação e comportamento desconhecido quando afetam usuário. Specs traduz garantias em estados técnicos, invariantes e verificações; Product não escolhe representação física.

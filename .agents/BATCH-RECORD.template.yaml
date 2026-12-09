@@ -1,0 +1,10 @@
+id: BATCH-XXX
+agent: engineering
+# run: RUN-XXX
+# session: SESSION-XXX
+scope:
+  needs: [] # Each entry: id, artifact, path, heading, anchor
+  changes: [] # Each entry: artifact, path, heading, anchor
+inputs: [] # Each entry: artifact, path, heading, anchor, optional revision
+outputs: [] # Same locator plus operation (created or updated)
+# related_batches: [] # Batch IDs in the same registry, or explicit registry path and ID if sharded
