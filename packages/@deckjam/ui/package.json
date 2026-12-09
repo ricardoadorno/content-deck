@@ -1,0 +1,98 @@
+{
+  "name": "@deckjam/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.6.5",
+  "files": [
+    "src/index.ts",
+    "src/index.css",
+    "src/components/ui",
+    "src/components/patterns",
+    "src/lib",
+    "src/hooks",
+    "src/styles"
+  ],
+  "engines": {
+    "node": "^22.22.0 || >=24"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./components/*": "./src/components/ui/*.tsx",
+    "./patterns/*": "./src/components/patterns/*.tsx",
+    "./styles.css": "./src/index.css",
+    "./theme.css": "./src/styles/theme.css"
+  },
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#features/*": "./src/features/*.tsx",
+    "#hooks/*": "./src/hooks/*.ts",
+    "#lib/*": "./src/lib/*.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty false",
+    "storybook": "storybook dev -p 6006 --exact-port",
+    "build-storybook": "storybook build",
+    "test:stories": "vitest run --project storybook && vitest run --project storybook --mode stories-dark",
+    "test:a11y": "playwright test tests/accessibility.spec.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@shadcn/react": "^0.3.1",
+    "class-variance-authority": "0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "0.5.2",
+    "colorjs.io": "0.7.1",
+    "date-fns": "^4.4.0",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.5.0",
+    "lucide-react": "1.86.0",
+    "react-day-picker": "^10.0.2",
+    "react-resizable-panels": "^4.27.1",
+    "recharts": "3.8.0",
+    "shadcn": "4.23.1",
+    "shiki": "^4.6.1",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.4.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "catalog:",
+    "@playwright/test": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/addon-vitest": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "eslint-plugin-react-refresh": "catalog:",
+    "eslint-plugin-storybook": "catalog:",
+    "globals": "catalog:",
+    "playwright": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

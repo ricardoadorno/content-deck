@@ -833,3 +833,192 @@ batches:
       - BATCH-012
       - BATCH-013
       - BATCH-014
+  - id: BATCH-016
+    agent: engineering
+    scope:
+      needs:
+        - id: N10
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N10 DeckJam UI
+          anchor: n10-deckjam-ui
+      changes:
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Engineering
+          anchor: engineering
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Evidência inicial
+        anchor: evidência-inicial
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Context
+        anchor: context
+      - artifact: change
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Context
+        anchor: context
+      - artifact: change
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Context
+        anchor: context
+      - artifact: change
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Context
+        anchor: context
+    outputs:
+      - artifact: architecture
+        operation: created
+        path: docs/architecture/constitution.md
+        heading: Constituição técnica do Content Deck
+        anchor: constituição-técnica-do-content-deck
+      - artifact: plan
+        operation: created
+        path: changes/CHG-005-scaffold-tecnico/plan.md
+        heading: Plano técnico do scaffold
+        anchor: plano-técnico-do-scaffold
+      - artifact: change
+        operation: created
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Engineering
+        anchor: engineering
+    related_batches:
+      - BATCH-001
+      - BATCH-013
+      - BATCH-014
+      - BATCH-015
+  - id: BATCH-017
+    agent: engineering
+    scope:
+      needs: []
+      changes:
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Engineering
+          anchor: engineering
+    inputs:
+      - artifact: architecture
+        path: docs/architecture/constitution.md
+        heading: Constituição técnica do Content Deck
+        anchor: constituição-técnica-do-content-deck
+      - artifact: plan
+        path: changes/CHG-005-scaffold-tecnico/plan.md
+        heading: Plano técnico do scaffold
+        anchor: plano-técnico-do-scaffold
+    outputs:
+      - artifact: docs
+        operation: updated
+        path: docs/README.md
+        heading: Engenharia do Content Deck
+        anchor: engenharia-do-content-deck
+      - artifact: architecture
+        operation: created
+        path: docs/architecture/overview.md
+        heading: Visão geral
+        anchor: visão-geral
+      - artifact: architecture
+        operation: created
+        path: docs/architecture/topology.md
+        heading: Topologia do monorepo
+        anchor: topologia-do-monorepo
+      - artifact: design
+        operation: created
+        path: docs/design/stack.md
+        heading: Stack e política de dependências
+        anchor: stack-e-política-de-dependências
+      - artifact: design
+        operation: created
+        path: docs/design/design-system.md
+        heading: Consumo de DeckJam UI
+        anchor: consumo-de-deckjam-ui
+      - artifact: design
+        operation: created
+        path: docs/design/content-processing.md
+        heading: Processamento de conteúdo
+        anchor: processamento-de-conteúdo
+      - artifact: design
+        operation: created
+        path: docs/design/persistence.md
+        heading: Persistência local
+        anchor: persistência-local
+      - artifact: design
+        operation: created
+        path: docs/design/verification.md
+        heading: Estratégia de verificação
+        anchor: estratégia-de-verificação
+      - artifact: design
+        operation: created
+        path: docs/design/observability.md
+        heading: Observabilidade local
+        anchor: observabilidade-local
+      - artifact: contracts
+        operation: created
+        path: docs/contracts/toolchain.md
+        heading: Contrato da toolchain
+        anchor: contrato-da-toolchain
+      - artifact: docs
+        operation: updated
+        path: docs/flows/README.md
+        heading: Fluxos de engenharia
+        anchor: fluxos-de-engenharia
+      - artifact: docs
+        operation: updated
+        path: docs/glossary.md
+        heading: Glossário
+        anchor: glossário
+      - artifact: docs
+        operation: created
+        path: docs/decisions/README.md
+        heading: Decisões arquiteturais
+        anchor: decisões-arquiteturais
+      - artifact: plan
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/plan.md
+        heading: Verificação do scaffold
+        anchor: verificação-do-scaffold
+    related_batches:
+      - BATCH-016
+  - id: BATCH-018
+    agent: engineering
+    scope:
+      needs: []
+      changes:
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Engineering
+          anchor: engineering
+    inputs:
+      - artifact: design
+        path: packages/@deckjam/ui/README.md
+        heading: Reuso
+        anchor: reuso
+    outputs:
+      - artifact: architecture
+        operation: updated
+        path: docs/architecture/topology.md
+        heading: Workspace com escopo
+        anchor: workspace-com-escopo
+      - artifact: design
+        operation: updated
+        path: docs/design/design-system.md
+        heading: Origem e superfície pública
+        anchor: origem-e-superfície-pública
+      - artifact: docs
+        operation: updated
+        path: docs/flows/README.md
+        heading: Playground e catálogo da UI
+        anchor: playground-e-catálogo-da-ui
+      - artifact: plan
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/plan.md
+        heading: Consumo de DeckJam UI
+        anchor: consumo-de-deckjam-ui
+    related_batches:
+      - BATCH-016
+      - BATCH-017

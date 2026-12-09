@@ -1,0 +1,23 @@
+{
+  "tasks": {
+    "dev": { "cache": false, "persistent": true },
+    "@content-deck/web#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/@deckjam/ui/package.json",
+        "$TURBO_ROOT$/packages/@deckjam/ui/src/**",
+        "!$TURBO_ROOT$/packages/@deckjam/ui/**/*:Zone.Identifier",
+        "$TURBO_ROOT$/packages/@deckjam/ui/.storybook/**"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "@content-deck/web#typecheck": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/@deckjam/ui/package.json",
+        "$TURBO_ROOT$/packages/@deckjam/ui/src/**",
+        "!$TURBO_ROOT$/packages/@deckjam/ui/**/*:Zone.Identifier"
+      ]
+    }
+  }
+}

@@ -1,2 +1,5 @@
-# Architecture
-Permanent engineering knowledge owned by Engineering. Use the [template](../../.agents/artifacts/architecture/TEMPLATE.md) when actual content exists. This directory initially describes no real system. Distinguish proposed and current knowledge; link applicable Changes and canonical sources.
+# Arquitetura
+
+- [Constituição](constitution.md) define as autoridades e relações entre unidades.
+- [Visão geral](overview.md) descreve as fronteiras de execução e os pontos compartilhados pelas primeiras Changes.
+- [Topologia](topology.md) orienta a localização, exposição e promoção de código no monorepo.

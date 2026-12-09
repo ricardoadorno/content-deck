@@ -1,2 +1,5 @@
-# Contracts
-Permanent engineering knowledge owned by Engineering. Use the [template](../../.agents/artifacts/contracts/TEMPLATE.md) when actual content exists. This directory initially describes no real system. Distinguish proposed and current knowledge; link applicable Changes and canonical sources.
+# Contratos técnicos
+
+- [Contrato da toolchain](toolchain.md) define as interfaces de desenvolvimento e CI previstas pela CHG-005.
+
+Os contratos de arquivos, persistência e capacidades serão definidos quando suas Changes estabelecerem os formatos e garantias.

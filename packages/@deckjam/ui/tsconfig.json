@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "moduleResolution": "Bundler", "resolvePackageJsonImports": true },
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+}
