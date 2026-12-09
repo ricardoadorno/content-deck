@@ -1,2 +1,835 @@
 version: '1.5'
-batches: []
+batches:
+  - id: BATCH-001
+    agent: investigation
+    scope:
+      needs:
+        - id: N01
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N01 Workspace
+          anchor: n01-workspace
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N04
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N04 Lab
+          anchor: n04-lab
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+        - id: N10
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N10 DeckJam UI
+          anchor: n10-deckjam-ui
+      changes: []
+    inputs: []
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Problem — Necessidades iniciais do Content Deck
+        anchor: problem--necessidades-iniciais-do-content-deck
+  - id: BATCH-002
+    agent: exploration
+    scope:
+      needs:
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Caso de uso — Studio como página inicial
+        anchor: caso-de-uso--studio-como-página-inicial
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Exploração da escolha no Studio
+        anchor: exploração-da-escolha-no-studio
+    related_batches:
+      - BATCH-001
+  - id: BATCH-003
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Caso de uso — Studio como página inicial
+        anchor: caso-de-uso--studio-como-página-inicial
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Exploração da escolha no Studio
+        anchor: exploração-da-escolha-no-studio
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Foco e frequência de escrita
+        anchor: foco-e-frequência-de-escrita
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+    related_batches:
+      - BATCH-002
+  - id: BATCH-004
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Dados de negócio para importação e exportação
+        anchor: dados-de-negócio-para-importação-e-exportação
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Proposta de ordem das listas
+        anchor: proposta-de-ordem-das-listas
+    related_batches:
+      - BATCH-003
+  - id: BATCH-005
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Dados de negócio para importação e exportação
+        anchor: dados-de-negócio-para-importação-e-exportação
+    related_batches:
+      - BATCH-004
+  - id: BATCH-006
+    agent: exploration
+    scope:
+      needs:
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Listas e prioridade no Studio
+        anchor: listas-e-prioridade-no-studio
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Library e troca de arquivos
+        anchor: library-e-troca-de-arquivos
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Encaminhamento
+        anchor: encaminhamento
+    related_batches:
+      - BATCH-005
+  - id: BATCH-007
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Página do conteúdo
+        anchor: página-do-conteúdo
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Protótipo visual do Studio
+        anchor: protótipo-visual-do-studio
+    related_batches:
+      - BATCH-006
+  - id: BATCH-008
+    agent: exploration
+    scope:
+      needs:
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Protótipo visual do Studio
+        anchor: protótipo-visual-do-studio
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Listas e prioridade no Studio
+        anchor: listas-e-prioridade-no-studio
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Retorno sobre a grade do Studio
+        anchor: retorno-sobre-a-grade-do-studio
+    related_batches:
+      - BATCH-007
+  - id: BATCH-009
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Retorno sobre a grade do Studio
+        anchor: retorno-sobre-a-grade-do-studio
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Listas e prioridade no Studio
+        anchor: listas-e-prioridade-no-studio
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Library e troca de arquivos
+        anchor: library-e-troca-de-arquivos
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Tabelas visíveis e mural da Library
+        anchor: tabelas-visíveis-e-mural-da-library
+    related_batches:
+      - BATCH-008
+  - id: BATCH-010
+    agent: exploration
+    scope:
+      needs:
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Listas e prioridade no Studio
+        anchor: listas-e-prioridade-no-studio
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Criação e revisão no Studio
+        anchor: criação-e-revisão-no-studio
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Library e troca de arquivos
+        anchor: library-e-troca-de-arquivos
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Badges e edição sem bordas
+        anchor: badges-e-edição-sem-bordas
+    related_batches:
+      - BATCH-009
+  - id: BATCH-011
+    agent: exploration
+    scope:
+      needs:
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Badges e edição sem bordas
+        anchor: badges-e-edição-sem-bordas
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Criação e revisão no Studio
+        anchor: criação-e-revisão-no-studio
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Calendário direto e estado de sincronização
+        anchor: calendário-direto-e-estado-de-sincronização
+    related_batches:
+      - BATCH-010
+  - id: BATCH-012
+    agent: exploration
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes: []
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Refinamento do primeiro recorte
+        anchor: refinamento-do-primeiro-recorte
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Protótipo visual do Studio
+        anchor: protótipo-visual-do-studio
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Encaminhamento
+        anchor: encaminhamento
+    related_batches:
+      - BATCH-008
+      - BATCH-009
+      - BATCH-010
+      - BATCH-011
+  - id: BATCH-013
+    agent: handoff
+    scope:
+      needs:
+        - id: N01
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N01 Workspace
+          anchor: n01-workspace
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: N10 DeckJam UI
+        anchor: n10-deckjam-ui
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Caso de uso — Studio como página inicial
+        anchor: caso-de-uso--studio-como-página-inicial
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Foco e frequência de escrita
+        anchor: foco-e-frequência-de-escrita
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Armazenamento local e salvamento
+        anchor: armazenamento-local-e-salvamento
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Listas e prioridade no Studio
+        anchor: listas-e-prioridade-no-studio
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Proposta de ordem das listas
+        anchor: proposta-de-ordem-das-listas
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Criação e revisão no Studio
+        anchor: criação-e-revisão-no-studio
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+    outputs:
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escrever e revisar no Studio
+        anchor: escrever-e-revisar-no-studio
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escolher trabalho no Studio
+        anchor: escolher-trabalho-no-studio
+      - artifact: change
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Problem & Requirements
+        anchor: problem--requirements
+      - artifact: change
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Problem & Requirements
+        anchor: problem--requirements
+    related_batches:
+      - BATCH-001
+      - BATCH-002
+      - BATCH-003
+      - BATCH-006
+      - BATCH-008
+      - BATCH-009
+      - BATCH-010
+      - BATCH-011
+      - BATCH-012
+  - id: BATCH-014
+    agent: handoff
+    scope:
+      needs:
+        - id: N03
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes:
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Dados de negócio para importação e exportação
+        anchor: dados-de-negócio-para-importação-e-exportação
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Library e troca de arquivos
+        anchor: library-e-troca-de-arquivos
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Escrever e revisar no Studio
+        anchor: escrever-e-revisar-no-studio
+    outputs:
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Importar e exportar conteúdos do Studio
+        anchor: importar-e-exportar-conteúdos-do-studio
+      - artifact: change
+        operation: created
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Problem & Requirements
+        anchor: problem--requirements
+    related_batches:
+      - BATCH-001
+      - BATCH-005
+      - BATCH-006
+      - BATCH-010
+      - BATCH-012
+      - BATCH-013
+  - id: BATCH-015
+    agent: handoff
+    scope:
+      needs:
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+      changes:
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Library e troca de arquivos
+        anchor: library-e-troca-de-arquivos
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Tabelas visíveis e mural da Library
+        anchor: tabelas-visíveis-e-mural-da-library
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Calendário direto e estado de sincronização
+        anchor: calendário-direto-e-estado-de-sincronização
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+    outputs:
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Guardar referências na Library
+        anchor: guardar-referências-na-library
+      - artifact: change
+        operation: created
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Problem & Requirements
+        anchor: problem--requirements
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Handoff do primeiro recorte
+        anchor: handoff-do-primeiro-recorte
+    related_batches:
+      - BATCH-001
+      - BATCH-006
+      - BATCH-009
+      - BATCH-011
+      - BATCH-012
+      - BATCH-013
+      - BATCH-014
