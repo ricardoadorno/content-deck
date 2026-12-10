@@ -143,13 +143,37 @@ test("VAL-002 organiza listas, filtra a Geral e restaura a configuração", asyn
   const config = page.getByRole("button", { name: "Configurar listas" });
   await config.click();
   const dialog = page.getByRole("dialog", { name: "Configurar listas" });
-  await dialog.getByText("Critérios de Concluídos").click();
-  await dialog
+  const completedCriteria = dialog.getByRole("button", {
+    name: "Critérios de Concluídos",
+  });
+  const reviewCriteria = dialog.getByRole("button", {
+    name: "Critérios de Revisão",
+  });
+  const reviewsInCompleted = dialog
     .getByRole("group", { name: "Estados em Concluídos" })
-    .getByRole("checkbox", { name: "Revisão" })
-    .check();
+    .getByRole("checkbox", { name: "Revisão" });
+  await expect(completedCriteria).toHaveAttribute("aria-expanded", "false");
+  await expect(reviewCriteria).toHaveAttribute("aria-expanded", "false");
+  await dialog.getByRole("button", { name: "Descer Concluídos" }).press("Tab");
+  await expect(completedCriteria).toBeFocused();
+  await expect(completedCriteria).toHaveCSS("box-shadow", /0px 0px 0px 2px/);
+  await completedCriteria.press("Enter");
+  await expect(completedCriteria).toHaveAttribute("aria-expanded", "true");
+  await expect(reviewCriteria).toHaveAttribute("aria-expanded", "false");
+  await reviewsInCompleted.check();
   await dialog.getByLabel("Recência em Concluídos").selectOption("all");
-  await dialog.getByLabel("Itens por página em Concluídos").selectOption("3");
+  const completedSize = dialog.getByLabel("Itens por página em Concluídos");
+  await completedSize.selectOption("3");
+  await completedCriteria.press("Space");
+  await expect(completedCriteria).toHaveAttribute("aria-expanded", "false");
+  await expect(reviewsInCompleted).toBeHidden();
+  await page.keyboard.press("Tab");
+  await expect(
+    dialog.getByRole("button", { name: "Subir Rascunhos" }),
+  ).toBeFocused();
+  await completedCriteria.press("Enter");
+  await expect(reviewsInCompleted).toBeChecked();
+  await expect(completedSize).toHaveValue("3");
   await dialog.getByRole("button", { name: "Salvar preferências" }).click();
   await expect(completed.getByRole("link")).toHaveCount(3);
   await expect(review.getByRole("link")).toHaveText(firstFive);
@@ -230,6 +254,19 @@ test("VAL-002 organiza listas, filtra a Geral e restaura a configuração", asyn
   await expect(page.getByRole("textbox", { name: "Título" })).toHaveValue(
     "Publicação futura",
   );
+
+  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await config.click();
+  await expect(completedCriteria).toHaveAttribute("aria-expanded", "false");
+  await dialog.getByRole("button", { name: "Descer Concluídos" }).press("Tab");
+  await expect(completedCriteria).toBeFocused();
+  await expect(completedCriteria).toHaveCSS("box-shadow", /0px 0px 0px 2px/);
+  await completedCriteria.press("Space");
+  await expect(completedSize).toHaveValue("3");
+  await expect(reviewCriteria).toHaveAttribute("aria-expanded", "false");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
 test("abre o mesmo item ao clicar na célula da data de revisão", async ({

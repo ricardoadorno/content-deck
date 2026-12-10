@@ -20,8 +20,10 @@ import {
 } from "@deckjam/ui/components/tooltip";
 import { useId, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { htmlLocalDay, instantDate } from "../../packages/rfc3339";
 import type { StudioContent } from "../studio";
 import {
+  activity,
   listLabels,
   reviewUrgency,
   statusLabels,
@@ -65,17 +67,16 @@ function ItemLink({ item, path }: { item: StudioContent; path: string }) {
 function ItemDate({ item, today }: { item: StudioContent; today: string }) {
   const civil =
     item.status === "review" ? item.reviewDate : item.publicationDate;
-  const instant =
-    item.status === "draft" ? (item.updatedAt ?? item.createdAt) : undefined;
-  if (!civil && !instant) return <span aria-label="Data indisponível">—</span>;
+  const key = item.status === "draft" ? activity(item) : undefined;
+  const instant = key && instantDate(key);
+  const value = civil ? new Date(civil) : instant;
+  if (!value) return <span aria-label="Data indisponível">—</span>;
 
   const urgency =
     item.status === "review" && civil ? reviewUrgency(civil, today) : undefined;
-  const date = civil ? (
-    <time dateTime={civil}>{civilFormat.format(new Date(civil))}</time>
-  ) : (
-    <time dateTime={instant}>{instantFormat.format(new Date(instant!))}</time>
-  );
+  const dateTime = civil ?? htmlLocalDay(value);
+  const text = (civil ? civilFormat : instantFormat).format(value);
+  const date = dateTime ? <time dateTime={dateTime}>{text}</time> : text;
   if (!urgency) return date;
   return (
     <div className="grid justify-items-start gap-1">

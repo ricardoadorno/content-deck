@@ -13,7 +13,7 @@ Estabelecer a fundação verificável do repositório, com monorepo pnpm/Turbo, 
 - **Dependências operacionais.** Fontes do Package `packages/@deckjam/ui` presentes em checkout limpo e catálogo de dependências da raiz resolvido. A fundação é independente da entrega das quatro Changes de produto.
 - **Referências.** [Constituição técnica](../../docs/architecture/constitution.md) · [Plano do scaffold](plan.md) · [Relação com as Changes de produto](plan.md#relação-com-as-changes-de-produto)
 
-- **Validação atual.** Blocked. A fundação passou localmente com store vazio. Falta a execução hospedada para a árvore avaliada. [Veredito e publicação](#closure)
+- **Validação atual.** Blocked. Instalação com store vazio, verificações e Chromium passaram para a revisão avaliada. Falta um run hospedado da mesma revisão. [Veredito e publicação](#closure)
 
 ### Linhagem contextual
 
@@ -26,6 +26,7 @@ Estabelecer a fundação verificável do repositório, com monorepo pnpm/Turbo, 
 | BATCH-021 | co-refined | [CHG-005 Fundação e evidência](../refinement/SPEC-001-primeiro-recorte.md#chg-005-fundação-e-evidência) |
 | BATCH-022 | co-refined | [VAL-005 Validar a fundação e o DeckJam UI](validation-ticket.md) |
 | BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
+| BATCH-027 | related | [Revalidação independente](#revalidação-batch-027) e [evidência do batch](#evidência-do-batch-027) |
 
 ## Registro da transformação
 
@@ -75,6 +76,10 @@ As verificações locais dão evidência da aplicação e da toolchain com a rev
 
 Os testes confirmaram navegação e recarga de `/verificacao`, abertura direta, fonte oficial, troca de tema pelo teclado, foco com contorno visível em 320 px e axe nos dois temas. A barreira atual é obter uma execução hospedada correspondente aos arquivos identificados no manifesto. O checkout contém mudanças locais e o Git não tem remote configurado. O SHA da base, por si só, não identifica esses arquivos.
 
+#### Revalidação BATCH-027
+
+Instalação congelada com store vazio, resolução de DeckJam UI pelo workspace, verificações e VAL-005 passaram localmente. Teclado, recarga, tema, fontes e axe foram exercitados no build. O workflow prevê os mesmos comandos, mas o Git local está sem remote e falta evidência hospedada vinculada ao SHA avaliado. [Matriz de critérios](../registry/evidence/BATCH-027/README.md#matriz-de-critérios)
+
 ### Rechecagem da origem Git pública
 
 Após a abertura do repositório da UI, `git ls-remote` passou sem credenciais e `pnpm install` baixou a revisão pública `c86fc5e6fee9ca073ad708c8430967e26a1c12bb` em cópia temporária com store vazio. A instalação congelada do scaffold continua bloqueada porque o GitHub responde `not our ref` para `175e2bb1d2fdd39aa6d80718f184300e466ffe24`, revisão fixada no lockfile que acrescenta dependências da API oficial. O manifesto e o lockfile do workspace foram preservados.
@@ -94,7 +99,17 @@ A validação histórica acima se refere à origem Git anterior. A execução ho
 
 A configuração de [CI](../../.github/workflows/ci.yml) foi conferida no checkout. Falta um link de run com resultados de instalação, check e Chromium para a árvore avaliada.
 
+### Evidência do BATCH-027
+
+Revisão avaliada `fa001af49d66ea71db178d351b224dc3fd605b4a`. [Execução e relatórios](../registry/evidence/BATCH-027/README.md#revisão-e-execução) · [Comparação com o protótipo](../registry/evidence/BATCH-027/README.md#protótipo-executável-e-aplicação) · [Adoção do DeckJam UI](../registry/evidence/BATCH-027/README.md#adoção-do-deckjam-ui)
+
 ## Closure
+
+### Veredito do BATCH-027
+
+Blocked pela evidência de CI exigida na Spec. Retomar quando houver um run hospedado consultável para a revisão correspondente. A publicação desta avaliação segue pendente, sem commit ou PR.
+
+### Registro anterior
 
 Blocked pela falta da evidência hospedada requerida. O Validator deve retomar com o run da revisão correspondente quando houver um repositório publicável e autorização de publicação. As provas de instalação e browser no ambiente local permanecem registradas.
 

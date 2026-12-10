@@ -35,10 +35,12 @@ Entrada JSON ou JSONC. Aceitar comentários e vírgula final e tratar qualquer d
 | `id`, `status` | Obrigatórios. Estado é `draft`, `review` ou `done`. |
 | `title`, `description`, `body` | Strings opcionais na entrada, assumem texto vazio se omitidas. A saída leva os três campos, preservando texto integral e Markdown original. |
 | `tags` | Array opcional de nomes na entrada, assume lista vazia. Sempre presente na saída. |
-| `createdAt`, `updatedAt` | Instantes opcionais com fuso explícito, conforme o acervo. Ausência é representada por omissão na entrada e na saída. |
+| `createdAt`, `updatedAt` | Strings opcionais de [instantes RFC 3339](acervo-local.md#instantes-rfc-3339), com os dígitos e o offset originais. Omitir quando ausentes, na entrada e na saída. |
 | `reviewDate`, `publicationDate` | Datas civis. `draft` omite ambas. `review` exige `reviewDate` e omite `publicationDate`. `done` exige `publicationDate` e pode preservar `reviewDate`. |
 
 Campos opcionais aceitam omissão. Tipo incompatível ou `null` torna a entrada inelegível. A validação verifica datas reais, incluindo dias inválidos e ano bissexto. O JSONC não traz campo de especificação independente ou vencimento separado de revisão.
+
+O esquema publicado descreve a forma dos instantes, incluindo a possibilidade de `:60` e da fração de tamanho variável. O mesmo interpretador usado para a ordenação valida calendário, offset e ocorrência do segundo intercalar em execução. Uma falha fica associada ao campo da entrada. O esquema estrutural precisa aceitar os exemplos válidos do contrato, inclusive quando um validador genérico de datas adota um perfil mais estreito.
 
 A interface de substituição de um conteúdo local Concluído exige reabertura na página desse conteúdo. A regra incide sobre o **estado local atual**. Uma versão de arquivo válida pode representar um Concluído. Sua data de publicação e proteção de escrita valem após a importação.
 

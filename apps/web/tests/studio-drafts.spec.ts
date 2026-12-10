@@ -179,6 +179,7 @@ test("migra um rascunho existente e compartilha tags pelo ID entre abas", async 
 
   await firstTag.dblclick();
   await expect(name).toHaveValue("Café");
+  await expect(firstTag).toHaveCount(0);
   await name.fill("Café editorial");
   await name.press("Enter");
   const renamedOnFirst = page.getByRole("button", {
@@ -190,6 +191,7 @@ test("migra um rascunho existente e compartilha tags pelo ID entre abas", async 
     exact: true,
   });
   await expect(renamedOnFirst).toHaveAttribute("aria-pressed", "true");
+  await expect(renamedOnFirst).toBeFocused();
   await expect(renamedOnOther).toHaveAttribute("aria-pressed", "true");
   await renamedOnOther.click();
   await expect(renamedOnOther).toHaveAttribute("aria-pressed", "false");
@@ -205,4 +207,110 @@ test("migra um rascunho existente e compartilha tags pelo ID entre abas", async 
   await page.reload();
   await expect(title).toHaveValue("Edição pendente ao associar");
   await expect(renamedOnFirst).toHaveAttribute("aria-pressed", "true");
+});
+
+test("edita a tag na posição do badge e confirma dois cliques em fila", async ({
+  page,
+}) => {
+  await newDraft(page);
+  const catalog = page.getByRole("region", { name: "Tags" });
+  const create = catalog.getByRole("button", { name: "Criar tag" });
+  const name = catalog.getByRole("textbox", { name: "Nome da tag" });
+  for (const label of ["Alfa", "Beta"]) {
+    await create.click();
+    await name.fill(label);
+    await catalog.getByRole("button", { name: "Criar e associar" }).click();
+    await expect(catalog.getByRole("button", { name: label })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  }
+
+  const alfa = catalog.getByRole("button", { name: "Alfa", exact: true });
+  const beta = catalog.getByRole("button", { name: "Beta", exact: true });
+  await alfa.dblclick();
+  await expect(name).toBeFocused();
+  await expect(alfa).toHaveCount(0);
+  expect(
+    await name.evaluate(
+      (input) => input.closest("form")?.nextElementSibling?.textContent,
+    ),
+  ).toBe("Beta");
+  await name.fill("Alfa editorial");
+  await name.press("Enter");
+
+  const renamed = catalog.getByRole("button", { name: "Alfa editorial" });
+  await expect(renamed).toBeFocused();
+  await expect(renamed).toHaveAttribute("aria-pressed", "true");
+  await renamed.press("F2");
+  await expect(name).toBeFocused();
+  await name.press("Escape");
+  await expect(renamed).toBeFocused();
+
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (
+      ...args: Parameters<typeof original>
+    ) {
+      const request = original.apply(this, args);
+      if (this.name !== "contents") return request;
+
+      IDBObjectStore.prototype.put = original;
+      let released = false;
+      document.addEventListener(
+        "release-tag-write",
+        () => {
+          released = true;
+        },
+        { once: true },
+      );
+      const holdTransaction = () => {
+        document.documentElement.dataset.tagWriteHeld = "true";
+        if (!released) this.get("test-tag-commit").onsuccess = holdTransaction;
+      };
+      request.addEventListener("success", holdTransaction, { once: true });
+      return request;
+    };
+  });
+
+  await page.clock.install();
+  await renamed.click();
+  await page.clock.runFor(200);
+  await beta.click();
+  await page.clock.runFor(550);
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-tag-write-held",
+    "true",
+  );
+  await expect(renamed).toHaveAttribute("aria-pressed", "true");
+  await expect(beta).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("release-tag-write")),
+  );
+  await expect(renamed).toHaveAttribute("aria-pressed", "false");
+  await expect(beta).toHaveAttribute("aria-pressed", "false");
+
+  await page.reload();
+  await expect(renamed).toHaveAttribute("aria-pressed", "false");
+  await expect(beta).toHaveAttribute("aria-pressed", "false");
+});
+
+test("persiste o clique simples ao voltar ao Studio após 100 ms", async ({
+  page,
+}) => {
+  const url = await newDraft(page);
+  await page.getByRole("textbox", { name: "Título" }).fill("Saída rápida");
+  await page.getByRole("button", { name: "Criar tag" }).click();
+  await page.getByRole("textbox", { name: "Nome da tag" }).fill("Alfa");
+  await page.getByRole("button", { name: "Criar e associar" }).click();
+  const tag = page.getByRole("button", { name: "Alfa", exact: true });
+  await expect(tag).toHaveAttribute("aria-pressed", "true");
+
+  await page.clock.install();
+  await tag.click();
+  await page.clock.runFor(100);
+  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await expect(page).toHaveURL("/");
+  await page.goto(url);
+  await expect(tag).toHaveAttribute("aria-pressed", "false");
 });

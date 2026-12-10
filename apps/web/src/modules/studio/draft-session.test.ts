@@ -1,6 +1,10 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { DraftSession } from "./draft-session";
-import type { SaveResult, StudioContent } from "./studio-storage";
+import type {
+  SaveResult,
+  StudioContent,
+  TagAssociationResult,
+} from "./studio-storage";
 
 const draft: StudioContent = {
   id: "draft-1",
@@ -97,4 +101,30 @@ test("repete apenas os dois abortamentos transitórios com a edição mais recen
     status: "error",
     fields: { body: "Mais recente" },
   });
+});
+
+test("um conflito real impede que uma associação em fila use a revisão concorrente", async () => {
+  const remote = { ...draft, revision: "r2", tagIds: ["remota"] };
+  let finishFirst!: (result: TagAssociationResult) => void;
+  const first = new Promise<TagAssociationResult>((resolve) => {
+    finishFirst = resolve;
+  });
+  const applyFirst = vi.fn(() => first);
+  const applySecond = vi.fn();
+  const session = new DraftSession(
+    { saveWriting: vi.fn(), read: async () => remote },
+    draft,
+  );
+
+  const firstChange = session.queueTagChange(applyFirst);
+  const queuedChange = session.queueTagChange(applySecond);
+  await vi.waitFor(() => expect(applyFirst).toHaveBeenCalledWith(draft));
+  expect(applySecond).not.toHaveBeenCalled();
+
+  const conflict = { kind: "conflict", item: remote } as const;
+  finishFirst(conflict);
+  await expect(firstChange).resolves.toEqual(conflict);
+  await expect(queuedChange).resolves.toEqual(conflict);
+  expect(session.getSnapshot().item).toEqual(remote);
+  expect(applySecond).not.toHaveBeenCalled();
 });

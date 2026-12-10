@@ -1,0 +1,13 @@
+{
+  "width": 320,
+  "inlineFocusRestored": true,
+  "horizontalOverflow": false,
+  "actions": [
+    "click Alfa (associated)",
+    "Voltar ao Studio 100 ms later",
+    "Reopen same item"
+  ],
+  "expectedAfterReturn": "false",
+  "afterQuickReturn": "false",
+  "afterWaitingAndReloading": "false"
+}

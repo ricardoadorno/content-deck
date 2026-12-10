@@ -5,18 +5,31 @@ import {
   type ParseError,
 } from "jsonc-parser";
 import { z } from "zod";
+import { instantPattern, parseInstant } from "../../packages/rfc3339";
 import type { StudioContent, StudioImportChoice } from "../studio";
 
 const format = "content-deck.studio";
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const civilDate = z.iso.date().refine((value) => !value.startsWith("0000"));
-const offsetDateTime = z.iso.datetime({ offset: true });
+const unconfirmedLeapMessage =
+  "Segundo intercalar fora da cobertura confirmada da lista IERS local.";
 const instant = z
   .string()
-  .regex(
-    /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/,
-  )
-  .refine((value) => offsetDateTime.safeParse(value.toUpperCase()).success);
+  .regex(instantPattern)
+  .superRefine((value, context) => {
+    const result = parseInstant(value);
+    if (result.kind !== "valid")
+      context.addIssue({
+        code: "custom",
+        message:
+          result.kind === "unconfirmed-leap"
+            ? unconfirmedLeapMessage
+            : "Instante inválido.",
+      });
+  })
+  .describe(
+    "Instante RFC 3339. O aplicativo verifica a data e se o segundo intercalar foi confirmado pelo IERS.",
+  );
 const itemFields = {
   id,
   title: z.string().default(""),
@@ -129,6 +142,8 @@ function schemaErrors(error: z.ZodError): string[] {
         (key) => `${path ? `${path}.` : ""}${key}: campo não permitido.`,
       );
     }
+    if (issue.code === "custom" && issue.message === unconfirmedLeapMessage)
+      return [`${path}: ${issue.message}`];
     return [`${path || "Entrada"}: valor ausente ou inválido.`];
   });
 }

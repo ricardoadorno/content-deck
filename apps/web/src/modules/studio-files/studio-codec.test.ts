@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import { compareInstants, parseInstant } from "../../packages/rfc3339";
 import { parseStudioFile, studioJsonSchema } from "./studio-codec";
 
 test("o esquema publicado corresponde ao modelo de entrada do Studio", () => {
@@ -99,4 +100,24 @@ test("valida datas por estado, calendário e fuso sem normalizar os instantes", 
       },
     ],
   });
+});
+
+test("compara o segundo intercalar, a fração e offsets equivalentes", () => {
+  const ordered = [
+    "2016-12-31T23:59:59.9999Z",
+    "2016-12-31T23:59:60Z",
+    "2016-12-31T23:59:60.9Z",
+    "2017-01-01T00:00:00Z",
+  ].map((value) => {
+    const result = parseInstant(value);
+    if (result.kind !== "valid") throw new Error(value);
+    return result.key;
+  });
+  for (let index = 1; index < ordered.length; index++) {
+    expect(compareInstants(ordered[index - 1], ordered[index])).toBeLessThan(0);
+  }
+  const equivalent = parseInstant("2017-01-01T00:59:60.9000+01:00");
+  if (equivalent.kind !== "valid")
+    throw new Error("Segundo intercalar esperado");
+  expect(compareInstants(equivalent.key, ordered[2])).toBe(0);
 });

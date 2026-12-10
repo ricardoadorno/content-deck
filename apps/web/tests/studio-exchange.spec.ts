@@ -262,12 +262,8 @@ test("VAL-003 reabre o conflito, importa a seleção e transfere JSON a um conte
       target.getByRole("textbox", { name: "Título" }),
     ).not.toBeEditable();
     await expect(target.locator("time[datetime='2026-12-20']")).toBeVisible();
-    await expect(
-      target.locator("time[datetime='2026-12-05T18:00:00-03:00']"),
-    ).toBeVisible();
-    await expect(
-      target.locator("time[datetime='2026-12-08T23:15:00Z']"),
-    ).toBeVisible();
+    await expect(target.locator("time[datetime='2026-12-05']")).toBeVisible();
+    await expect(target.locator("time[datetime='2026-12-08']")).toBeVisible();
     await expect(
       target.getByRole("button", { name: "Publicação", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
@@ -382,4 +378,175 @@ test("falha de arquivo bloqueia a prévia e erros por entrada permitem seleciona
   );
   await expectMissing(page, "repetido");
   await expectMissing(page, "data-ruim");
+});
+
+test("preserva instantes RFC 3339 na troca e ordena atividade com precisão exata", async ({
+  page,
+  browser,
+}) => {
+  await page.clock.setFixedTime(new Date("2017-01-02T12:00:00Z"));
+  await page.goto("/");
+  const valid = [
+    { id: "a", title: "Fração 0001", createdAt: "2016-12-31T20:00:00.0001Z" },
+    { id: "b", title: "Fração 0009", createdAt: "2016-12-31T20:00:00.0009Z" },
+    {
+      id: "prior",
+      title: "Antes do intercalar",
+      createdAt: "2016-12-25T00:00:00Z",
+      updatedAt: "2016-12-31T23:59:59.9999Z",
+    },
+    {
+      id: "leap",
+      title: "Intercalar integral",
+      createdAt: "2016-12-31T23:59:60Z",
+    },
+    {
+      id: "leap-fraction",
+      title: "Intercalar fracionário",
+      updatedAt: "2017-01-01T00:59:60.012340+01:00",
+    },
+    {
+      id: "next",
+      title: "Depois do intercalar",
+      createdAt: "2017-01-01t00:00:00z",
+    },
+    {
+      id: "old-a",
+      title: "Empate A",
+      createdAt: "2016-12-01t00:00:00.000000000000100-00:00",
+    },
+    {
+      id: "old-b",
+      title: "Empate B",
+      updatedAt: "2016-12-01T01:00:00.0000000000001+01:00",
+    },
+    {
+      id: "old-c",
+      title: "Geral mais recente",
+      createdAt: "2016-12-01T00:00:00.0000000000002Z",
+    },
+    { id: "missing", title: "Sem instantes" },
+  ].map((item) => ({ status: "draft", ...item }));
+  const invalid = [
+    { id: "wrong-leap", createdAt: "2016-12-30T23:59:60Z" },
+    { id: "wrong-day", createdAt: "2017-02-29T00:00:00Z" },
+    { id: "wrong-offset", updatedAt: "2017-01-01T00:00:00+24:00" },
+    { id: "unconfirmed", updatedAt: "2027-06-30T23:59:60Z" },
+  ].map((item) => ({ status: "draft", ...item }));
+
+  const dialog = await openImport(page);
+  await loadText(dialog, envelope([...valid, ...invalid]));
+  await expect(
+    dialog.getByText("createdAt: valor ausente ou inválido."),
+  ).toHaveCount(2);
+  await expect(
+    dialog.getByText("updatedAt: valor ausente ou inválido."),
+  ).toHaveCount(1);
+  await expect(
+    dialog.getByText(
+      /updatedAt: Segundo intercalar fora da cobertura confirmada/,
+    ),
+  ).toBeVisible();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(valid.length);
+  for (const { title } of valid) {
+    await dialog.getByRole("checkbox", { name: new RegExp(title) }).click();
+  }
+  await dialog.getByRole("button", { name: "Confirmar importação" }).click();
+  await expect(dialog).toBeHidden();
+
+  const drafts = page.getByRole("region", { name: "Rascunhos", exact: true });
+  const general = page.getByRole("region", { name: "Busca", exact: true });
+  await expect(drafts.getByRole("link")).toHaveText([
+    "Depois do intercalar",
+    "Intercalar fracionário",
+    "Intercalar integral",
+    "Antes do intercalar",
+    "Fração 0009",
+  ]);
+  const leapRow = drafts
+    .getByRole("row")
+    .filter({ hasText: "Intercalar integral" });
+  await expect(leapRow.locator("time")).toHaveAttribute(
+    "datetime",
+    "2016-12-31",
+  );
+  await expect(general.getByRole("link")).toHaveText([
+    "Geral mais recente",
+    "Empate A",
+    "Empate B",
+    "Sem instantes",
+  ]);
+  await drafts.getByRole("button", { name: "Próxima" }).click();
+  await expect(drafts.getByRole("link")).toHaveText(["Fração 0001"]);
+
+  await page.goto("/studio/leap");
+  await expect(
+    page.locator("dt:text-is('Inclusão') + dd time"),
+  ).toHaveAttribute("datetime", "2016-12-31");
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Exportar conteúdos", exact: true })
+    .click();
+  const exporting = page.getByRole("dialog", { name: "Exportar conteúdos" });
+  for (const { title } of valid) {
+    await exporting.getByRole("checkbox", { name: new RegExp(title) }).click();
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    exporting.getByRole("button", { name: "Baixar JSON" }).click(),
+  ]);
+  const output = JSON.parse(await readFile(await download.path(), "utf-8"));
+  expect(output.items).toHaveLength(valid.length);
+  for (const item of valid) {
+    expect(
+      output.items.find(({ id }: { id: string }) => id === item.id),
+    ).toEqual({
+      ...item,
+      description: "",
+      body: "",
+      tags: [],
+    });
+  }
+
+  const utc = await browser.newContext({
+    baseURL: page.url(),
+    timezoneId: "UTC",
+  });
+  try {
+    const target = await utc.newPage();
+    await target.clock.setFixedTime(new Date("2017-01-07T12:00:00Z"));
+    await target.goto("/");
+    await importNew(target, JSON.stringify(output), [
+      "Intercalar integral",
+      "Depois do intercalar",
+    ]);
+    const recent = target.getByRole("region", {
+      name: "Rascunhos",
+      exact: true,
+    });
+    const remainder = target.getByRole("region", {
+      name: "Busca",
+      exact: true,
+    });
+    await expect(
+      recent.getByRole("link", { name: "Depois do intercalar" }),
+    ).toBeVisible();
+    await expect(
+      remainder.getByRole("link", { name: "Intercalar integral" }),
+    ).toBeVisible();
+    await expect(recent.locator("time")).toHaveAttribute(
+      "datetime",
+      "2017-01-01",
+    );
+    await expect(remainder.locator("time")).toHaveAttribute(
+      "datetime",
+      "2016-12-31",
+    );
+    await remainder.getByRole("link", { name: "Intercalar integral" }).click();
+    await expect(
+      target.locator("dt:text-is('Inclusão') + dd time"),
+    ).toHaveAttribute("datetime", "2016-12-31");
+  } finally {
+    await utc.close();
+  }
 });

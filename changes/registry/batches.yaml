@@ -2016,3 +2016,529 @@ batches:
       - BATCH-021
       - BATCH-022
       - BATCH-025
+  - id: BATCH-027
+    agent: validation
+    related_batches: [BATCH-026]
+    scope:
+      needs:
+        - id: N01
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N01 Workspace
+          anchor: n01-workspace
+        - id: N02
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N02 Library
+          anchor: n02-library
+        - id: N03
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N03 Representação e manipulação
+          anchor: n03-representação-e-manipulação
+        - id: N05
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N05 Escolha e curadoria
+          anchor: n05-escolha-e-curadoria
+        - id: N06
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N06 Studio
+          anchor: n06-studio
+        - id: N07
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N07 Preservação e continuidade
+          anchor: n07-preservação-e-continuidade
+        - id: N08
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N08 Eficiência de interação
+          anchor: n08-eficiência-de-interação
+        - id: N09
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N09 Continuidade cognitiva e contextual
+          anchor: n09-continuidade-cognitiva-e-contextual
+        - id: N10
+          artifact: problem
+          path: changes/refinement/problems/PRB-001-content-deck.md
+          heading: N10 DeckJam UI
+          anchor: n10-deckjam-ui
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-004-referencias-library/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-005-scaffold-tecnico/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Handoff do primeiro recorte
+        anchor: handoff-do-primeiro-recorte
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Calendário direto e estado de sincronização
+        anchor: calendário-direto-e-estado-de-sincronização
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Compromissos compartilhados
+        anchor: compromissos-compartilhados
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação do editor
+        anchor: aceitação-do-editor
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação das listas e da busca
+        anchor: aceitação-das-listas-e-da-busca
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação dos arquivos do Studio
+        anchor: aceitação-dos-arquivos-do-studio
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Aceitação da Library
+        anchor: aceitação-da-library
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-001 Editor e persistência
+        anchor: chg-001-editor-e-persistência
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-002 Listas, busca e preferências
+        anchor: chg-002-listas-busca-e-preferências
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-003 Intercâmbio do Studio
+        anchor: chg-003-intercâmbio-do-studio
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-004 Acervo e intercâmbio da Library
+        anchor: chg-004-acervo-e-intercâmbio-da-library
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: CHG-005 Fundação e evidência
+        anchor: chg-005-fundação-e-evidência
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/refinement/SPEC-001-primeiro-recorte.md
+        heading: Execução e evidências
+        anchor: execução-e-evidências
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: spec
+        path: changes/CHG-005-scaffold-tecnico/spec.md
+        heading: Verificação
+        anchor: verificação
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: contracts
+        path: docs/contracts/acervo-local.md
+        heading: Operações de conteúdo do Studio
+        anchor: operações-de-conteúdo-do-studio
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: contracts
+        path: docs/contracts/acervo-local.md
+        heading: Leitura e preferências da escolha
+        anchor: leitura-e-preferências-da-escolha
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: contracts
+        path: docs/contracts/intercambio-local.md
+        heading: Confirmação e concorrência
+        anchor: confirmação-e-concorrência
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: contracts
+        path: docs/contracts/intercambio-local.md
+        heading: Mídia e limites da Library
+        anchor: mídia-e-limites-da-library
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: contracts
+        path: docs/contracts/toolchain.md
+        heading: Contrato da toolchain
+        anchor: contrato-da-toolchain
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: ticket
+        path: changes/CHG-001-escrita-e-revisao-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: ticket
+        path: changes/CHG-002-escolha-no-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: ticket
+        path: changes/CHG-003-arquivos-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: ticket
+        path: changes/CHG-004-referencias-library/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+      - artifact: ticket
+        path: changes/CHG-005-scaffold-tecnico/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+        revision: fa001af49d66ea71db178d351b224dc3fd605b4a
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Revalidação BATCH-027
+        anchor: revalidação-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Veredito do BATCH-027
+        anchor: veredito-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Revalidação BATCH-027
+        anchor: revalidação-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Veredito do BATCH-027
+        anchor: veredito-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Revalidação BATCH-027
+        anchor: revalidação-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Veredito do BATCH-027
+        anchor: veredito-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Revalidação BATCH-027
+        anchor: revalidação-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-004-referencias-library/change.md
+        heading: Veredito do BATCH-027
+        anchor: veredito-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Revalidação BATCH-027
+        anchor: revalidação-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        operation: updated
+        path: changes/CHG-005-scaffold-tecnico/change.md
+        heading: Veredito do BATCH-027
+        anchor: veredito-do-batch-027
+  - id: BATCH-028
+    agent: engineering
+    related_batches: [BATCH-023, BATCH-027]
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+    inputs:
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+      - artifact: change
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Evidência do BATCH-027
+        anchor: evidência-do-batch-027
+    outputs:
+      - artifact: contracts
+        operation: created
+        path: docs/contracts/acervo-local.md
+        heading: Instantes RFC 3339
+        anchor: instantes-rfc-3339
+      - artifact: contracts
+        operation: updated
+        path: docs/contracts/intercambio-local.md
+        heading: Arquivo Studio versão 1
+        anchor: arquivo-studio-versão-1
+      - artifact: design
+        operation: created
+        path: docs/design/design-system.md
+        heading: Auditoria de adoção do BATCH-027
+        anchor: auditoria-de-adoção-do-batch-027
+      - artifact: plan
+        operation: created
+        path: changes/refinement/plans/PLN-002-revisao-batch-027.md
+        heading: Passagem para o Executor
+        anchor: passagem-para-o-executor
+      - artifact: change
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Encaminhamento de Engenharia do BATCH-028
+        anchor: encaminhamento-de-engenharia-do-batch-028
+      - artifact: change
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Encaminhamento de Engenharia do BATCH-028
+        anchor: encaminhamento-de-engenharia-do-batch-028
+      - artifact: change
+        operation: created
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Encaminhamento de Engenharia do BATCH-028
+        anchor: encaminhamento-de-engenharia-do-batch-028
+
+  - id: BATCH-029
+    agent: execution
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Encaminhamento de Engenharia do BATCH-028
+          anchor: encaminhamento-de-engenharia-do-batch-028
+    inputs:
+      - artifact: plan
+        path: changes/refinement/plans/PLN-002-revisao-batch-027.md
+        heading: Passagem para o Executor
+        anchor: passagem-para-o-executor
+      - artifact: contracts
+        path: docs/contracts/acervo-local.md
+        heading: Instantes RFC 3339
+        anchor: instantes-rfc-3339
+      - artifact: contracts
+        path: docs/contracts/intercambio-local.md
+        heading: Arquivo Studio versão 1
+        anchor: arquivo-studio-versão-1
+    outputs:
+      - artifact: change
+        operation: created
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+      - artifact: change
+        operation: created
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+      - artifact: change
+        operation: created
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+    related_batches:
+      - BATCH-027
+      - BATCH-028
+  - id: BATCH-030
+    agent: validation
+    related_batches: [BATCH-027, BATCH-028, BATCH-029]
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-002-escolha-no-studio/change.md
+          heading: Context
+          anchor: context
+        - artifact: change
+          path: changes/CHG-003-arquivos-studio/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: plan
+        path: changes/refinement/plans/PLN-002-revisao-batch-027.md
+        heading: Passagem para o Executor
+        anchor: passagem-para-o-executor
+      - artifact: contracts
+        path: docs/contracts/acervo-local.md
+        heading: Instantes RFC 3339
+        anchor: instantes-rfc-3339
+      - artifact: design
+        path: docs/design/design-system.md
+        heading: Substituições e composições com a biblioteca
+        anchor: substituições-e-composições-com-a-biblioteca
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+      - artifact: ticket
+        path: changes/CHG-001-escrita-e-revisao-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+      - artifact: change
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+      - artifact: ticket
+        path: changes/CHG-002-escolha-no-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+      - artifact: change
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Correções do BATCH-028
+        anchor: correções-do-batch-028
+      - artifact: ticket
+        path: changes/CHG-003-arquivos-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Revalidação BATCH-030
+        anchor: revalidação-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Evidência do BATCH-030
+        anchor: evidência-do-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Veredito do BATCH-030
+        anchor: veredito-do-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Revalidação BATCH-030
+        anchor: revalidação-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Evidência do BATCH-030
+        anchor: evidência-do-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-002-escolha-no-studio/change.md
+        heading: Veredito do BATCH-030
+        anchor: veredito-do-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Revalidação BATCH-030
+        anchor: revalidação-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Evidência do BATCH-030
+        anchor: evidência-do-batch-030
+      - artifact: change
+        operation: updated
+        path: changes/CHG-003-arquivos-studio/change.md
+        heading: Veredito do BATCH-030
+        anchor: veredito-do-batch-030
+  - id: BATCH-031
+    agent: validation
+    related_batches: [BATCH-030]
+    scope:
+      changes:
+        - artifact: change
+          path: changes/CHG-001-escrita-e-revisao-studio/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Correção da saída rápida do BATCH-030
+        anchor: correção-da-saída-rápida-do-batch-030
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Veredito do BATCH-030
+        anchor: veredito-do-batch-030
+      - artifact: ticket
+        path: changes/CHG-001-escrita-e-revisao-studio/validation-ticket.md
+        heading: Jornada automatizada
+        anchor: jornada-automatizada
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Revalidação BATCH-031
+        anchor: revalidação-batch-031
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Evidência do BATCH-031
+        anchor: evidência-do-batch-031
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Veredito do BATCH-031
+        anchor: veredito-do-batch-031

@@ -12,7 +12,7 @@ O usuário guarda referências de texto e imagem no dispositivo, vê os dois tip
 - **Dependências operacionais.** A integração com o Studio requer um acervo local e tags de identidade compartilhada. O mural e a representação das referências podem avançar sem o fluxo de arquivos do Studio.
 - **Referências.** [Library e troca de arquivos](../refinement/problems/PRB-001-content-deck.md#library-e-troca-de-arquivos) · [Guardar referências na Library](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#guardar-referências-na-library) · [Compromissos compartilhados](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#compromissos-compartilhados)
 
-- **Validação atual.** Accepted. O mural, a associação de tags e a troca seletiva de texto e mídia passaram no Chromium. [Veredito e publicação](#closure)
+- **Validação atual.** Accepted. O mural, as tags compartilhadas e a troca seletiva de texto e imagem passaram na revisão avaliada. [Veredito e publicação](#closure)
 
 ### Linhagem contextual
 
@@ -28,6 +28,7 @@ O usuário guarda referências de texto e imagem no dispositivo, vê os dois tip
 | BATCH-022 | co-refined | [VAL-004 Validar o acervo e a troca da Library](validation-ticket.md) |
 | BATCH-023 | co-refined | [Passagem para execução](../refinement/plans/PLN-001-integracao-primeiro-recorte.md#passagem-para-execução) |
 | BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
+| BATCH-027 | related | [Revalidação independente](#revalidação-batch-027) e [evidência do batch](#evidência-do-batch-027) |
 
 ## Registro da transformação
 
@@ -65,13 +66,27 @@ Sobre `9328f2f` com as alterações em trabalho, passaram a instalação congela
 
 A exportação incorporou a imagem e o texto selecionados, deixando a terceira referência no acervo de origem. Em contexto limpo entraram apenas os dois registros escolhidos. Um novo conflito manteve o texto local e substituiu a imagem, que continuou disponível após recarga. Mídia truncada ou incompatível ficou inelegível e o concorrente desatualizado exigiu nova confirmação antes de aplicar o lote.
 
+#### Revalidação BATCH-027
+
+O VAL-004 passou em criação, recarga, propagação de tag, portabilidade, seleção, conflitos e mídia inválida. O ensaio com oito referências confirmou quatro colunas a 1280 px, alturas variadas e uma coluna a 320 px. Os cartões usam o Card oficial e um invólucro próprio para foco e medição do mural. [Matriz de critérios](../registry/evidence/BATCH-027/README.md#matriz-de-critérios)
+
 ## Evidence
 
 [Roteiro VAL-004 e amostras](../../apps/web/tests/library-flow.md) · [Identidade, ambiente e comandos](/tmp/content-deck-validator.d0rEEX/evidence/README.md) · [Relatório Chromium](/tmp/content-deck-validator.d0rEEX/evidence/playwright-report/index.html). Passaram os três testes de `library-flow.spec.ts`. Conferi os anexos do mural, foco a 320 px, seleção e versões em conflito. O mural desktop correspondeu pixel a pixel à referência. A suíte também verificou axe no mural estreito. No [JSON baixado](/tmp/content-deck-validator.d0rEEX/evidence/attachments/library-arquivo-exportado) os bytes do PNG de 160 × 100 coincidiram com a amostra e a referência textual omitiu o título. Após a resolução, a imagem de 92 × 132 reapareceu na recarga.
 
 No [ensaio complementar](/tmp/content-deck-validator.d0rEEX/evidence/verify-browser-results.json), JPEG e WebP foram reconhecidos pelos bytes, apesar da extensão genérica, exportados sem mudar os bytes e renderizados a 37 × 69 após recarga. A imagem acima de 10 MiB foi recusada com mensagem e o acervo continuou com oito cartões. A [captura complementar](/tmp/content-deck-validator.d0rEEX/evidence/chg-004-mural-oito-cartoes.png) mostra quatro colunas e alturas diferentes em 1360 px. O navegador não solicitou recursos de origens externas no ensaio.
 
+### Evidência do BATCH-027
+
+Revisão avaliada `fa001af49d66ea71db178d351b224dc3fd605b4a`. [Execução e relatórios](../registry/evidence/BATCH-027/README.md#revisão-e-execução) · [Comparação com o protótipo](../registry/evidence/BATCH-027/README.md#protótipo-executável-e-aplicação) · [Adoção do DeckJam UI](../registry/evidence/BATCH-027/README.md#adoção-do-deckjam-ui)
+
 ## Closure
+
+### Veredito do BATCH-027
+
+Accepted no escopo de LIB-01 e LIB-02. As jornadas, os contratos e a composição aprovada do mural têm evidência na revisão avaliada. A publicação desta avaliação segue pendente, sem commit ou PR.
+
+### Registro anterior
 
 Accepted. A prova cobre a criação e troca seletiva de referências, as mídias exercitadas e a integridade dos casos de conflito observados no Chromium.
 

@@ -12,7 +12,7 @@ Ao abrir o Studio, o usuário identifica o próximo trabalho nas tabelas ou na B
 - **Dependências operacionais.** Para uso com o acervo real, as listas leem conteúdos, estados, datas, descrições e tags da [CHG-001](../CHG-001-escrita-e-revisao-studio/change.md#context) e abrem a página do item. A priorização pode ser avaliada com um acervo preparado, independentemente da origem dos itens.
 - **Referências.** [Listas e prioridade no Studio](../refinement/problems/PRB-001-content-deck.md#listas-e-prioridade-no-studio) · [Escolher trabalho no Studio](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#escolher-trabalho-no-studio)
 
-- **Validação atual.** Accepted. A atribuição, a busca na Geral e a persistência das preferências passaram no Chromium. [Veredito e publicação](#closure)
+- **Validação atual.** Accepted. Ordenação por instante, paginação, projeção de dia e critérios das listas passaram na árvore reavaliada. [Veredito atual](#veredito-do-batch-030)
 
 ### Linhagem contextual
 
@@ -27,6 +27,9 @@ Ao abrir o Studio, o usuário identifica o próximo trabalho nas tabelas ou na B
 | BATCH-022 | co-refined | [VAL-002 Validar a escolha de trabalho no Studio](validation-ticket.md) |
 | BATCH-023 | co-refined | [Passagem para execução](../refinement/plans/PLN-001-integracao-primeiro-recorte.md#passagem-para-execução) |
 | BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
+| BATCH-027 | related | [Revalidação independente](#revalidação-batch-027) e [evidência do batch](#evidência-do-batch-027) |
+| BATCH-028 | co-refined | [Encaminhamento de Engenharia](#encaminhamento-de-engenharia-do-batch-028) |
+| BATCH-030 | related | [Revalidação dos ajustes](#revalidação-batch-030) e [evidência](#evidência-do-batch-030) |
 
 ## Registro da transformação
 
@@ -39,6 +42,10 @@ Listas visíveis, urgência de revisão e descrição sob demanda reduzem o esfo
 A escolha usa leitura reativa do acervo e das tags, derivação determinística e preferências versionadas. As regras aprovadas continuam na Spec. A fronteira permite verificar a derivação com dados preparados e integrar pela rota pública do conteúdo.
 
 [Leitura e preferências](../../docs/contracts/acervo-local.md#leitura-e-preferências-da-escolha) · [Escolha e navegação](../../docs/flows/primeiro-recorte.md#escolha-e-navegação) · [Passagem por ticket](../refinement/plans/PLN-001-integracao-primeiro-recorte.md#passagem-para-execução)
+
+#### Encaminhamento de Engenharia do BATCH-028
+
+Ordenar a atividade com a chave RFC 3339 exata, com desempate por ID somente para instantes iguais. Usar a mesma interpretação na janela de recência e na célula de data. Adotar Collapsible público nos critérios das listas. [Ajustes e critérios para o Executor](../refinement/plans/PLN-002-revisao-batch-027.md#passagem-para-o-executor)
 
 ### Specification
 
@@ -58,11 +65,27 @@ O [roteiro](../../apps/web/tests/studio-selection.md) e a [suíte seletiva](../.
 
 Sobre a base `9328f2f` com as alterações em trabalho, em Node 26.14.0, pnpm 12.26.0 e Playwright 1.65.2, passaram `pnpm check` com oito testes Vitest, `pnpm test:e2e apps/web/tests/studio-selection.spec.ts` com três cenários e a regressão `pnpm test:e2e --repeat-each=3` com 42 de 42 execuções. Chromium usou as bibliotecas locais e Fontconfig. O build conserva o aviso de tamanho do módulo Markdown.
 
+#### Correções do BATCH-028
+
+A escolha deriva uma chave exata de atividade por item com `updatedAt ?? createdAt`. A chave ordena as listas e a Geral e fornece a projeção de dia para recência e apresentação. Os critérios das listas usam Collapsible público do DeckJam UI e começam recolhidos de forma independente. [Passagem para o Executor](../refinement/plans/PLN-002-revisao-batch-027.md#passagem-para-o-executor)
+
+Na base `fa001af49d66ea71db178d351b224dc3fd605b4a` com as alterações locais, `pnpm check` passou com 18 testes Vitest, e `pnpm test:e2e` passou com 22 cenários Chromium sobre o build servido. Ambiente Debian WSL, Node 26.14.0, pnpm 12.26.0 e Playwright 1.65.2, com bibliotecas e fontes locais. O build preserva o aviso de tamanho do pacote Markdown. O SHA-256 do manifesto de hashes dos arquivos rastreados e novos em `apps/web/src` e `apps/web/tests`, ordenados por caminho, é `d727ff80102a02675d5bc80d7bb6e423322364b2f45388b6cc85d5d65eb987df`.
+
+Reexecutar VAL-002 e o cenário RFC 3339 compartilhado com a CHG-003. Conferir os critérios recolhidos, o foco e os valores preservados, a fronteira de página com frações submilissegundo, a Geral, a preferência por `updatedAt`, o desempate de instantes equivalentes e a projeção em Bahia e UTC. [Listas e critérios](../../apps/web/tests/studio-selection.spec.ts) · [Ordenação e projeção](../../apps/web/tests/studio-exchange.spec.ts)
+
 ### Validation
 
 **Accepted.** A avaliação confirmou a [aceitação das listas e da busca](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#aceitação-das-listas-e-da-busca), os [padrões aprovados](../refinement/SPEC-001-primeiro-recorte.md#chg-002-listas-busca-e-preferências) e o [VAL-002](validation-ticket.md). Com seis revisões, a sexta permaneceu na segunda página de Revisão e fora da Geral. A troca da precedência entre listas sobrepostas mudou a atribuição sem duplicatas. A ordem, o limite e os filtros reapareceram após recarga, inclusive com a tag renomeada.
 
 O acervo fixo verificou os limites de sete e 30 dias, os itens sem data e a recalculação na virada do dia local. O termo normalizado, o estado e as duas tags restringiram o saldo da Geral. Foco e ponteiro mostraram a descrição integral. Teclado e clique nas células de data e estado abriram o item correspondente.
+
+#### Revalidação BATCH-027
+
+O VAL-002 passou em grade, precedência, paginação, urgência, descrição, busca e preferências. Por importação na interface, dois rascunhos com instantes de criação diferentes abaixo de 1 ms foram aceitos e apareceram na ordem inversa da atividade. O desempate por ID foi acionado embora os instantes fossem distintos. [Matriz de critérios](../registry/evidence/BATCH-027/README.md#matriz-de-critérios)
+
+#### Revalidação BATCH-030
+
+A ordem de atividade preserva diferenças abaixo de 1 ms e usa o ID nos empates reais. A jornada cobriu a fronteira de página, o saldo da Geral, a projeção de dia em Bahia e UTC e o uso de updatedAt. Os dois mecanismos de escolha, listas e busca, passaram. Os critérios configuráveis usam Collapsible oficial e preservam a edição quando recolhidos. [Critérios e resultados](../registry/evidence/BATCH-030/README.md#critérios-e-resultados)
 
 ## Evidence
 
@@ -70,7 +93,25 @@ O acervo fixo verificou os limites de sete e 30 dias, os itens sem data e a reca
 
 O [ensaio complementar](/tmp/content-deck-validator.d0rEEX/evidence/verify-browser-results.json) preparou dois rascunhos pela importação da interface. `HORARIO catalogo` encontrou termos no corpo e na tag, e `escolher PÚBLICA` encontrou termos na descrição e no título. Ambas as consultas retornaram apenas o mesmo item na Geral. A segunda sobreviveu à recarga, e o clique na célula de estado abriu `/studio/nota_publica`.
 
+### Evidência do BATCH-027
+
+Revisão avaliada `fa001af49d66ea71db178d351b224dc3fd605b4a`. [Execução e relatórios](../registry/evidence/BATCH-027/README.md#revisão-e-execução) · [Comparação com o protótipo](../registry/evidence/BATCH-027/README.md#protótipo-executável-e-aplicação) · [Adoção do DeckJam UI](../registry/evidence/BATCH-027/README.md#adoção-do-deckjam-ui)
+
+### Evidência do BATCH-030
+
+Base `fa001af49d66ea71db178d351b224dc3fd605b4a` com alterações locais identificadas no manifesto. [Execução e manifesto](../registry/evidence/BATCH-030/README.md#escopo-e-revisão) · [Resultados](../registry/evidence/BATCH-030/README.md#critérios-e-resultados)
+
 ## Closure
+
+### Veredito do BATCH-030
+
+Accepted na árvore reavaliada. Os ajustes de ordenação e de critérios das listas cumpriram o handoff vigente. Publicação pendente, sem commit ou PR desta avaliação.
+
+### Veredito do BATCH-027
+
+Revision. Retornar ao Executor a comparação por instante com a precisão aceita pelo formato. Revalidar ordenação, desempate por ID e paginação. A publicação desta avaliação segue pendente, sem commit ou PR.
+
+### Registro anterior
 
 Accepted. A prova cobre a jornada com acervo sintético, navegação, preferências persistidas e virada do dia no Chromium.
 

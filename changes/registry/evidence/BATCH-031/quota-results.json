@@ -1,0 +1,6 @@
+{
+  "injection": "One failed put on IndexedDB contents",
+  "staysOnEditorOnFailure": true,
+  "displaysAssociationError": true,
+  "persistedAfterClickAndRetry": true
+}

@@ -1,12 +1,13 @@
 import { TooltipProvider } from "@deckjam/ui/components/tooltip";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useState } from "react";
+import { localDay } from "../../packages/rfc3339";
 import type { StudioContent, StudioStore } from "../studio";
 import type { Tag, TagStore } from "../tags";
 import { ChoiceList } from "./ChoiceList";
 import { ChoiceSettings } from "./ChoiceSettings";
 import { GeneralSearch } from "./GeneralSearch";
-import { deriveLists, localDay, type ChoicePreferences } from "./choice-model";
+import { deriveLists, type ChoicePreferences } from "./choice-model";
 import type { ChoiceStore } from "./choice-preferences";
 
 function useLocalDay() {

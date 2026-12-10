@@ -2,7 +2,14 @@ import { Badge } from "@deckjam/ui/components/badge";
 import { Button } from "@deckjam/ui/components/button";
 import { Input } from "@deckjam/ui/components/input";
 import { useLiveQuery } from "dexie-react-hooks";
-import { useEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
 import type { Tag, TagStore } from "../tags";
 import { storageFailure, type TagAssociationResult } from "./studio-storage";
 
@@ -14,27 +21,28 @@ function TagBadge({
   tag,
   associated,
   disabled,
+  buttonRef,
+  cancelClick,
+  scheduleClick,
   onToggle,
   onRename,
 }: {
   tag: Tag;
   associated: boolean;
   disabled: boolean;
+  buttonRef: Ref<HTMLButtonElement>;
+  cancelClick: () => void;
+  scheduleClick: () => void;
   onToggle: () => void;
-  onRename: (button: HTMLButtonElement) => void;
+  onRename: () => void;
 }) {
-  const clickTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(clickTimer.current), []);
-  useEffect(() => {
-    if (disabled) clearTimeout(clickTimer.current);
-  }, [disabled]);
-
   return (
     <Badge
       className="min-w-0 max-w-full cursor-pointer whitespace-normal break-all"
       variant={associated ? "default" : "outline"}
       render={
         <button
+          ref={buttonRef}
           type="button"
           aria-pressed={associated}
           aria-keyshortcuts="F2"
@@ -42,20 +50,19 @@ function TagBadge({
           title="Clique duas vezes ou pressione F2 para renomear."
           disabled={disabled}
           onClick={(event) => {
-            clearTimeout(clickTimer.current);
+            cancelClick();
             if (event.detail === 0) onToggle();
-            if (event.detail === 1)
-              clickTimer.current = setTimeout(onToggle, doubleClickDelay);
+            if (event.detail === 1) scheduleClick();
           }}
-          onDoubleClick={(event) => {
-            clearTimeout(clickTimer.current);
-            onRename(event.currentTarget);
+          onDoubleClick={() => {
+            cancelClick();
+            onRename();
           }}
           onKeyDown={(event) => {
             if (event.key !== "F2") return;
-            clearTimeout(clickTimer.current);
+            cancelClick();
             event.preventDefault();
-            onRename(event.currentTarget);
+            onRename();
           }}
         />
       }
@@ -94,17 +101,21 @@ function associationError(result: AssociationResult) {
   }
 }
 
+export type StudioTagsHandle = { flushClicks: () => boolean };
+
 export function StudioTags({
+  ref,
   tags,
   tagIds,
   busy,
-  onSet,
+  onToggle,
   onCreate,
 }: {
+  ref: Ref<StudioTagsHandle>;
   tags: TagStore;
   tagIds: string[];
   busy: boolean;
-  onSet: (id: string, associated: boolean) => Promise<AssociationResult>;
+  onToggle: (id: string) => Promise<AssociationResult>;
   onCreate: (name: string) => Promise<AssociationResult>;
 }) {
   const catalog = useLiveQuery(async () => {
@@ -120,21 +131,67 @@ export function StudioTags({
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const createButton = useRef<HTMLButtonElement>(null);
+  const tagButtons = useRef(new Map<string, HTMLButtonElement>());
+  const restoreFocus = useRef<NameEditor>(undefined);
+  const pendingClicks = useRef(
+    new Map<string, ReturnType<typeof setTimeout>>(),
+  );
+
+  useEffect(() => {
+    const clicks = pendingClicks.current;
+    return () => {
+      for (const timer of clicks.values()) clearTimeout(timer);
+      clicks.clear();
+    };
+  }, []);
+
+  function cancelClick(id: string) {
+    clearTimeout(pendingClicks.current.get(id));
+    pendingClicks.current.delete(id);
+  }
+
+  async function toggle(id: string) {
+    setError(associationError(await onToggle(id)));
+  }
+
+  useImperativeHandle(ref, () => ({
+    flushClicks() {
+      const hadPendingClicks = pendingClicks.current.size > 0;
+      for (const id of pendingClicks.current.keys()) {
+        cancelClick(id);
+        void toggle(id);
+      }
+      return hadPendingClicks;
+    },
+  }));
 
   useEffect(() => {
     if (editor) input.current?.focus();
-    else trigger.current?.focus();
   }, [editor]);
 
-  function openEditor(next: NameEditor, button: HTMLButtonElement) {
-    trigger.current = button;
+  useEffect(() => {
+    if (editor || submitting || busy || !restoreFocus.current) return;
+    const target = restoreFocus.current;
+    const button =
+      target.kind === "create"
+        ? createButton.current
+        : tagButtons.current.get(target.tag.id);
+    if (button) {
+      button.focus();
+      restoreFocus.current = undefined;
+    }
+  }, [editor, submitting, busy, catalog]);
+
+  function openEditor(next: NameEditor) {
+    if (busy) return;
     setError("");
     setName(next.kind === "rename" ? next.tag.name : "");
     setEditor(next);
   }
 
   function closeEditor() {
+    restoreFocus.current = editor;
     setEditor(undefined);
     setError("");
   }
@@ -162,6 +219,44 @@ export function StudioTags({
   }
 
   const disabled = busy || submitting;
+  const editorForm = editor && (
+    <form
+      aria-label={editor.kind === "create" ? "Criar tag" : "Renomear tag"}
+      className="flex min-w-0 max-w-full flex-wrap items-center gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void saveName();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && !disabled) {
+          event.preventDefault();
+          closeEditor();
+        }
+      }}
+    >
+      <Input
+        aria-label="Nome da tag"
+        className={editor.kind === "rename" ? "w-44 max-w-full" : "max-w-72"}
+        ref={input}
+        value={name}
+        onChange={(event) => setName(event.currentTarget.value)}
+        required
+        disabled={disabled}
+      />
+      <Button type="submit" size="sm" disabled={disabled}>
+        {editor.kind === "create" ? "Criar e associar" : "Renomear"}
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        disabled={disabled}
+        onClick={closeEditor}
+      >
+        Cancelar
+      </Button>
+    </form>
+  );
 
   return (
     <section aria-labelledby="studio-tags-title" className="grid min-w-0 gap-2">
@@ -173,71 +268,47 @@ export function StudioTags({
       )}
       <div className="flex flex-wrap items-center gap-2">
         {catalog?.map((tag) => {
-          const associated = tagIds.includes(tag.id);
+          if (editor?.kind === "rename" && editor.tag.id === tag.id) {
+            return <Fragment key={tag.id}>{editorForm}</Fragment>;
+          }
           return (
             <TagBadge
               key={tag.id}
               tag={tag}
-              associated={associated}
-              disabled={disabled || Boolean(editor)}
-              onRename={(button) => openEditor({ kind: "rename", tag }, button)}
-              onToggle={async () => {
-                setError(associationError(await onSet(tag.id, !associated)));
+              associated={tagIds.includes(tag.id)}
+              disabled={submitting || Boolean(editor)}
+              buttonRef={(button) => {
+                if (button) tagButtons.current.set(tag.id, button);
+                else tagButtons.current.delete(tag.id);
+              }}
+              onRename={() => openEditor({ kind: "rename", tag })}
+              onToggle={() => void toggle(tag.id)}
+              cancelClick={() => cancelClick(tag.id)}
+              scheduleClick={() => {
+                pendingClicks.current.set(
+                  tag.id,
+                  setTimeout(() => {
+                    pendingClicks.current.delete(tag.id);
+                    void toggle(tag.id);
+                  }, doubleClickDelay),
+                );
               }}
             />
           );
         })}
         <Button
+          ref={createButton}
           type="button"
           size="sm"
           variant="outline"
           aria-label="Criar tag"
           disabled={disabled || Boolean(editor)}
-          onClick={(event) =>
-            openEditor({ kind: "create" }, event.currentTarget)
-          }
+          onClick={() => openEditor({ kind: "create" })}
         >
           +
         </Button>
       </div>
-      {editor && (
-        <form
-          aria-label={editor.kind === "create" ? "Criar tag" : "Renomear tag"}
-          className="flex flex-wrap items-center gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void saveName();
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && !disabled) {
-              event.preventDefault();
-              closeEditor();
-            }
-          }}
-        >
-          <Input
-            aria-label="Nome da tag"
-            className="max-w-72"
-            ref={input}
-            value={name}
-            onChange={(event) => setName(event.currentTarget.value)}
-            required
-            disabled={disabled}
-          />
-          <Button type="submit" size="sm" disabled={disabled}>
-            {editor.kind === "create" ? "Criar e associar" : "Renomear"}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={disabled}
-            onClick={closeEditor}
-          >
-            Cancelar
-          </Button>
-        </form>
-      )}
+      {editor?.kind === "create" && editorForm}
       {error && (
         <p role="alert" className="text-sm text-error-text">
           {error}

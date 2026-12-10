@@ -1,3 +1,10 @@
+import {
+  compareInstants,
+  instantDate,
+  localDay,
+  parseInstant,
+  type InstantKey,
+} from "../../packages/rfc3339";
 import type { StudioContent } from "../studio";
 import type { Tag } from "../tags";
 
@@ -96,15 +103,18 @@ export const defaultPreferences: ChoicePreferences = {
   },
 };
 
-export function localDay(date: Date) {
-  const year = String(date.getFullYear()).padStart(4, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 function daysBetween(day: string, today: string) {
-  return (Date.parse(day) - Date.parse(today)) / 86_400_000;
+  // Signed expanded years can occur when an explicit offset crosses year zero.
+  const midnight = (value: string) => {
+    const date = new Date(0);
+    date.setUTCFullYear(
+      Number(value.slice(0, -6)),
+      Number(value.slice(-5, -3)) - 1,
+      Number(value.slice(-2)),
+    );
+    return date.getTime();
+  };
+  return (midnight(day) - midnight(today)) / 86_400_000;
 }
 
 export function reviewUrgency(day: string, today: string) {
@@ -113,20 +123,27 @@ export function reviewUrgency(day: string, today: string) {
   if (distance <= 3) return "upcoming";
 }
 
-function activity(item: StudioContent) {
-  return item.updatedAt ?? item.createdAt;
+export function activity(item: StudioContent) {
+  const value = item.updatedAt ?? item.createdAt;
+  if (value === undefined) return undefined;
+  const result = parseInstant(value);
+  return result.kind === "valid" ? result.key : undefined;
 }
 
-function inWindow(item: StudioContent, window: RecencyWindow, today: string) {
+function inWindow(
+  item: StudioContent,
+  window: RecencyWindow,
+  today: string,
+  key: InstantKey | undefined,
+) {
   if (window === "all") return true;
   if (window === "recent-publication")
     return (
       item.publicationDate !== undefined &&
       daysBetween(item.publicationDate, today) >= -29
     );
-  const stamp = activity(item);
-  if (stamp === undefined) return false;
-  const distance = daysBetween(localDay(new Date(stamp)), today);
+  if (!key) return false;
+  const distance = daysBetween(localDay(instantDate(key)), today);
   return distance >= -6 && distance <= 0;
 }
 
@@ -152,37 +169,53 @@ function searchableFields(
 
 const titleOrder = new Intl.Collator("pt-BR", { sensitivity: "base" });
 
-function ordering(order: ListOrder) {
-  function byField(item: StudioContent) {
+function compareOptional<T>(
+  left: T | undefined,
+  right: T | undefined,
+  compare: (left: T, right: T) => number,
+) {
+  if (left === undefined) return Number(right !== undefined);
+  if (right === undefined) return -1;
+  return compare(left, right);
+}
+
+function compareText(left: string, right: string) {
+  return left === right ? 0 : left < right ? -1 : 1;
+}
+
+function ordering(
+  order: ListOrder,
+  keys: ReadonlyMap<string, InstantKey | undefined>,
+) {
+  return (left: StudioContent, right: StudioContent) => {
+    let result;
     switch (order) {
       case "review-asc":
-        return item.reviewDate === undefined
-          ? undefined
-          : Date.parse(item.reviewDate);
+        result = compareOptional(
+          left.reviewDate,
+          right.reviewDate,
+          compareText,
+        );
+        break;
       case "publication-desc":
-        return item.publicationDate === undefined
-          ? undefined
-          : -Date.parse(item.publicationDate);
+        result = compareOptional(
+          left.publicationDate,
+          right.publicationDate,
+          (a, b) => compareText(b, a),
+        );
+        break;
       case "activity-desc":
-        return activity(item) === undefined
-          ? undefined
-          : -Date.parse(activity(item)!);
+        result = compareOptional(
+          keys.get(left.id),
+          keys.get(right.id),
+          (a, b) => compareInstants(b, a),
+        );
+        break;
+      case "title-asc":
+        result = titleOrder.compare(left.title, right.title);
+        break;
     }
-  }
-  return (a: StudioContent, b: StudioContent) => {
-    const aDate = byField(a);
-    const bDate = byField(b);
-    const dates =
-      aDate === undefined
-        ? Number(bDate !== undefined)
-        : bDate === undefined
-          ? -1
-          : aDate - bDate;
-    const byId = a.id === b.id ? 0 : a.id < b.id ? -1 : 1;
-    return (
-      (order === "title-asc" ? titleOrder.compare(a.title, b.title) : dates) ||
-      byId
-    );
+    return result || compareText(left.id, right.id);
   };
 }
 
@@ -203,13 +236,16 @@ export function deriveLists(
     .split(/\s+/)
     .filter(Boolean);
   const tagNames = new Map(tags.map((tag) => [tag.id, tag.name]));
+  const keys = new Map<string, InstantKey | undefined>();
   for (const item of contents) {
+    const key = activity(item);
+    keys.set(item.id, key);
     const first = preferences.priority.find((id) => {
       const { statuses, tagIds, window } = preferences.lists[id];
       return (
         statuses.includes(item.status) &&
         hasTags(item, tagIds) &&
-        inWindow(item, window, today)
+        inWindow(item, window, today, key)
       );
     });
     if (first) {
@@ -227,7 +263,7 @@ export function deriveLists(
   }
 
   for (const id of priorityIds)
-    groups[id].sort(ordering(preferences.lists[id].order));
-  groups.general.sort(ordering(preferences.general.order));
+    groups[id].sort(ordering(preferences.lists[id].order, keys));
+  groups.general.sort(ordering(preferences.general.order, keys));
   return groups;
 }

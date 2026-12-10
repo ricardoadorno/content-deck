@@ -1,0 +1,136 @@
+{
+  "prototypeRenameInline": true,
+  "prototypeTagExample": "agentes",
+  "appRenameRetainsOriginalBadge": true,
+  "appOriginalBadgeDisabled": true,
+  "appTagPositions": [
+    {
+      "x": 152,
+      "y": 499,
+      "width": 95,
+      "height": 24
+    },
+    {
+      "x": 255,
+      "y": 499,
+      "width": 97,
+      "height": 24
+    },
+    {
+      "x": 152,
+      "y": 536,
+      "width": 288,
+      "height": 40
+    }
+  ],
+  "appRenamePreservesAssociation": true,
+  "appRapidTagToggles": [
+    "false",
+    "true"
+  ],
+  "importPreview": "Importar conteúdos\n\nAbra um arquivo JSON ou JSONC do Studio para escolher os conteúdos.\n\nArquivo do Studio\nFração menor\nNovo conteúdo · Rascunho\nFração maior\nNovo conteúdo · Rascunho\nEntrada 3 · leap\nEntrada inválida\ncreatedAt: valor ausente ou inválido.\nConfirmar importação\nFechar",
+  "actualDateOrder": [
+    "Fração menor",
+    "Fração maior"
+  ],
+  "libraryDesktopGeometry": [
+    {
+      "x": 92,
+      "y": 176,
+      "width": 262,
+      "height": 213.75
+    },
+    {
+      "x": 370,
+      "y": 176,
+      "width": 262,
+      "height": 150
+    },
+    {
+      "x": 648,
+      "y": 176,
+      "width": 262,
+      "height": 170
+    },
+    {
+      "x": 926,
+      "y": 176,
+      "width": 262,
+      "height": 213.75
+    },
+    {
+      "x": 370,
+      "y": 344,
+      "width": 262,
+      "height": 250
+    },
+    {
+      "x": 648,
+      "y": 364,
+      "width": 262,
+      "height": 270
+    },
+    {
+      "x": 92,
+      "y": 408,
+      "width": 262,
+      "height": 213.75
+    },
+    {
+      "x": 926,
+      "y": 408,
+      "width": 262,
+      "height": 350
+    }
+  ],
+  "libraryMobileGeometry": [
+    {
+      "x": 20,
+      "y": 308,
+      "width": 280,
+      "height": 225
+    },
+    {
+      "x": 20,
+      "y": 552,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "x": 20,
+      "y": 700,
+      "width": 280,
+      "height": 170
+    },
+    {
+      "x": 20,
+      "y": 888,
+      "width": 280,
+      "height": 225
+    },
+    {
+      "x": 20,
+      "y": 1132,
+      "width": 280,
+      "height": 230
+    },
+    {
+      "x": 20,
+      "y": 1380,
+      "width": 280,
+      "height": 250
+    },
+    {
+      "x": 20,
+      "y": 1648,
+      "width": 280,
+      "height": 225
+    },
+    {
+      "x": 20,
+      "y": 1892,
+      "width": 280,
+      "height": 310
+    }
+  ]
+}

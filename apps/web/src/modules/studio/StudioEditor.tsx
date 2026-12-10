@@ -1,5 +1,10 @@
 import { Badge } from "@deckjam/ui/components/badge";
 import { Button } from "@deckjam/ui/components/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@deckjam/ui/components/collapsible";
 import { Input } from "@deckjam/ui/components/input";
 import { Textarea } from "@deckjam/ui/components/textarea";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -15,8 +20,13 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router";
 import type { TagStore } from "../tags";
+import {
+  htmlLocalDay,
+  instantDate,
+  parseInstant,
+} from "../../packages/rfc3339";
 import { DraftSession } from "./draft-session";
-import { StudioTags } from "./StudioTags";
+import { StudioTags, type StudioTagsHandle } from "./StudioTags";
 import {
   storageFailure,
   type StudioContent,
@@ -177,6 +187,7 @@ function DraftForm({
   const navigate = useNavigate();
   const [session] = useState(() => new DraftSession(studio, initialItem));
   const mounted = useRef(false);
+  const tagControls = useRef<StudioTagsHandle>(null);
   const { item, fields, status, changingItem } = useSyncExternalStore(
     session.subscribe,
     session.getSnapshot,
@@ -219,7 +230,16 @@ function DraftForm({
     )
       return;
     event.preventDefault();
-    void session.afterFlush(() => {
+    void finishReturn();
+  }
+
+  async function finishReturn() {
+    tagControls.current?.flushClicks();
+    do {
+      if (!(await session.waitForTagChanges())) return;
+    } while (tagControls.current?.flushClicks());
+    if (!mounted.current) return;
+    await session.afterFlush(() => {
       if (mounted.current) void navigate(backTo);
     });
   }
@@ -276,21 +296,29 @@ function DraftForm({
             readOnly={readOnly}
             value={fields.title}
           />
-          <details className="min-w-0" open>
-            <summary className="w-fit cursor-pointer text-sm font-medium">
+          <Collapsible className="min-w-0" defaultOpen>
+            <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+              <span
+                aria-hidden="true"
+                className="group-aria-expanded/button:rotate-90"
+              >
+                ▸
+              </span>
               Descrição
-            </summary>
-            <Textarea
-              aria-label="Descrição"
-              className={fieldStyle}
-              onChange={(event) =>
-                session.edit("description", event.currentTarget.value)
-              }
-              placeholder="Descreva a ideia do conteúdo"
-              readOnly={readOnly}
-              value={fields.description}
-            />
-          </details>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <Textarea
+                aria-label="Descrição"
+                className={fieldStyle}
+                onChange={(event) =>
+                  session.edit("description", event.currentTarget.value)
+                }
+                placeholder="Descreva a ideia do conteúdo"
+                readOnly={readOnly}
+                value={fields.description}
+              />
+            </CollapsibleContent>
+          </Collapsible>
           <Suspense
             fallback={
               <p className="min-h-48 text-muted-foreground">
@@ -305,12 +333,18 @@ function DraftForm({
             />
           </Suspense>
           <StudioTags
+            ref={tagControls}
             tags={tags}
             tagIds={item.tagIds}
             busy={changingItem}
-            onSet={(id, associated) =>
-              session.changeItem((current) =>
-                studio.setTag(current.id, current.revision, id, associated),
+            onToggle={(id) =>
+              session.queueTagChange((current) =>
+                studio.setTag(
+                  current.id,
+                  current.revision,
+                  id,
+                  !current.tagIds.includes(id),
+                ),
               )
             }
             onCreate={(name) =>
@@ -401,15 +435,19 @@ function MetadataDate({
   civil?: boolean;
 }) {
   if (!value) return null;
-  const date = new Date(civil ? `${value}T00:00:00Z` : value);
+  const parsed = civil ? undefined : parseInstant(value);
+  const date = civil
+    ? new Date(`${value}T00:00:00Z`)
+    : parsed?.kind === "valid"
+      ? instantDate(parsed.key)
+      : undefined;
+  if (!date) return null;
+  const dateTime = civil ? value : htmlLocalDay(date);
+  const text = (civil ? civilDateFormat : dateFormat).format(date);
   return (
     <>
       <dt>{label}</dt>
-      <dd>
-        <time dateTime={value}>
-          {(civil ? civilDateFormat : dateFormat).format(date)}
-        </time>
-      </dd>
+      <dd>{dateTime ? <time dateTime={dateTime}>{text}</time> : text}</dd>
     </>
   );
 }

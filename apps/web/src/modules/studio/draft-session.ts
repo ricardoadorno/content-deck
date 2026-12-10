@@ -11,6 +11,8 @@ const debounceMs = 350;
 const retryDelays = [150, 500];
 
 type SaveStatus = "saved" | "pending" | "error" | "conflict";
+type ItemChange = (item: StudioContent) => Promise<TagAssociationResult>;
+type ItemChangeResult = TagAssociationResult | { kind: "unsaved" };
 
 type DraftSnapshot = {
   item: StudioContent;
@@ -40,6 +42,7 @@ export class DraftSession {
   #listeners = new Set<() => void>();
   #timer: ReturnType<typeof setTimeout> | undefined;
   #active: Promise<boolean> | undefined;
+  #tagChange: Promise<ItemChangeResult> | undefined;
   #refresh = false;
 
   constructor(
@@ -90,9 +93,7 @@ export class DraftSession {
     return this.#active;
   };
 
-  async changeItem(
-    change: (item: StudioContent) => Promise<TagAssociationResult>,
-  ): Promise<TagAssociationResult | { kind: "unsaved" }> {
+  async changeItem(change: ItemChange): Promise<ItemChangeResult> {
     const result = await this.afterFlush(async () => {
       const result = await change(this.#snapshot.item);
       if ("item" in result) {
@@ -104,6 +105,26 @@ export class DraftSession {
       return result;
     });
     return result ?? { kind: "unsaved" };
+  }
+
+  queueTagChange(change: ItemChange): Promise<ItemChangeResult> {
+    const next = this.#tagChange
+      ? this.#tagChange.then((result) =>
+          result.kind === "saved" ? this.changeItem(change) : result,
+        )
+      : this.changeItem(change);
+    const pending = next.finally(() => {
+      if (this.#tagChange === pending) this.#tagChange = undefined;
+    });
+    this.#tagChange = pending;
+    return pending;
+  }
+
+  async waitForTagChanges() {
+    while (this.#tagChange) {
+      if ((await this.#tagChange).kind !== "saved") return false;
+    }
+    return true;
   }
 
   async afterFlush<T>(action: () => T | Promise<T>): Promise<T | undefined> {

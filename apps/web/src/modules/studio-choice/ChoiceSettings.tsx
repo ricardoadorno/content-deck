@@ -1,6 +1,11 @@
 import { Button } from "@deckjam/ui/components/button";
 import { Checkbox } from "@deckjam/ui/components/checkbox";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@deckjam/ui/components/collapsible";
+import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -145,17 +150,25 @@ function SettingsForm({
                 </Button>
               </div>
             </div>
-            <details>
-              <summary className="w-fit cursor-pointer font-medium">
+            <Collapsible>
+              <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+                <span
+                  aria-hidden="true"
+                  className="group-aria-expanded/button:rotate-90"
+                >
+                  ▸
+                </span>
                 Critérios de {listLabels[id]}
-              </summary>
-              <ListCriteria
-                label={listLabels[id]}
-                value={draft.lists[id]}
-                tags={tags}
-                onChange={(patch) => updateList(id, patch)}
-              />
-            </details>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <ListCriteria
+                  label={listLabels[id]}
+                  value={draft.lists[id]}
+                  tags={tags}
+                  onChange={(patch) => updateList(id, patch)}
+                />
+              </CollapsibleContent>
+            </Collapsible>
           </li>
         ))}
       </ol>

@@ -117,7 +117,9 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
   await expect(
     metadata.locator("dd").filter({ hasText: /^Revisão$/ }),
   ).toBeVisible();
-  await expect(metadata.locator("time[datetime='2026-12-09']")).toBeVisible();
+  await expect(
+    metadata.locator("dt:text-is('Revisão') + dd time[datetime='2026-12-09']"),
+  ).toBeVisible();
 
   await page.getByRole("button", { name: "Concluir", exact: true }).click();
   await expect(
@@ -125,7 +127,11 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
   ).toBeVisible();
   await calendarDay(page, 8).click();
   await expect(metadata.getByText("Conteúdo concluído.")).toBeVisible();
-  await expect(metadata.locator("time[datetime='2026-12-08']")).toBeVisible();
+  await expect(
+    metadata.locator(
+      "dt:text-is('Publicação') + dd time[datetime='2026-12-08']",
+    ),
+  ).toBeVisible();
   await expect(title).not.toBeEditable();
   await expect(description).not.toBeEditable();
   await expect(body).not.toBeEditable();
@@ -146,7 +152,9 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
     page.getByRole("dialog", { name: "Nova data de revisão" }),
   ).toBeVisible();
   await calendarDay(page, 10).click();
-  await expect(metadata.locator("time[datetime='2026-12-10']")).toBeVisible();
+  await expect(
+    metadata.locator("dt:text-is('Revisão') + dd time[datetime='2026-12-10']"),
+  ).toBeVisible();
   await expect(metadata.getByText("Publicação", { exact: true })).toBeHidden();
   await expect(title).toBeEditable();
   await expect(description).toBeEditable();
@@ -160,7 +168,9 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
     "Edição depois de reabrir.",
   );
   await expect(body).toBeEditable();
-  await expect(metadata.locator("time[datetime='2026-12-10']")).toBeVisible();
+  await expect(
+    metadata.locator("dt:text-is('Revisão') + dd time[datetime='2026-12-10']"),
+  ).toBeVisible();
   await expect(metadata.getByText("Publicação", { exact: true })).toBeHidden();
   await back.focus();
   await capture(editor, "editor-reaberto", testInfo);
@@ -187,10 +197,25 @@ test("cria rascunhos distintos e recupera a edição integral gravada ao voltar"
 
   const description = "Contexto extensivo. ".repeat(300);
   const body = "## Ideia\n\nFonte preservada.";
-  await page.getByRole("textbox", { name: "Título" }).fill("Rascunho 2");
-  await page.getByRole("textbox", { name: "Descrição" }).fill(description);
-  await page.locator("summary").press("Space");
-  await expect(page.getByRole("textbox", { name: "Descrição" })).toBeHidden();
+  const title = page.getByRole("textbox", { name: "Título" });
+  const descriptionTrigger = page.getByRole("button", { name: "Descrição" });
+  const descriptionField = page.getByRole("textbox", { name: "Descrição" });
+  await expect(descriptionTrigger).toHaveAttribute("aria-expanded", "true");
+  await title.fill("Rascunho 2");
+  await title.press("Tab");
+  await expect(descriptionTrigger).toBeFocused();
+  await expect(descriptionTrigger).toHaveCSS("box-shadow", /0px 0px 0px 2px/);
+  await descriptionField.fill(description);
+  await descriptionTrigger.press("Space");
+  await expect(descriptionTrigger).toHaveAttribute("aria-expanded", "false");
+  await expect(descriptionField).toBeHidden();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "Corpo" })).toBeFocused();
+  await descriptionTrigger.press("Enter");
+  await expect(descriptionTrigger).toHaveAttribute("aria-expanded", "true");
+  await expect(descriptionField).toHaveValue(description);
+  await expect(page.getByRole("status")).toHaveText("Salvo localmente");
+  await descriptionTrigger.press("Space");
   await page.getByRole("textbox", { name: "Corpo" }).fill(body);
   await expect(page.getByRole("status")).toHaveText("Salvamento pendente");
   await page.getByRole("link", { name: "Voltar ao Studio" }).press("Enter");
@@ -222,6 +247,17 @@ test("cria rascunhos distintos e recupera a edição integral gravada ao voltar"
   expect(await page.locator("html").evaluate((html) => html.scrollWidth)).toBe(
     320,
   );
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await title.press("Tab");
+  await expect(descriptionTrigger).toBeFocused();
+  await expect(descriptionTrigger).toHaveCSS("box-shadow", /0px 0px 0px 2px/);
+  await descriptionTrigger.press("Space");
+  await expect(descriptionField).toBeHidden();
+  await descriptionTrigger.press("Enter");
+  await expect(descriptionField).toHaveValue(description);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
@@ -283,13 +319,17 @@ test("aplica datas civis pelo calendário e reabre a escrita só após confirmar
   );
   await send.click();
   await date(9).click();
-  await expect(page.locator("time[datetime='2026-12-09']")).toBeVisible();
+  await expect(
+    page.locator("dt:text-is('Revisão') + dd time[datetime='2026-12-09']"),
+  ).toBeVisible();
 
   const complete = page.getByRole("button", { name: "Concluir", exact: true });
   await complete.click();
   await date(8).click();
   await expect(page.getByText("Conteúdo concluído.")).toBeVisible();
-  await expect(page.locator("time[datetime='2026-12-08']")).toBeVisible();
+  await expect(
+    page.locator("dt:text-is('Publicação') + dd time[datetime='2026-12-08']"),
+  ).toBeVisible();
   await expect(title).not.toBeEditable();
   await expect(description).not.toBeEditable();
   await expect(body).not.toBeEditable();
@@ -298,7 +338,9 @@ test("aplica datas civis pelo calendário e reabre a escrita só após confirmar
   await expect(title).toHaveValue("Texto pendente para revisão");
   await page.getByRole("button", { name: "Reabrir para Revisão" }).click();
   await date(10).click();
-  await expect(page.locator("time[datetime='2026-12-10']")).toBeVisible();
+  await expect(
+    page.locator("dt:text-is('Revisão') + dd time[datetime='2026-12-10']"),
+  ).toBeVisible();
   await expect(page.getByText("Publicação", { exact: true })).toBeHidden();
   await expect(title).toBeEditable();
   await expect(description).toBeEditable();
@@ -306,7 +348,9 @@ test("aplica datas civis pelo calendário e reabre a escrita só após confirmar
 
   await complete.click();
   await date(11).click();
-  await expect(page.locator("time[datetime='2026-12-11']")).toBeVisible();
+  await expect(
+    page.locator("dt:text-is('Publicação') + dd time[datetime='2026-12-11']"),
+  ).toBeVisible();
   await expect(title).not.toBeEditable();
 });
 
@@ -346,6 +390,8 @@ test("mantém o badge pendente até a última confirmação do IndexedDB", async
 
   const html = page.locator("html");
   const title = page.getByRole("textbox", { name: "Título" });
+  const description = page.getByRole("textbox", { name: "Descrição" });
+  const descriptionTrigger = page.getByRole("button", { name: "Descrição" });
   const badge = page
     .getByRole("complementary", { name: "Metadados" })
     .getByRole("status");
@@ -357,6 +403,14 @@ test("mantém o badge pendente até a última confirmação do IndexedDB", async
   await title.fill("Primeira edição");
   await expect(html).toHaveAttribute("data-studio-write-held", "1");
   await title.fill("Edição mais recente");
+  await description.fill("Descrição editada durante a primeira gravação");
+  await descriptionTrigger.press("Space");
+  await expect(description).toBeHidden();
+  await expect(badge).toHaveText("Salvamento pendente");
+  await descriptionTrigger.press("Enter");
+  await expect(description).toHaveValue(
+    "Descrição editada durante a primeira gravação",
+  );
   await expect(badge).toHaveText("Salvamento pendente");
   await release();
   await expect(html).toHaveAttribute("data-studio-write-held", "2");
@@ -367,4 +421,7 @@ test("mantém o badge pendente até a última confirmação do IndexedDB", async
 
   await page.reload();
   await expect(title).toHaveValue("Edição mais recente");
+  await expect(description).toHaveValue(
+    "Descrição editada durante a primeira gravação",
+  );
 });
