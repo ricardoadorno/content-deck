@@ -108,7 +108,10 @@ test("observa o acervo em outra aba e preserva uma edição local em conflito", 
   );
   await expect(localTitle).toHaveValue("Edição ainda pendente");
 
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   await expect(page).toHaveURL(url);
   await other.reload();
   await expect(otherTitle).toHaveValue("Nova versão confirmada");
@@ -309,7 +312,10 @@ test("persiste o clique simples ao voltar ao Studio após 100 ms", async ({
   await page.clock.install();
   await tag.click();
   await page.clock.runFor(100);
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   await expect(page).toHaveURL("/");
   await page.goto(url);
   await expect(tag).toHaveAttribute("aria-pressed", "false");

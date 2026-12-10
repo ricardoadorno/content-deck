@@ -5,7 +5,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@deckjam/ui/components/collapsible";
-import { Input } from "@deckjam/ui/components/input";
 import { Textarea } from "@deckjam/ui/components/textarea";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
@@ -16,9 +15,8 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type MouseEvent,
 } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import type { TagStore } from "../tags";
 import {
   htmlLocalDay,
@@ -81,12 +79,12 @@ export function StudioEditor({
   id,
   studio,
   tags,
-  backTo,
+  registerExit,
 }: {
   id: string;
   studio: StudioStore;
   tags: TagStore;
-  backTo: string;
+  registerExit: (handler: ((to: string) => void) | null) => void;
 }) {
   const [load, setLoad] = useState<EditorLoad>({ kind: "loading" });
 
@@ -114,14 +112,13 @@ export function StudioEditor({
         initialItem={load.item}
         studio={studio}
         tags={tags}
-        backTo={backTo}
+        registerExit={registerExit}
       />
     );
   }
 
   return (
     <section className="grid gap-4">
-      <BackLink to={backTo} />
       {load.kind === "loading" ? (
         <p role="status">Abrindo conteúdo…</p>
       ) : (
@@ -155,34 +152,16 @@ const civilDateFormat = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "UTC",
 });
 
-function BackLink({
-  to,
-  onClick,
-}: {
-  to: string;
-  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
-}) {
-  return (
-    <Link
-      className="w-fit text-sm underline underline-offset-4"
-      onClick={onClick}
-      to={to}
-    >
-      <span aria-hidden="true">←</span> Voltar ao Studio
-    </Link>
-  );
-}
-
 function DraftForm({
   initialItem,
   studio,
   tags,
-  backTo,
+  registerExit,
 }: {
   initialItem: StudioContent;
   studio: StudioStore;
   tags: TagStore;
-  backTo: string;
+  registerExit: (handler: ((to: string) => void) | null) => void;
 }) {
   const navigate = useNavigate();
   const [session] = useState(() => new DraftSession(studio, initialItem));
@@ -220,29 +199,26 @@ function DraftForm({
     };
   }, [session]);
 
-  function returnToStudio(event: MouseEvent<HTMLAnchorElement>) {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    event.preventDefault();
-    void finishReturn();
-  }
+  const finishReturn = useCallback(
+    async (to: string) => {
+      tagControls.current?.flushClicks();
+      do {
+        if (!(await session.waitForTagChanges())) return;
+      } while (tagControls.current?.flushClicks());
+      if (!mounted.current) return;
+      await session.afterFlush(() => {
+        if (mounted.current) void navigate(to);
+      });
+    },
+    [navigate, session],
+  );
 
-  async function finishReturn() {
-    tagControls.current?.flushClicks();
-    do {
-      if (!(await session.waitForTagChanges())) return;
-    } while (tagControls.current?.flushClicks());
-    if (!mounted.current) return;
-    await session.afterFlush(() => {
-      if (mounted.current) void navigate(backTo);
+  useEffect(() => {
+    registerExit((to) => {
+      void finishReturn(to);
     });
-  }
+    return () => registerExit(null);
+  }, [finishReturn, registerExit]);
 
   async function selectTransition(action: Transition, date: string) {
     setTransitionFeedback(undefined);
@@ -283,12 +259,12 @@ function DraftForm({
       <h1 id="studio-editor-title" className="sr-only">
         Editor de conteúdo
       </h1>
-      <BackLink to={backTo} onClick={returnToStudio} />
       <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_14rem]">
-        <div className="grid min-w-0 gap-5">
-          <Input
+        <div className="grid min-w-0 content-start gap-3">
+          <Textarea
+            rows={1}
             aria-label="Título"
-            className={`${fieldStyle} h-auto font-heading text-3xl font-semibold`}
+            className={`${fieldStyle} editorial-title font-heading text-3xl font-semibold`}
             onChange={(event) =>
               session.edit("title", event.currentTarget.value)
             }
@@ -296,20 +272,28 @@ function DraftForm({
             readOnly={readOnly}
             value={fields.title}
           />
-          <Collapsible className="min-w-0" defaultOpen>
-            <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
-              <span
-                aria-hidden="true"
-                className="group-aria-expanded/button:rotate-90"
-              >
-                ▸
-              </span>
-              Descrição
+          <Collapsible
+            className="editorial-description-wrap min-w-0"
+            defaultOpen
+          >
+            <CollapsibleTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="editorial-description-toggle"
+                  aria-label="Descrição"
+                  title="Mostrar ou ocultar descrição"
+                />
+              }
+            >
+              <span aria-hidden="true" className="description-toggle-symbol" />
             </CollapsibleTrigger>
             <CollapsibleContent>
               <Textarea
                 aria-label="Descrição"
-                className={fieldStyle}
+                className={`${fieldStyle} editorial-description`}
+                rows={1}
                 onChange={(event) =>
                   session.edit("description", event.currentTarget.value)
                 }
@@ -332,35 +316,10 @@ function DraftForm({
               value={fields.body}
             />
           </Suspense>
-          <StudioTags
-            ref={tagControls}
-            tags={tags}
-            tagIds={item.tagIds}
-            busy={changingItem}
-            onToggle={(id) =>
-              session.queueTagChange((current) =>
-                studio.setTag(
-                  current.id,
-                  current.revision,
-                  id,
-                  !current.tagIds.includes(id),
-                ),
-              )
-            }
-            onCreate={(name) =>
-              session.changeItem((current) =>
-                studio.createAndAssociateTag(
-                  current.id,
-                  current.revision,
-                  name,
-                ),
-              )
-            }
-          />
         </div>
         <aside
           aria-labelledby="studio-metadata"
-          className="grid min-w-0 gap-3 rounded-card border border-border bg-card p-4"
+          className="editorial-metadata grid min-w-0 content-start gap-4"
         >
           <div role="status">
             <Badge variant={badge.variant}>{badge.label}</Badge>
@@ -395,6 +354,31 @@ function DraftForm({
               civil
             />
           </dl>
+          <StudioTags
+            ref={tagControls}
+            tags={tags}
+            tagIds={item.tagIds}
+            busy={changingItem}
+            onToggle={(id) =>
+              session.queueTagChange((current) =>
+                studio.setTag(
+                  current.id,
+                  current.revision,
+                  id,
+                  !current.tagIds.includes(id),
+                ),
+              )
+            }
+            onCreate={(name) =>
+              session.changeItem((current) =>
+                studio.createAndAssociateTag(
+                  current.id,
+                  current.revision,
+                  name,
+                ),
+              )
+            }
+          />
           <div>
             <Suspense fallback={null}>
               <StudioTransition

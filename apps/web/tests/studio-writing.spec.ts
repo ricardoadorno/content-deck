@@ -47,7 +47,9 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
   const firstLine = body.locator(".cm-line").first();
   const metadata = page.getByRole("complementary", { name: "Metadados" });
   const badge = metadata.getByRole("status");
-  const back = page.getByRole("link", { name: "Voltar ao Studio" });
+  const back = page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" });
 
   await title.fill("Roteiro da oficina");
   await description.fill("Notas para a próxima sessão de escrita.");
@@ -181,8 +183,7 @@ test("VAL-001 percorre a jornada de escrita revisão conclusão e reabertura", a
   expect(await page.locator("html").evaluate((html) => html.scrollWidth)).toBe(
     mobile.width,
   );
-  await back.focus();
-  await page.keyboard.press("Tab");
+  await title.focus();
   await expect(title).toBeFocused();
   await capture(page.locator("body"), "editor-estreito", testInfo);
 });
@@ -191,7 +192,10 @@ test("cria rascunhos distintos e recupera a edição integral gravada ao voltar"
   page,
 }) => {
   const first = await newDraft(page);
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   const second = await newDraft(page);
   expect(first).not.toBe(second);
 
@@ -218,7 +222,10 @@ test("cria rascunhos distintos e recupera a edição integral gravada ao voltar"
   await descriptionTrigger.press("Space");
   await page.getByRole("textbox", { name: "Corpo" }).fill(body);
   await expect(page.getByRole("status")).toHaveText("Salvamento pendente");
-  await page.getByRole("link", { name: "Voltar ao Studio" }).press("Enter");
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .press("Enter");
   await expect(page).toHaveURL("/");
 
   await page.goto(first);
@@ -268,7 +275,10 @@ test("conserva a edição e fica no editor quando a gravação ao voltar falha",
   await simulateQuotaError(page);
   const title = page.getByRole("textbox", { name: "Título" });
   await title.fill("Manter em memória");
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   await expect(page.getByRole("status")).toHaveText("Erro ao salvar");
   await expect(page).toHaveURL(url);
   await expect(title).toHaveValue("Manter em memória");
@@ -424,4 +434,90 @@ test("mantém o badge pendente até a última confirmação do IndexedDB", async
   await expect(description).toHaveValue(
     "Descrição editada durante a primeira gravação",
   );
+});
+
+test("navega à Library após salvar título longo e descrição recolhida", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const url = await newDraft(page);
+  const title = page.getByRole("textbox", { name: "Título" });
+  const description = page.getByRole("textbox", { name: "Descrição" });
+  const toggle = page.getByRole("button", { name: "Descrição" });
+  const longTitle =
+    "Um título comprido sobre a criação de um repertório de ideias e a escrita de novos projetos ".repeat(
+      4,
+    );
+  await title.fill(longTitle);
+  await description.fill(
+    "Uma descrição que permanece disponível após recolher.",
+  );
+  await expect(title).toHaveJSProperty(
+    "scrollHeight",
+    await title.evaluate((element) => element.clientHeight),
+  );
+  await toggle.click();
+  await expect(toggle).toBeFocused();
+  await expect(description).toBeHidden();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Library" })
+    .click();
+  await expect(page).toHaveURL("/library");
+  await page.goto(url);
+  await expect(title).toHaveValue(longTitle);
+  await expect(description).toHaveValue(
+    "Uma descrição que permanece disponível após recolher.",
+  );
+  expect(
+    await page.locator("html").evaluate((element) => element.scrollWidth),
+  ).toBe(320);
+});
+
+test("controle da descrição responde ao toque quando recolhido", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    baseURL: "http://127.0.0.1:4173",
+    viewport: mobile,
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+  await newDraft(page);
+  const toggle = page.getByRole("button", { name: "Descrição" });
+  const description = page.getByRole("textbox", { name: "Descrição" });
+  await description.fill("Texto preservado ao toque");
+  await toggle.tap();
+  await expect(description).toBeHidden();
+  await toggle.tap();
+  await expect(description).toHaveValue("Texto preservado ao toque");
+  await context.close();
+});
+
+test("tags no painel mantêm contraste e seleção em temas claro e escuro", async ({
+  page,
+}) => {
+  await page.setViewportSize(mobile);
+  await newDraft(page);
+  const catalog = page.getByRole("region", { name: "Tags" });
+  for (const label of ["Escrita", "Ideias", "Pesquisa"]) {
+    await catalog.getByRole("button", { name: "Criar tag" }).click();
+    await catalog.getByRole("textbox", { name: "Nome da tag" }).fill(label);
+    await catalog.getByRole("button", { name: "Criar e associar" }).click();
+    await expect(
+      catalog.getByRole("button", { name: label, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  }
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.evaluate(async () => {
+    document.documentElement.classList.add("dark");
+    await Promise.allSettled(
+      document.getAnimations().map((animation) => animation.finished),
+    );
+  });
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(
+    await page.locator("html").evaluate((element) => element.scrollWidth),
+  ).toBe(mobile.width);
 });

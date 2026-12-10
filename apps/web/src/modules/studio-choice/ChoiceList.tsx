@@ -77,7 +77,12 @@ function ItemDate({ item, today }: { item: StudioContent; today: string }) {
   const dateTime = civil ?? htmlLocalDay(value);
   const text = (civil ? civilFormat : instantFormat).format(value);
   const date = dateTime ? <time dateTime={dateTime}>{text}</time> : text;
-  if (!urgency) return date;
+  if (!urgency)
+    return (
+      <Badge className="editorial-date" data-date-status={item.status}>
+        {date}
+      </Badge>
+    );
   return (
     <div className="grid justify-items-start gap-1">
       {date}
@@ -123,14 +128,20 @@ export function ChoiceList({
   return (
     <section
       aria-labelledby={`lista-studio-${id}`}
-      className={`grid min-w-0 content-start gap-3 rounded-card border border-border bg-card p-3 sm:p-4 ${id === "draft" || id === "general" ? "md:col-span-2" : ""}`}
+      data-list={id}
+      className={`editorial-list grid min-w-0 content-start gap-3 ${id === "draft" || id === "general" ? "md:col-span-2" : ""}`}
     >
-      <h2
-        className="font-heading text-lg font-semibold"
-        id={`lista-studio-${id}`}
-      >
-        {label}
-      </h2>
+      <div className="editorial-list-heading">
+        <h2
+          className="font-heading text-lg font-semibold"
+          id={`lista-studio-${id}`}
+        >
+          {label}
+        </h2>
+        <span>
+          {items.length} {items.length === 1 ? "conteúdo" : "conteúdos"}
+        </span>
+      </div>
       {children}
       <Table aria-label={label} className="table-fixed">
         <TableHeader>

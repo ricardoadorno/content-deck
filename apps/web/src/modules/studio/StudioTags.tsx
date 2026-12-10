@@ -10,6 +10,7 @@ import {
   useState,
   type Ref,
 } from "react";
+import { tagTone } from "../../packages/editorial";
 import type { Tag, TagStore } from "../tags";
 import { storageFailure, type TagAssociationResult } from "./studio-storage";
 
@@ -38,12 +39,14 @@ function TagBadge({
 }) {
   return (
     <Badge
-      className="min-w-0 max-w-full cursor-pointer whitespace-normal break-all"
+      className="editorial-tag min-w-0 max-w-full cursor-pointer whitespace-normal break-words"
+      data-editorial-tone={tagTone(tag.name)}
       variant={associated ? "default" : "outline"}
       render={
         <button
           ref={buttonRef}
           type="button"
+          aria-label={tag.name}
           aria-pressed={associated}
           aria-keyshortcuts="F2"
           aria-description="Pressione F2 para renomear."
@@ -301,6 +304,7 @@ export function StudioTags({
           type="button"
           size="sm"
           variant="outline"
+          className="editorial-add-tag"
           aria-label="Criar tag"
           disabled={disabled || Boolean(editor)}
           onClick={() => openEditor({ kind: "create" })}

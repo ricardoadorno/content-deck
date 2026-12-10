@@ -6,7 +6,6 @@ import {
 } from "@deckjam/ui/components/dialog";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useState } from "react";
-import { Link } from "react-router";
 import type { TagStore } from "../tags";
 import { AddReference } from "./AddReference";
 import { ExportReferences } from "./ExportReferences";
@@ -64,11 +63,6 @@ export function LibraryPage({
     <section className="grid min-w-0 gap-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-1">
-          <nav aria-label="Áreas" className="text-sm">
-            <Link className="underline underline-offset-4" to="/">
-              Studio
-            </Link>
-          </nav>
           <h1 className="font-heading text-3xl font-bold">Library</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -150,6 +144,17 @@ export function LibraryPage({
           </Dialog>
         </div>
       </header>
+      {data && (
+        <div className="editorial-overview">
+          <span>
+            <strong>{data.references.length}</strong>{" "}
+            {data.references.length === 1
+              ? "referência guardada"
+              : "referências guardadas"}
+          </span>
+          <span>Texto e imagem</span>
+        </div>
+      )}
       <p role="status" className="empty:absolute">
         {feedback}
       </p>

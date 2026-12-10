@@ -2542,3 +2542,448 @@ batches:
         path: changes/CHG-001-escrita-e-revisao-studio/change.md
         heading: Veredito do BATCH-031
         anchor: veredito-do-batch-031
+  - id: BATCH-032
+    agent: investigation
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: N10 DeckJam UI
+        anchor: n10-deckjam-ui
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: N11 Identidade e experiência das telas
+        anchor: n11-identidade-e-experiência-das-telas
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Contexto e evidências
+        anchor: contexto-e-evidências
+  - id: BATCH-033
+    agent: investigation
+    related_batches: [BATCH-032]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Contexto e evidências
+        anchor: contexto-e-evidências
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Recorte e direção indicados pelo usuário
+        anchor: recorte-e-direção-indicados-pelo-usuário
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Leitura preliminar das telas
+        anchor: leitura-preliminar-das-telas
+  - id: BATCH-034
+    agent: exploration
+    related_batches: [BATCH-032, BATCH-033]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Recorte e direção indicados pelo usuário
+        anchor: recorte-e-direção-indicados-pelo-usuário
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Leitura preliminar das telas
+        anchor: leitura-preliminar-das-telas
+      - artifact: problem
+        path: changes/refinement/problems/PRB-001-content-deck.md
+        heading: Necessidades de UX confirmadas no protótipo
+        anchor: necessidades-de-ux-confirmadas-no-protótipo
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Intenção e recorte
+        anchor: intenção-e-recorte
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — histórias e tensões da experiência
+        anchor: exploração--histórias-e-tensões-da-experiência
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — direções alternativas
+        anchor: exploração--direções-alternativas
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — compromissos e perguntas para decisão
+        anchor: exploração--compromissos-e-perguntas-para-decisão
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — evidência e encaminhamento
+        anchor: exploração--evidência-e-encaminhamento
+  - id: BATCH-035
+    agent: exploration
+    related_batches: [BATCH-034]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — direções alternativas
+        anchor: exploração--direções-alternativas
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — compromissos e perguntas para decisão
+        anchor: exploração--compromissos-e-perguntas-para-decisão
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Experimento — comparação de telas A e B
+        anchor: experimento--comparação-de-telas-a-e-b
+  - id: BATCH-036
+    agent: exploration
+    related_batches: [BATCH-034, BATCH-035]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Experimento — comparação de telas A e B
+        anchor: experimento--comparação-de-telas-a-e-b
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — mesa editorial e refinamento visual
+        anchor: feedback--mesa-editorial-e-refinamento-visual
+  - id: BATCH-037
+    agent: exploration
+    related_batches: [BATCH-036]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — mesa editorial e refinamento visual
+        anchor: feedback--mesa-editorial-e-refinamento-visual
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — proximidade entre título, descrição e conteúdo
+        anchor: feedback--proximidade-entre-título-descrição-e-conteúdo
+  - id: BATCH-038
+    agent: exploration
+    related_batches: [BATCH-037]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — proximidade entre título, descrição e conteúdo
+        anchor: feedback--proximidade-entre-título-descrição-e-conteúdo
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — navegação e conclusão da exploração
+        anchor: feedback--navegação-e-conclusão-da-exploração
+  - id: BATCH-039
+    agent: handoff
+    related_batches: [BATCH-034, BATCH-035, BATCH-036, BATCH-037, BATCH-038]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Exploração — compromissos e perguntas para decisão
+        anchor: exploração--compromissos-e-perguntas-para-decisão
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Experimento — comparação de telas A e B
+        anchor: experimento--comparação-de-telas-a-e-b
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — mesa editorial e refinamento visual
+        anchor: feedback--mesa-editorial-e-refinamento-visual
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — proximidade entre título, descrição e conteúdo
+        anchor: feedback--proximidade-entre-título-descrição-e-conteúdo
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — navegação e conclusão da exploração
+        anchor: feedback--navegação-e-conclusão-da-exploração
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Comportamento do editor
+        anchor: comportamento-do-editor
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Comportamento das listas e da busca
+        anchor: comportamento-das-listas-e-da-busca
+      - artifact: change
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Diretrizes de produto para o editor
+        anchor: diretrizes-de-produto-para-o-editor
+    outputs:
+      - artifact: requirements
+        operation: updated
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Comportamento do editor
+        anchor: comportamento-do-editor
+      - artifact: requirements
+        operation: updated
+        path: changes/refinement/requirements/REQ-001-primeiro-recorte-content-deck.md
+        heading: Comportamento das listas e da busca
+        anchor: comportamento-das-listas-e-da-busca
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Intenção e escopo
+        anchor: intenção-e-escopo
+      - artifact: requirements
+        operation: created
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Reconciliação de compromissos
+        anchor: reconciliação-de-compromissos
+      - artifact: change
+        operation: created
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Problem & Requirements
+        anchor: problem--requirements
+  - id: BATCH-040
+    agent: execution
+    related_batches: [BATCH-039]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Decisões e expectativas
+        anchor: decisões-e-expectativas
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Reconciliação de compromissos
+        anchor: reconciliação-de-compromissos
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Execution
+        anchor: execution
+  - id: BATCH-041
+    agent: investigation
+    related_batches: [BATCH-039, BATCH-040]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — mesa editorial e refinamento visual
+        anchor: feedback--mesa-editorial-e-refinamento-visual
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Decisões e expectativas
+        anchor: decisões-e-expectativas
+      - artifact: change
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Execution
+        anchor: execution
+    outputs:
+      - artifact: problem
+        operation: updated
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Investigação — divergências da Mesa editorial implementada
+        anchor: investigação--divergências-da-mesa-editorial-implementada
+  - id: BATCH-042
+    agent: handoff
+    related_batches: [BATCH-039, BATCH-040, BATCH-041]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Investigação — divergências da Mesa editorial implementada
+        anchor: investigação--divergências-da-mesa-editorial-implementada
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Feedback — mesa editorial e refinamento visual
+        anchor: feedback--mesa-editorial-e-refinamento-visual
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Decisões e expectativas
+        anchor: decisões-e-expectativas
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Reconciliação de compromissos
+        anchor: reconciliação-de-compromissos
+      - artifact: change
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Execution
+        anchor: execution
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Encaminhamento de correção visual
+        anchor: encaminhamento-de-correção-visual
+  - id: BATCH-043
+    agent: handoff
+    related_batches: [BATCH-039, BATCH-040, BATCH-042]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: change
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Operational Dependencies
+        anchor: operational-dependencies
+      - artifact: change
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Encaminhamento de correção visual
+        anchor: encaminhamento-de-correção-visual
+    outputs:
+      - artifact: requirements
+        operation: updated
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Reconciliação de compromissos
+        anchor: reconciliação-de-compromissos
+      - artifact: requirements
+        operation: updated
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Questões e encaminhamento
+        anchor: questões-e-encaminhamento
+      - artifact: change
+        operation: updated
+        path: changes/CHG-001-escrita-e-revisao-studio/change.md
+        heading: Context
+        anchor: context
+  - id: BATCH-044
+    agent: execution
+    related_batches: [BATCH-040, BATCH-041, BATCH-042, BATCH-043]
+    scope:
+      needs:
+        - id: N11
+          artifact: problem
+          path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+          heading: N11 Identidade e experiência das telas
+          anchor: n11-identidade-e-experiência-das-telas
+      changes:
+        - artifact: change
+          path: changes/CHG-006-mesa-editorial/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: change
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Encaminhamento de correção visual
+        anchor: encaminhamento-de-correção-visual
+      - artifact: problem
+        path: changes/refinement/problems/PRB-002-identidade-e-experiencia.md
+        heading: Investigação — divergências da Mesa editorial implementada
+        anchor: investigação--divergências-da-mesa-editorial-implementada
+      - artifact: requirements
+        path: changes/refinement/requirements/REQ-002-mesa-editorial.md
+        heading: Decisões e expectativas
+        anchor: decisões-e-expectativas
+    outputs:
+      - artifact: change
+        operation: updated
+        path: changes/CHG-006-mesa-editorial/change.md
+        heading: Correção visual BATCH-044
+        anchor: correção-visual-batch-044

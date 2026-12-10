@@ -66,7 +66,7 @@ export default function MarkdownBody({
       editable={!readOnly}
       extensions={extensions}
       indentWithTab={false}
-      minHeight="12rem"
+      minHeight="20rem"
       onChange={onChange}
       placeholder="Comece a escrever"
       readOnly={readOnly}

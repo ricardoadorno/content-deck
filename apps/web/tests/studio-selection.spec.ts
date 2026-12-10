@@ -255,7 +255,10 @@ test("VAL-002 organiza listas, filtra a Geral e restaura a configuração", asyn
     "Publicação futura",
   );
 
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   await page.evaluate(() => document.documentElement.classList.add("dark"));
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await config.click();

@@ -29,7 +29,7 @@ Os outros cenários do mesmo comando verificam dois rascunhos distintos, descri�
 | `calendario-revisao` | O botão Enviar para Revisão abre o calendário de dezembro de 2026. O botão fica visível e o foco entra no calendário. |
 | `editor-concluido` | Metadados à direita mostram Concluído, revisão em 09/12 e publicação em 08/12. Os três campos estão protegidos e a tag continua disponível. |
 | `editor-reaberto` | A revisão aparece em 10/12. A publicação foi removida, o corpo é editável e a nova linha reaparece após recarga. |
-| `editor-estreito` | O conteúdo e os metadados ficam acessíveis em uma coluna. A tecla Tab move o foco do link Voltar ao Studio ao título e não há rolagem horizontal. |
+| `editor-estreito` | O conteúdo e os metadados ficam acessíveis em uma coluna. O título recebe foco visível por teclado e não há rolagem horizontal. |
 
 Para repetir manualmente, rode `pnpm build` e `pnpm --filter @content-deck/web preview --host 127.0.0.1 --port 4173`. Abra `http://127.0.0.1:4173/` em perfil novo e use a interface. Faça o mesmo percurso da tabela, escolhendo uma data de publicação anterior ao dia local e outra data de revisão ao reabrir. Confira os estados, a visibilidade do foco e a reabertura pela URL. A imagem de referência depende da data fixa do teste automatizado.
 

@@ -16,7 +16,7 @@ O Studio é a página inicial. O usuário quer escrever com mais frequência e e
 
 ### Comportamento do editor
 
-- **ESC-01** Novo rascunho abre diretamente um item vazio, que pode existir sem título, corpo, tags ou prazo. Título, descrição curta e corpo têm edição direta, em blocos espaçados e sem bordas permanentes. O corpo tem um único campo. A descrição pode ser recolhida por uma seta. O retorno ao Studio tem texto e seta.
+- **ESC-01** Novo rascunho abre diretamente um item vazio, que pode existir sem título, corpo, tags ou prazo. Título, descrição curta e corpo têm edição direta, em blocos espaçados e sem bordas permanentes. O corpo tem um único campo. A descrição pode ser recolhida por um controle pequeno e discreto, utilizável por teclado e toque, sem seta permanente. A navegação ao Studio ocorre pela barra lateral, sem botão de retorno dedicado. Antes de sair pelo sidebar, as alterações pendentes são gravadas; se a gravação falhar, a pessoa e o texto permanecem no editor. [Reconciliação e escopo](REQ-002-mesa-editorial.md#reconciliação-de-compromissos)
 - **ESC-02** O editor salva automaticamente. A coluna compacta de metadados mostra estado, contagem de caracteres do corpo e as datas disponíveis, inclusive inclusão, revisão e publicação. Acima da coluna, um badge discreto informa o andamento, sucesso ou erro do salvamento local.
 - **ESC-03** O bloco de tags permite associar ou desassociar com um clique no badge, criar e associar com `+` e renomear com duplo clique no próprio badge. Em Concluído, título, descrição e corpo ficam protegidos contra edição, e as tags continuam editáveis.
 - **ESC-04** Enviar para Revisão, Concluir e Reabrir para Revisão abrem o calendário diretamente, mantendo o botão visível e o campo de data oculto. A escolha da data aplica a ação. Concluir exige data de publicação e confirmação perceptível da conclusão. Reabrir exige nova data de revisão e remove a data de publicação.
@@ -36,6 +36,8 @@ O limite da descrição segue para detalhamento do contrato e confirmação se a
 [CHG-002](../../CHG-002-escolha-no-studio/change.md#context) · [Listas e prioridade no Studio](../problems/PRB-001-content-deck.md#listas-e-prioridade-no-studio) · [Proposta de ordem das listas](../problems/PRB-001-content-deck.md#proposta-de-ordem-das-listas) · [Necessidades de UX confirmadas no protótipo](../problems/PRB-001-content-deck.md#necessidades-de-ux-confirmadas-no-protótipo)
 
 ### Comportamento das listas e da busca
+
+A descrição visível nas linhas do experimento diverge de ESCOLHA-03 e não foi aprovada como revisão; consultar [reconciliação](REQ-002-mesa-editorial.md#reconciliação-de-compromissos) antes de alterar esse comportamento.
 
 - **ESCOLHA-01** Na abertura, Revisão e Concluídos ficam lado a lado no topo, com até cinco itens por página inicialmente. Rascunhos e Busca ocupam uma linha inteira cada. As três tabelas ficam visíveis. Revisão mostra a data de revisão e destaca os vencimentos dos próximos três dias.
 - **ESCOLHA-02** Cada item pertence à primeira lista elegível na ordem visual, da esquerda para a direita e de cima para baixo. A paginação é interna a cada lista e acontece depois da atribuição. A lista Geral reúne os itens que restam após a atribuição às listas anteriores.

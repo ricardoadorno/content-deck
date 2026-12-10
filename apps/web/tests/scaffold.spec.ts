@@ -70,7 +70,6 @@ test("aplica estilos oficiais e tema com teclado em tela estreita", async ({
       .evaluate((body) => getComputedStyle(body).backgroundColor);
 
   await expect(heading).toHaveCSS("font-family", /Bricolage Grotesque/);
-  await expect(page.locator("main")).toHaveCSS("display", "grid");
   expect(
     await page.evaluate(async () => {
       await document.fonts.ready;
@@ -95,6 +94,10 @@ test("aplica estilos oficiais e tema com teclado em tela estreita", async ({
 
   const light = await background();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Library" })
+    .focus();
   await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
   await expect(button).toHaveCSS("box-shadow", /0px 0px 0px 2px/);

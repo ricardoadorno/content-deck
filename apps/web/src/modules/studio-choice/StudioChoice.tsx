@@ -113,6 +113,20 @@ function ChoiceBoard({
 
   return (
     <TooltipProvider>
+      <div className="editorial-overview" aria-label="Resumo do Studio">
+        <span>
+          <strong>
+            {contents.filter((item) => item.status === "review").length}
+          </strong>{" "}
+          para revisão
+        </span>
+        <span>
+          <strong>
+            {contents.filter((item) => item.status === "draft").length}
+          </strong>{" "}
+          rascunhos em andamento
+        </span>
+      </div>
       <div className="flex flex-wrap items-center justify-end gap-2">
         <ChoiceSettings
           value={current}

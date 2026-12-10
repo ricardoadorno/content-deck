@@ -116,7 +116,10 @@ test("VAL-004 guarda texto e imagem, compartilha tags e transfere referências s
     exact: true,
   });
   await expect(tagButton).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("link", { name: "Voltar ao Studio" }).click();
+  await page
+    .getByRole("navigation", { name: "Áreas" })
+    .getByRole("link", { name: "Studio" })
+    .click();
   await page.getByRole("link", { name: "Library" }).click();
   await expect(page).toHaveURL("/library");
 

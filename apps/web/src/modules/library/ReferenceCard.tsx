@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from "@deckjam/ui/components/card";
 import { useEffect, useRef } from "react";
+import { tagTone } from "../../packages/editorial";
 import type { LibraryImage } from "./library-media";
 import type { ReferenceContent } from "./library-store";
 
@@ -73,7 +74,10 @@ export function ReferenceCard({
           <ul aria-label="Tags" className="flex flex-wrap gap-1">
             {[...new Set(tags)].map((tag) => (
               <li key={tag}>
-                <Badge className="h-auto max-w-full whitespace-normal">
+                <Badge
+                  className="editorial-tag h-auto max-w-full whitespace-normal"
+                  data-editorial-tone={tagTone(tag)}
+                >
                   {tag}
                 </Badge>
               </li>
