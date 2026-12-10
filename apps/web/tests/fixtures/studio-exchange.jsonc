@@ -1,0 +1,32 @@
+{
+  "format": "content-deck.studio",
+  "version": 1,
+  "items": [
+    // A versão local começa concluída e só pode ser substituída após reabertura.
+    {
+      "id": "ensaio-local",
+      "status": "draft",
+      "title": "Ensaio recebido",
+      "description": "Plano do agente para a próxima sessão.",
+      "body": "## Ideia\n\nPreservar os marcadores.",
+      "tags": ["Escrita", " escrita "],
+    },
+    {
+      "id": "artigo-novo",
+      "status": "done",
+      "title": "Artigo recebido",
+      "description": "Artigo com publicação futura.",
+      "body": "**Texto preservado**",
+      "tags": ["Escrita", "Publicação"],
+      "createdAt": "2026-12-05T18:00:00-03:00",
+      "updatedAt": "2026-12-08T23:15:00Z",
+      "publicationDate": "2026-12-20",
+    },
+    {
+      "id": "fora-da-selecao",
+      "status": "draft",
+      "title": "Fora da seleção",
+      "tags": ["Não criar esta tag"],
+    },
+  ],
+}

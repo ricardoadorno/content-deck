@@ -12,6 +12,8 @@ O usuário guarda referências de texto e imagem no dispositivo, vê os dois tip
 - **Dependências operacionais.** A integração com o Studio requer um acervo local e tags de identidade compartilhada. O mural e a representação das referências podem avançar sem o fluxo de arquivos do Studio.
 - **Referências.** [Library e troca de arquivos](../refinement/problems/PRB-001-content-deck.md#library-e-troca-de-arquivos) · [Guardar referências na Library](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#guardar-referências-na-library) · [Compromissos compartilhados](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#compromissos-compartilhados)
 
+- **Validação atual.** Accepted. O mural, a associação de tags e a troca seletiva de texto e mídia passaram no Chromium. [Veredito e publicação](#closure)
+
 ### Linhagem contextual
 
 | Batch no [registro](../registry/batches.yaml) | Relação | Contribuição |
@@ -25,6 +27,7 @@ O usuário guarda referências de texto e imagem no dispositivo, vê os dois tip
 | BATCH-021 | co-refined | [CHG-004 Acervo e intercâmbio da Library](../refinement/SPEC-001-primeiro-recorte.md#chg-004-acervo-e-intercâmbio-da-library) |
 | BATCH-022 | co-refined | [VAL-004 Validar o acervo e a troca da Library](validation-ticket.md) |
 | BATCH-023 | co-refined | [Passagem para execução](../refinement/plans/PLN-001-integracao-primeiro-recorte.md#passagem-para-execução) |
+| BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
 
 ## Registro da transformação
 
@@ -45,3 +48,31 @@ A automação de jornada e a coleta de evidências estão no [VAL-004](validatio
 [Unidades de execução da CHG-004](tickets.md).
 
 Ver [CHG-004 Acervo e intercâmbio da Library](../refinement/SPEC-001-primeiro-recorte.md#chg-004-acervo-e-intercâmbio-da-library) para os mecanismos táticos, a verificação e as propostas de produto deste recorte.
+
+### Execution
+
+O Module Library foi integrado ao App com armazenamento de referências no IndexedDB v4. O mural usa cartões DeckJam UI e associa cada referência aos IDs do catálogo de tags. O intercâmbio usa JSON estrito, valida as imagens antes da prévia e aplica a seleção em transação protegida por revisão. [Mural](tickets.md#resultado-de-execução-do-tkt-004-01) · [Intercâmbio](tickets.md#resultado-de-execução-do-tkt-004-02)
+
+#### Resultado de execução do VAL-004
+
+A jornada Playwright usa o build servido, IndexedDB real, seleção de um PNG, outra aba para renomeação de tag e um contexto limpo para a reimportação. Os cenários complementares exercitam imagens inválidas e uma substituição desatualizada pela gravação de outra aba. O roteiro descreve as quatro capturas, o JSON anexado e a verificação de conteúdo e mídia. [Teste](../../apps/web/tests/library-flow.spec.ts) · [Roteiro](../../apps/web/tests/library-flow.md) · [Referência de desktop](../../apps/web/tests/library-flow.spec.ts-snapshots/library-mural-desktop-chromium-linux.png)
+
+Sobre `9328f2f` com as alterações em trabalho, passaram a instalação congelada offline, `pnpm check` com 16 testes Vitest, o seletivo do VAL-004 com três cenários e `pnpm test:e2e --repeat-each=3` com 60 execuções. As três repetições da jornada geraram as quatro capturas, a comparação visual, o JSON exportado e o resultado de verificação de conteúdo e mídia no relatório HTML. O teste rodou com Node 26.14.0, pnpm 12.26.0 e Playwright 1.65.2 em Chromium Linux com bibliotecas e fontes locais. A referência de desktop foi exercitada nesse ambiente e admite até 0,2% de pixels diferentes. O build ainda mostra o aviso anterior de tamanho do pacote Markdown.
+
+### Validation
+
+**Accepted.** A avaliação confirmou a [aceitação da Library](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#aceitação-da-library), o [contrato Library v1](../../docs/contracts/intercambio-local.md#arquivo-library-versão-1) e o [VAL-004](validation-ticket.md). A entrada direta guardou texto sem título e imagem com título. Ambos persistiram após recarga. A renomeação no Studio apareceu nos dois cartões e manteve as associações. O mural exibiu alturas variadas em desktop e uma coluna a 320 px com foco visível.
+
+A exportação incorporou a imagem e o texto selecionados, deixando a terceira referência no acervo de origem. Em contexto limpo entraram apenas os dois registros escolhidos. Um novo conflito manteve o texto local e substituiu a imagem, que continuou disponível após recarga. Mídia truncada ou incompatível ficou inelegível e o concorrente desatualizado exigiu nova confirmação antes de aplicar o lote.
+
+## Evidence
+
+[Roteiro VAL-004 e amostras](../../apps/web/tests/library-flow.md) · [Identidade, ambiente e comandos](/tmp/content-deck-validator.d0rEEX/evidence/README.md) · [Relatório Chromium](/tmp/content-deck-validator.d0rEEX/evidence/playwright-report/index.html). Passaram os três testes de `library-flow.spec.ts`. Conferi os anexos do mural, foco a 320 px, seleção e versões em conflito. O mural desktop correspondeu pixel a pixel à referência. A suíte também verificou axe no mural estreito. No [JSON baixado](/tmp/content-deck-validator.d0rEEX/evidence/attachments/library-arquivo-exportado) os bytes do PNG de 160 × 100 coincidiram com a amostra e a referência textual omitiu o título. Após a resolução, a imagem de 92 × 132 reapareceu na recarga.
+
+No [ensaio complementar](/tmp/content-deck-validator.d0rEEX/evidence/verify-browser-results.json), JPEG e WebP foram reconhecidos pelos bytes, apesar da extensão genérica, exportados sem mudar os bytes e renderizados a 37 × 69 após recarga. A imagem acima de 10 MiB foi recusada com mensagem e o acervo continuou com oito cartões. A [captura complementar](/tmp/content-deck-validator.d0rEEX/evidence/chg-004-mural-oito-cartoes.png) mostra quatro colunas e alturas diferentes em 1360 px. O navegador não solicitou recursos de origens externas no ensaio.
+
+## Closure
+
+Accepted. A prova cobre a criação e troca seletiva de referências, as mídias exercitadas e a integridade dos casos de conflito observados no Chromium.
+
+Publicação pendente. A árvore avaliada inclui mudanças locais e segue sem commit ou PR desta avaliação.

@@ -13,6 +13,8 @@ Estabelecer a fundação verificável do repositório, com monorepo pnpm/Turbo, 
 - **Dependências operacionais.** Fontes do Package `packages/@deckjam/ui` presentes em checkout limpo e catálogo de dependências da raiz resolvido. A fundação é independente da entrega das quatro Changes de produto.
 - **Referências.** [Constituição técnica](../../docs/architecture/constitution.md) · [Plano do scaffold](plan.md) · [Relação com as Changes de produto](plan.md#relação-com-as-changes-de-produto)
 
+- **Validação atual.** Blocked. A fundação passou localmente com store vazio. Falta a execução hospedada para a árvore avaliada. [Veredito e publicação](#closure)
+
 ### Linhagem contextual
 
 | Batch no [registro](../registry/batches.yaml) | Relação | Contribuição |
@@ -23,6 +25,7 @@ Estabelecer a fundação verificável do repositório, com monorepo pnpm/Turbo, 
 | BATCH-016 | co-refined | [Fundação executável](plan.md#fundação-executável) e [Consumo de DeckJam UI](plan.md#consumo-de-deckjam-ui) |
 | BATCH-021 | co-refined | [CHG-005 Fundação e evidência](../refinement/SPEC-001-primeiro-recorte.md#chg-005-fundação-e-evidência) |
 | BATCH-022 | co-refined | [VAL-005 Validar a fundação e o DeckJam UI](validation-ticket.md) |
+| BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
 
 ## Registro da transformação
 
@@ -48,6 +51,14 @@ Em checkout temporário com store vazio, a instalação congelada resolveu o com
 
 A execução do workflow no GitHub e a disponibilidade remota do commit continuam pendentes. O workflow usa `DECKJAM_UI_READ_TOKEN` na etapa de instalação quando o segredo está disponível.
 
+#### Resultado de execução do VAL-005
+
+A suíte do scaffold mantém a navegação, a recarga, a abertura direta, as fontes oficiais, o teclado e o axe nos dois temas. O relatório anexa `scaffold-claro`, `scaffold-escuro` e `scaffold-foco-320`. As duas referências em tema claro foram inspecionadas em Chromium Linux e comparadas com tolerância de 0,2% de pixels. A reprodução pode anexar os logs de ambiente, instalação e verificações com `VAL_005_LOG_DIR`. [Teste](../../apps/web/tests/scaffold.spec.ts) · [Roteiro](../../apps/web/tests/scaffold.md) · [Referências visuais](../../apps/web/tests/scaffold.spec.ts-snapshots/)
+
+Em cópia temporária dos arquivos rastreados e das alterações em trabalho sobre `9328f2ffabc83f4f8b6257dc51da7d1391fe3af7`, a instalação congelada partiu de store vazio e baixou 601 pacotes. `apps/web/node_modules/@deckjam/ui` resolveu para `packages/@deckjam/ui` da própria cópia. Com Node 26.14.0, pnpm 12.26.0 e Playwright 1.65.2, passaram `pnpm check` com 16 testes Vitest, o seletivo com 2 cenários e a regressão com 20 cenários em Chromium Linux. A execução usou bibliotecas e Fontconfig locais. O build manteve o aviso de tamanho do pacote de Markdown.
+
+Os logs e o relatório seletivo com os seis anexos ficaram em `/tmp/content-deck-val-005.1rfG1t`. A cópia foi preparada a partir da árvore de trabalho local, sem metadados Git ou caches. O CI hospedado para o conjunto avaliado segue pendente. [Workflow CI](../../.github/workflows/ci.yml)
+
 ### Validation
 
 **Blocked.** A validação independente avaliou uma cópia limpa dos arquivos do workspace, incluindo as alterações sem commit sobre `0f9ebc21ae25dfc7965b139cb7445f19ca43a5fb`. Com Node 26.14.0 e pnpm 12.26.0, `pnpm install --frozen-lockfile --store-dir <store-vazio>` falhou com `ERR_PNPM_GIT_FETCH_FAILED` ao solicitar credencial do GitHub para a UI. A consulta direta de `refs/heads/main` também exigiu credencial. O manifesto aponta para a origem oficial e o lockfile fixa `175e2bb1d2fdd39aa6d80718f184300e466ffe24`. A referência local `origin/main` aponta para `c86fc5e6fee9ca073ad708c8430967e26a1c12bb`. A disponibilidade da revisão fixada no GitHub e a execução do workflow com acesso de leitura seguem pendentes.
@@ -57,6 +68,12 @@ A execução do workflow no GitHub e a disponibilidade remota do commit continua
 - Uma fixture temporária adicional resolveu um import pelo nome de um workspace ligado por symlink e validou o acesso por sua exportação pública. Ao introduzir uma dependência de volta para a unidade local do App, o verificador reportou alcance e ciclo e terminou com status 1.
 
 As verificações locais dão evidência da aplicação e da toolchain com a revisão disponível no store. A aceitação requer provar a instalação congelada a partir do GitHub em ambiente limpo e executar o workflow com acesso de leitura.
+
+#### Avaliação independente de 10 de dezembro de 2026
+
+**Blocked.** A [verificação da Spec do scaffold](spec.md#verificação) exige instalação limpa, resultado local e CI hospedado. Para o [VAL-005](validation-ticket.md), a instalação congelada baixou todos os 601 pacotes em um store vazio e o manifesto resolveu `@deckjam/ui` ao diretório local `packages/@deckjam/ui`. O lockfile contém `link:../../packages/@deckjam/ui` e o workflow usa checkout, Node e pnpm declarados, instalação congelada, `pnpm check` e Chromium. O check passou formatação, lint, tipos, 16 testes Vitest, grafo e build estático.
+
+Os testes confirmaram navegação e recarga de `/verificacao`, abertura direta, fonte oficial, troca de tema pelo teclado, foco com contorno visível em 320 px e axe nos dois temas. A barreira atual é obter uma execução hospedada correspondente aos arquivos identificados no manifesto. O checkout contém mudanças locais e o Git não tem remote configurado. O SHA da base, por si só, não identifica esses arquivos.
 
 ### Rechecagem da origem Git pública
 
@@ -70,3 +87,15 @@ O Package `packages/@deckjam/ui` passou a ser a origem de `@deckjam/ui`. O manif
 Em checkout limpo passaram a instalação congelada, `pnpm check` e 2 E2E do App. Na UI passaram lint, typecheck, build Vite, build Storybook e 19 E2E. A rodada completa final de stories passou com 114 testes no tema claro e 114 no escuro. Uma rodada anterior apresentou falha de acessibilidade no Menubar que não se repetiu na rodada final. A referência autoral isolada também apresentou uma falha distinta na suíte clara. Nenhum componente visual foi alterado nesta integração.
 
 A validação histórica acima se refere à origem Git anterior. A execução hospedada do workflow com a origem de workspace ainda não foi observada.
+
+## Evidence
+
+[Roteiro VAL-005](../../apps/web/tests/scaffold.md) · [Identidade, ambiente e comandos](/tmp/content-deck-validator.d0rEEX/evidence/README.md) · [Instalação em store vazio](/tmp/content-deck-validator.d0rEEX/evidence/pnpm-install-empty-store.log) · [Check da segunda cópia](/tmp/content-deck-validator.d0rEEX/evidence/scaffold-cold-logs/check.log) · [Relatório seletivo](/tmp/content-deck-validator.d0rEEX/evidence/scaffold-cold-report/index.html). Ambos os testes seletivos passaram em cópia limpa com instalação congelada. As duas referências do tema claro, desktop e foco a 320 px, corresponderam pixel a pixel ao navegador. A captura escura confirma contraste visual e continuidade do foco. O Chromium local usou bibliotecas e configuração de fontes previamente provisionadas no WSL2.
+
+A configuração de [CI](../../.github/workflows/ci.yml) foi conferida no checkout. Falta um link de run com resultados de instalação, check e Chromium para a árvore avaliada.
+
+## Closure
+
+Blocked pela falta da evidência hospedada requerida. O Validator deve retomar com o run da revisão correspondente quando houver um repositório publicável e autorização de publicação. As provas de instalação e browser no ambiente local permanecem registradas.
+
+Publicação pendente. A árvore avaliada inclui mudanças locais e segue sem commit ou PR desta avaliação.

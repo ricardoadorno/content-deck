@@ -1,0 +1,20 @@
+{
+  "format": "content-deck.library",
+  "version": 1,
+  "references": [
+    {
+      "id": "texto-existente",
+      "kind": "text",
+      "title": "Versão do arquivo",
+      "text": "Trecho concorrente que não deve entrar."
+    },
+    {
+      "id": "imagem-existente",
+      "kind": "image",
+      "title": "Guia visual atualizado",
+      "tags": ["Pesquisa editorial"],
+      "mediaType": "image/png",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAFwAAACECAIAAACS4NtNAAABDUlEQVR4nO3QUQnDUBBE0fzVTqyEWqmTEGmREB+x8HahMLAHRsCds32O7/r287e++7nWF5WxRdWEZECBAgUKFChQIjKgQIECBQoUKBEZUKAsogz5WcqAAgUKFChQoERkQIECBQoUKFAiMqBAgdJHGfKzlAEFChQoUKBAiciAAgUKFChQoERkQIECpY8y5GcpAwoUKFCgQIESkQEFChQoUKBAiciAAgVKH2XIz1IGFChQoECBAiUiAwoUKFCgQIESkQEFCpQ+ypCfpQwoUKBAgQIFSkQGFChQoECBAiUiAwoUKH2UIT9LGVCgQIECBQqUiAwoUKBAgQIFSkQGFChQ+ihDfpYyoECBAgXKnzNeE5guP508+a8AAAAASUVORK5CYII="
+    }
+  ]
+}

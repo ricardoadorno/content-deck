@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "content-deck.library"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "tags": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": ["id", "kind", "text"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "tags": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "const": "image"
+              },
+              "mediaType": {
+                "type": "string",
+                "enum": ["image/png", "image/jpeg", "image/webp"]
+              },
+              "data": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+              }
+            },
+            "required": ["id", "kind", "mediaType", "data"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": ["format", "version", "references"],
+  "additionalProperties": false,
+  "title": "Content Deck Library v1",
+  "description": "Estrutura de entrada Library v1. O aplicativo verifica também chaves, IDs repetidos, mídia, base64 e limites de tamanho."
+}

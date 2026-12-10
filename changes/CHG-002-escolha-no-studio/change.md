@@ -12,6 +12,8 @@ Ao abrir o Studio, o usuário identifica o próximo trabalho nas tabelas ou na B
 - **Dependências operacionais.** Para uso com o acervo real, as listas leem conteúdos, estados, datas, descrições e tags da [CHG-001](../CHG-001-escrita-e-revisao-studio/change.md#context) e abrem a página do item. A priorização pode ser avaliada com um acervo preparado, independentemente da origem dos itens.
 - **Referências.** [Listas e prioridade no Studio](../refinement/problems/PRB-001-content-deck.md#listas-e-prioridade-no-studio) · [Escolher trabalho no Studio](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#escolher-trabalho-no-studio)
 
+- **Validação atual.** Accepted. A atribuição, a busca na Geral e a persistência das preferências passaram no Chromium. [Veredito e publicação](#closure)
+
 ### Linhagem contextual
 
 | Batch no [registro](../registry/batches.yaml) | Relação | Contribuição |
@@ -24,6 +26,7 @@ Ao abrir o Studio, o usuário identifica o próximo trabalho nas tabelas ou na B
 | BATCH-021 | co-refined | [CHG-002 Listas, busca e preferências](../refinement/SPEC-001-primeiro-recorte.md#chg-002-listas-busca-e-preferências) |
 | BATCH-022 | co-refined | [VAL-002 Validar a escolha de trabalho no Studio](validation-ticket.md) |
 | BATCH-023 | co-refined | [Passagem para execução](../refinement/plans/PLN-001-integracao-primeiro-recorte.md#passagem-para-execução) |
+| BATCH-026 | related | [Validação independente do recorte](#validation) e [evidências](#evidence) |
 
 ## Registro da transformação
 
@@ -44,3 +47,31 @@ A automação de jornada e a coleta de evidências estão no [VAL-002](validatio
 [Unidades de execução da CHG-002](tickets.md).
 
 Ver [CHG-002 Listas, busca e preferências](../refinement/SPEC-001-primeiro-recorte.md#chg-002-listas-busca-e-preferências) para os mecanismos táticos, a verificação e as propostas de produto deste recorte.
+
+### Execution
+
+O App integra as listas e a Busca em `/`, com carregamento da interface do módulo sob demanda. A composição registra a versão 3 do banco para a tabela `studioPreferences`, preservando conteúdos e tags. As superfícies públicas do Studio, do catálogo e do DeckJam UI sustentam a leitura, os rótulos e a navegação. [TKT-002-01](tickets.md#resultado-de-execução-do-tkt-002-01) · [TKT-002-02](tickets.md#resultado-de-execução-do-tkt-002-02)
+
+#### Resultado de execução do VAL-002
+
+O [roteiro](../../apps/web/tests/studio-selection.md) e a [suíte seletiva](../../apps/web/tests/studio-selection.spec.ts) usam a página real do Studio e um acervo sintético instalado em IndexedDB. As quatro capturas nomeadas estão no relatório HTML para cada repetição da jornada. A referência da grade usa Chromium em Linux e tolerância de 0,2% de pixels. A inspeção local incluiu foco, largura de 320 px, ausência de rolagem horizontal e axe.
+
+Sobre a base `9328f2f` com as alterações em trabalho, em Node 26.14.0, pnpm 12.26.0 e Playwright 1.65.2, passaram `pnpm check` com oito testes Vitest, `pnpm test:e2e apps/web/tests/studio-selection.spec.ts` com três cenários e a regressão `pnpm test:e2e --repeat-each=3` com 42 de 42 execuções. Chromium usou as bibliotecas locais e Fontconfig. O build conserva o aviso de tamanho do módulo Markdown.
+
+### Validation
+
+**Accepted.** A avaliação confirmou a [aceitação das listas e da busca](../refinement/requirements/REQ-001-primeiro-recorte-content-deck.md#aceitação-das-listas-e-da-busca), os [padrões aprovados](../refinement/SPEC-001-primeiro-recorte.md#chg-002-listas-busca-e-preferências) e o [VAL-002](validation-ticket.md). Com seis revisões, a sexta permaneceu na segunda página de Revisão e fora da Geral. A troca da precedência entre listas sobrepostas mudou a atribuição sem duplicatas. A ordem, o limite e os filtros reapareceram após recarga, inclusive com a tag renomeada.
+
+O acervo fixo verificou os limites de sete e 30 dias, os itens sem data e a recalculação na virada do dia local. O termo normalizado, o estado e as duas tags restringiram o saldo da Geral. Foco e ponteiro mostraram a descrição integral. Teclado e clique nas células de data e estado abriram o item correspondente.
+
+## Evidence
+
+[Roteiro VAL-002 e identidades da amostra](../../apps/web/tests/studio-selection.md) · [Identidade, ambiente e comandos](/tmp/content-deck-validator.d0rEEX/evidence/README.md) · [Relatório Chromium](/tmp/content-deck-validator.d0rEEX/evidence/playwright-report/index.html). Passaram os três testes de `studio-selection.spec.ts`. O acervo sintético entrou no IndexedDB antes da jornada. A listagem e os filtros foram exercitados pela interface. O [anexo inicial](/tmp/content-deck-validator.d0rEEX/evidence/attachments/studio-listas-iniciais.png) mostra Revisão e Concluídos lado a lado, marcações Vencido e Próximo e largura integral de Rascunhos e Busca. A região das listas passou na comparação visual. Os anexos de filtros, tooltip e tela estreita mostram os controles legíveis e o foco a 320 px. A suíte também verificou axe nessa largura.
+
+O [ensaio complementar](/tmp/content-deck-validator.d0rEEX/evidence/verify-browser-results.json) preparou dois rascunhos pela importação da interface. `HORARIO catalogo` encontrou termos no corpo e na tag, e `escolher PÚBLICA` encontrou termos na descrição e no título. Ambas as consultas retornaram apenas o mesmo item na Geral. A segunda sobreviveu à recarga, e o clique na célula de estado abriu `/studio/nota_publica`.
+
+## Closure
+
+Accepted. A prova cobre a jornada com acervo sintético, navegação, preferências persistidas e virada do dia no Chromium.
+
+Publicação pendente. A árvore avaliada inclui mudanças locais e segue sem commit ou PR desta avaliação.
