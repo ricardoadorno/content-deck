@@ -14,4 +14,4 @@
 ## Acceptance Criteria
 <!-- Observable conditions tied to requirements. -->
 ## Decisions and Open Questions
-<!-- Reference established decisions; distinguish unknowns and deferred scopes. -->
+<!-- Record selected direction and commitments; relevant product trade-offs, accepted or unacceptable risks, uncertainty, deferred scopes and non-goals. -->

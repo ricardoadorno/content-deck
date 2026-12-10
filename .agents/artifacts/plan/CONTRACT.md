@@ -6,6 +6,8 @@ Establish the strategic technical approach for a transformation or shared scope.
 ## Semantics and scope
 Individual, relational or collective.
 
+Represent technical strategy, selected architecture, systemic mechanisms, guarantees, boundaries, trade-offs, risks, impacts and uncertainties as relevant. Weigh the cost of guarantees against their benefits.
+
 ## Ownership
 Engineering.
 

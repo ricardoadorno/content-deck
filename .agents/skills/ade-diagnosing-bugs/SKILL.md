@@ -11,6 +11,10 @@ Authorized roles: investigation, execution. Activate only when relevant and with
 ## Procedure
 Reproduce or characterize the symptom, narrow possible causes, use evidence to test hypotheses, and record findings. Under Executor authority, implement only the authorized correction.
 
+Separate observed facts, causal hypotheses and uncertainty; identify prior commitments potentially affected by the diagnosis.
+
+Identify the triggering conditions and expected versus observed behavior. Form competing explanations, select observations that discriminate between them, and report supporting and contradicting evidence. If reproduction is unavailable, state that limit; do not treat correlation as a confirmed cause.
+
 ## Original ADE adaptation boundaries
 Investigation stops at diagnosis and evidence; Executor may correct within the Ticket or authorized minimal scope. Do not impose TDD or steps outside the Plan.
 

@@ -11,6 +11,8 @@ Authorized roles: validation. Activate only when relevant and within the role's 
 ## Procedure
 Inspect relevant changes and surrounding behavior, identify substantive defects and evidence gaps, distinguish severity from uncertainty, and report without silently fixing code.
 
+Compare the changed behavior and relevant surrounding paths against commitments. Prioritize actionable defects with a concrete trigger, consequence and location; identify evidence gaps and avoid presenting speculation as a confirmed defect. Do not equate a clean review with proof of correctness.
+
 ## Original ADE adaptation boundaries
 Separate adherence and quality analysis; do not fix production code or mark a Change accepted without evidence.
 

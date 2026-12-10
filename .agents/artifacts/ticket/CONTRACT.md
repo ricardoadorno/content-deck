@@ -6,6 +6,8 @@ Describe a concrete bounded operational task.
 ## Semantics and scope
 One accountable Change, potentially contributing to several Specs.
 
+Define executable scope, delegated autonomy, results and impediments; operational discoveries do not silently revise upstream commitments.
+
 ## Ownership
 Spec defines; Executor updates progress and results.
 

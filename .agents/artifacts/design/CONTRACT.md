@@ -6,6 +6,8 @@ Describe concrete mechanisms and technical choices.
 ## Semantics and scope
 Systemic or localized.
 
+Explain relevant mechanisms, design decisions and their rationale; distinguish proposed mechanisms from observed behavior.
+
 ## Ownership
 Engineering; Spec may contribute tactical details through its authorized artifacts.
 

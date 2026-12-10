@@ -12,6 +12,12 @@ Reconcile inputs from multiple groupings; distinguish facts, hypotheses and comm
 
 Specify functional, behavioral, nonfunctional and technical requirements as appropriate, observable acceptance criteria and traceability. Clarify ambiguity and establish scope with the human.
 
+## Design engineering
+Preserve selected experiential properties and reasons for value in Requirements, using existing findings without requiring a new design skill activation. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Own product intent, selected direction, commitments, constraints and product risks within human delegation. Evaluate proposed revisions and their consequences for downstream consumers; escalate beyond delegated authority.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

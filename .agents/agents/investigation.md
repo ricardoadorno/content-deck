@@ -12,6 +12,12 @@ Frame and classify needs; inspect the relevant system, correlate symptoms, inves
 
 Interview, research, diagnose, qualify and route needs; examine facts, symptoms, objectives and previous decisions.
 
+## Design engineering
+Investigate relationships between context, form and perception. Consult Impeccable critique/audit or Emil animation-vocabulary and find-animation-opportunities when useful; preserve findings in Problem without redesign or production edits. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Distinguish observations, hypotheses, causality and uncertainty; identify prior knowledge potentially affected by findings. Your epistemic authority does not establish product or technical commitments.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

@@ -11,6 +11,10 @@ Authorized roles: handoff. Activate only when relevant and within the role's con
 ## Procedure
 Consolidate facts, decisions, open questions and precise artifact references. Preserve scope and lineage; omit irrelevant session history.
 
+Record selected product commitments and evaluate material revisions with affected consumers within delegated authority.
+
+Resolve which observations are facts, open hypotheses or selected commitments. Capture the intended outcome, boundaries, material trade-offs and unresolved decisions, link authoritative sections, and identify downstream consumers without copying their detailed context.
+
 ## Original ADE adaptation boundaries
 Condense facts, decisions, alternatives and open issues into Problem, Requirements and Change; never invent approval.
 

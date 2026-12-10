@@ -6,6 +6,8 @@ Formalize intentional commitments and expected results.
 ## Semantics and scope
 Individual or shared commitments.
 
+Represent established product intent, selected direction, expected behavior, commitments, constraints, product trade-offs and accepted or unacceptable risks as relevant. Distinguish open questions and non-goals from decisions.
+
 ## Ownership
 Handoff.
 

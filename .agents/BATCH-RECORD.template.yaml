@@ -7,4 +7,4 @@ scope:
   changes: [] # Each entry: artifact, path, heading, anchor
 inputs: [] # Each entry: artifact, path, heading, anchor, optional revision
 outputs: [] # Same locator plus operation (created or updated)
-# related_batches: [] # Batch IDs in the same registry, or explicit registry path and ID if sharded
+# related_batches: [] # Existing IDs or mappings with id, optional registry path and relation; provenance only

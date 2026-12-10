@@ -6,6 +6,8 @@ Specify broad verifiable results and tactical mechanisms that realize the Plan.
 ## Semantics and scope
 Individual or shared; operational ownership remains explicit.
 
+Capture tactical decisions and solution composition while preserving inherited constraints and identifying the autonomy delegated to execution.
+
 ## Ownership
 Spec.
 

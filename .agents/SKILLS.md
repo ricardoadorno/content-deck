@@ -15,3 +15,7 @@
 The four Spec Kit entries are adaptations of command/template concepts, not claims of native upstream skills. No external source has been copied. See individual source notes.
 
 For the original source paths, acquisition convention, dependency handling and integration limits, see the [full skill catalog](skills/README.md).
+
+## Optional design engineering sources
+
+See [external design sources](vendor/design-engineering/README.md) for role-specific use, pinned originals, limitations and collision handling. They supplement the adapters above and are loaded selectively.

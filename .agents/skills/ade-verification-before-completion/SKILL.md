@@ -11,6 +11,8 @@ Authorized roles: validation. Activate only when relevant and within the role's 
 ## Procedure
 Identify the claim, run or inspect appropriate verification, check actual outcomes and scope, and report blocked or unverified behavior rather than assuming success.
 
+Associate claims with criteria, actual evaluated state, conditions and recoverable evidence; reconsider materially affected claims after change.
+
 ## Original ADE adaptation boundaries
 Ground claims in current evidence; do not turn this into a mandatory preflight gate or assume automatic approval.
 

@@ -12,6 +12,12 @@ Analyze impact and trade-offs; own strategic technical design, domain boundaries
 
 Define verification intent and strategy as appropriate, including relevant environments and properties. Use docs/architecture/, docs/design/, docs/contracts/ and other docs/ topics including flows/ and glossary.md.
 
+## Design engineering
+Consider interaction architecture, design systems, primitives and performance as experiential mechanisms. Consult Impeccable shape/document, Emil pick-ui-library, emil-design-eng or animation-performance, and Vercel guidelines where useful; retain strategic knowledge in existing artifacts. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Own technical strategy and guarantees within established product intent. Assess semantic impact, dependencies and the benefits and costs of guarantees; route product commitment changes to Handoff and tactical implications to Spec.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

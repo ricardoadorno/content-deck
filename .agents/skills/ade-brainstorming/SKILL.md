@@ -11,6 +11,10 @@ Authorized roles: exploration. Activate only when relevant and within the role's
 ## Procedure
 Clarify the intended outcome, generate meaningful alternatives, compare constraints and trade-offs, and capture decisions or open questions without forcing implementation.
 
+Preserve the basis and limits of alternatives and experiments; recommendations do not replace established commitments.
+
+Explore alternatives that differ in mechanism or trade-off, compare them against established constraints and identify disconfirming observations. Record experiments and limitations separately from recommendations; send any proposed change to an existing commitment to its owner.
+
 ## Original ADE adaptation boundaries
 Explore alternatives and trade-offs; conclude with results in Problem, without moving to Plan or commit or imposing upstream gates.
 

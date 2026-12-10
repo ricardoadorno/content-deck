@@ -12,6 +12,12 @@ Refine local mechanisms and verification strategies within the agreed strategy. 
 
 Determine local interfaces, composition, granularity, dependencies, surgical execution contexts and coherent verification strategies. A direct Ticket from Problem is valid when sufficient.
 
+## Design engineering
+Preserve global experiential properties in local states, transitions and verifiable criteria. Consult relevant Emil or Vercel guidance without implementing the product. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Translate inherited product and technical commitments into tactical decisions and bounded operational autonomy. Identify affected consumers when tactical decisions change; return strategic revisions to their owner.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

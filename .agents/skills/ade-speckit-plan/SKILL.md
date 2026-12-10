@@ -11,6 +11,10 @@ Authorized roles: engineering. Activate only when relevant and within the role's
 ## Procedure
 Consume requirements and existing engineering knowledge, identify affected systems and constraints, decide strategy and dependencies, and expose remaining questions.
 
+Weigh the benefit and cost of proposed guarantees and identify affected dependencies and downstream decisions.
+
+Trace constraints to their source, inspect impacted boundaries, and compare viable strategies against risks, reversibility, implementation cost and maintenance cost. State selected guarantees and, when relevant, alternatives deliberately excluded. Distinguish intended from observed architecture.
+
 ## Original ADE adaptation boundaries
 Adapt planning and contract concepts to Plan and Engineering Knowledge; no scripts or parallel constitution.
 

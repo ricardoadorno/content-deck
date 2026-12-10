@@ -6,6 +6,8 @@ Preserve contextual engineering knowledge, including domain, glossary and flows.
 ## Semantics and scope
 Flexible.
 
+Preserve durable engineering knowledge and explanations, clearly identifying normative, observed and intended knowledge.
+
 ## Ownership
 Engineering; other roles propose changes via their own authorized artifacts.
 

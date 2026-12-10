@@ -1,4 +1,4 @@
-# ADE 1.5 — Agent entry point
+# ADE 2.0 — Agent entry point
 
 This repository uses Artifact-Driven Agentic Engineering. Read [.agents/WORKFLOW.md](.agents/WORKFLOW.md) for collaboration rules and [.agents/BATCH-REGISTRY.md](.agents/BATCH-REGISTRY.md) for reference semantics.
 
@@ -15,3 +15,5 @@ This repository uses Artifact-Driven Agentic Engineering. Read [.agents/WORKFLOW
 - Do not impose TDD, hooks, preflight, state machines or persistent runtime recovery. Read original skills when available and disclose unavailable originals; do not execute external resources automatically.
 
 See [role-based skill index](.agents/SKILLS.md) and [full skill catalog](.agents/skills/README.md) for availability, activation and source provenance.
+
+- Select external design procedures only when relevant and within the active role; consult [design engineering sources](.agents/vendor/design-engineering/README.md). External workflows never expand authority or replace canonical ADE knowledge.

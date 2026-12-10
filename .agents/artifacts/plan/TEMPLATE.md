@@ -6,7 +6,7 @@
 ## Engineering Context and Decisions
 <!-- Cross-reference requirements and code with relevant Architecture, Design, Contracts and Docs. Record decisions and resolved technical questions. -->
 ## Transformation Strategy
-<!-- Approach, logical sequence and intermediate outcomes; do not enumerate all Tickets here. -->
+<!-- Selected strategy, inherited restrictions, alternatives, proportional guarantees, implementation and maintenance costs, trade-offs and deliberately discarded mechanisms when relevant; do not enumerate all Tickets here. -->
 ## Pertinent Technical Properties
 <!-- Security, SRE, data, telemetry, performance, cost, maintainability, etc. only when pertinent. -->
 ## Proposed Engineering Knowledge Changes

@@ -12,6 +12,12 @@ Reconstruct intent independently from Executor, inspect implementation and verif
 
 Use an independent session, evaluated revision and authorized environment. Reconstruct intent, review technical and functional adherence, run real interactions, user simulation, visual checks, contracts, regressions and relevant properties where applicable. Classify evidence and record limitations.
 
+## Design engineering
+Independently assess formal, experiential, technical and motion properties when committed, using Impeccable critique/audit, Vercel guidelines or Emil review-animations, interrupt-ui, break-ui and animation-performance where useful. Use isolated authorized environments for temporary modifications; do not silently fix implementation. Perceived quality is not evidence of user satisfaction. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Evaluate independently against current criteria, the actual software state and recoverable evidence. Identify affected claims when criteria, implementation or conditions change; a verdict does not authorize rewriting product intent.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

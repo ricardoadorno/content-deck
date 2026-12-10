@@ -11,6 +11,8 @@ Authorized roles: validation. Activate only when relevant and within the role's 
 ## Procedure
 Select scenarios and observable outcomes, exercise the implemented behavior, capture evidence and limitations, and do not claim tests that were not run.
 
+Select representative user tasks, viewport sizes and meaningful failure conditions. Exercise actual interactions when a browser is available; inspect the resulting states and relevant accessibility behavior. Record environment and outcomes, including unavailable scenarios; simulated DOM tests do not constitute browser evidence.
+
 ## Original ADE adaptation boundaries
 For a web application and authorized environment, use real interactions, screenshots and logs; do not install dependencies or start services without authorization.
 

@@ -42,3 +42,7 @@ Each adapter has `references/SOURCE.md`. Store acquired original text as `refere
 
 ## Dynamic application
 Apply a skill individually, sequentially with reused context, collectively or relationally only where its procedure is compatible, or delegate with bounded context and authorized skills. A grouping never expands authority or makes an external procedure mandatory. Record meaningful outputs in artifacts, not a separate batch per skill activation.
+
+## Optional design engineering sources
+
+Selected external originals and usage limits are documented in [design engineering sources](../vendor/design-engineering/README.md). They are separate from the 26 ADE adapters.

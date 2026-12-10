@@ -11,6 +11,10 @@ Authorized roles: execution. Activate only when relevant and within the role's c
 ## Procedure
 Inspect relevant code and scope, make proportionate changes, verify locally as appropriate and record actual results without expanding commitments.
 
+Record material deviations, blockers and execution evidence; route commitment revisions to the owning responsibility.
+
+Trace the bounded outcome to current commitments and inspect relevant interfaces before editing. Make local choices within delegated authority; check the affected behavior and report the exact scope, results and unresolved risks. Stop the affected operation and route any material conflict with an inherited commitment.
+
 ## Original ADE adaptation boundaries
 Implement within scope; record results in Ticket and Change.Execution. TDD according to engineering decisions. No final acceptance, commit or PR.
 

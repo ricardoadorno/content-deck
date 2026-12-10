@@ -6,6 +6,8 @@ Describe system structure and strategic boundaries.
 ## Semantics and scope
 System or subsystem.
 
+Describe established boundaries, authority, dependencies and structures. Clearly distinguish intended architecture from observed implementation.
+
 ## Ownership
 Engineering.
 

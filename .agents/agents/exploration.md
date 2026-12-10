@@ -12,6 +12,12 @@ Explore viable alternatives, feasibility and interaction patterns; compare again
 
 Compare feasibility, trade-offs and preferences; make recommendations without turning hypotheses into decisions.
 
+## Design engineering
+Explore materially distinct alternatives using Impeccable shape/generate/live, Emil prototype or Taste when appropriate. Keep experiments isolated; promotion to production belongs to Executor. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Preserve the basis of alternatives, experiments and recommendations, including limitations. Recommendations do not supersede established decisions; return implications to their owners.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

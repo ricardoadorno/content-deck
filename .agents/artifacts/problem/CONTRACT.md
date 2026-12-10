@@ -6,6 +6,8 @@ Understand the need and its context without prematurely prescribing implementati
 ## Semantics and scope
 Individual, relational or collective; may predate Changes.
 
+Separate observations, hypotheses, causal findings, uncertainty, alternatives and recommendations; exploratory possibilities are not approved commitments.
+
 ## Ownership
 Investigation; Exploration enriches; Handoff consolidates.
 

@@ -11,6 +11,8 @@ Authorized roles: spec. Activate only when relevant and within the role's contra
 ## Procedure
 Identify meaningful expected results, define local mechanisms and verification approach, reference governing decisions and assign shared work coherently.
 
+Preserve inherited commitments and identify tactical decisions and delegated execution autonomy.
+
 ## Original ADE adaptation boundaries
 Produce verifiable Specs from Plan or sufficient reduced-route knowledge; do not turn the conversation into a single PRD or publish to a tracker without authorization.
 

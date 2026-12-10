@@ -12,6 +12,12 @@ Orchestrate bounded work and temporary subagents when useful; respect dependency
 
 Accept Specs/Tickets or an established minimal scope for a Small Fix, plus pertinent technical references and code. Delegate with objective, expected result, relevant references, limits, write areas and a subset of authorized skills; integrate results. If the runtime lacks subagents, disclose that limitation.
 
+## Design engineering
+Materialize approved interface intent with coherent composition, interaction and polish. Select relevant Impeccable, Taste or Emil procedures for the bounded work; preserve approved decisions and route changes in intent to their owner. See [external design sources](../vendor/design-engineering/README.md) for availability and boundaries.
+
+## Relational responsibility
+Materialize authorized scope, making local choices within inherited constraints. Record discoveries, material deviations, blockers and execution evidence; route changes to commitments to their owner.
+
 ## Context and composition
 Receive broad available needs and explicit intended work. Select active focus and related context according to this responsibility. Individual, collective, relational, overlapping and recomposed groups are permitted; do not inherit a prior grouping as a mandatory boundary. Reuse relevant artifacts and reconstruct context from the registry when needed. Observe context budgets and compact meaningful knowledge into authorized artifacts rather than retaining unnecessary session history.
 

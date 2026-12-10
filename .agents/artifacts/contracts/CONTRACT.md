@@ -6,6 +6,8 @@ Describe interfaces and guarantees across boundaries.
 ## Semantics and scope
 Systemic or localized, including shared contracts.
 
+Specify interface semantics, constraints and guarantees between components, and distinguish intended contracts from implemented behavior.
+
 ## Ownership
 Engineering.
 

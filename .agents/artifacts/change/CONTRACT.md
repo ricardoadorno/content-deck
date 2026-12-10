@@ -6,6 +6,8 @@ Delimit, contextualize and record an individual software transformation, includi
 ## Semantics and scope
 One independently evaluated transformation; multiple needs and Batches may contribute.
 
+Distinguish current context, contributions, lineage, revision impacts, evidence and individual closure. Record material divergence and affected operations, with links to the owning decision and its resolution.
+
 ## Ownership
 Handoff, Engineering, Spec, Executor and Validator write their own sections; Investigation and Exploration do not write directly.
 
@@ -34,6 +36,9 @@ Do not make a Batch a delivery boundary. Preserve historical integrity; no full 
 Context is budgeted per project/session; if unspecified, use concise summaries and links without losing essential facts. Complete Evidence is outside this budget. First authorized writer initializes identity and Problem references. Each writer owns its own record and corresponding Context only. Store large evidence in evidence/ or durable external references; exclude secrets. Record the evaluated revision and actual publication status. Accepted does not mean delivered if publication is blocked.
 
 Use concise Markdown and adaptable sections with verifiable references; never fabricate facts or fill irrelevant fields. Avoid duplication; size is proportional to the need.
+
+## Evaluation and evidence
+Record the criteria, evaluated software state, conditions, evidence references, limitations and verdict together. For uncommitted work retain a recoverable snapshot or revalidate an identifiable revision; a base commit alone does not identify the working tree. Reconsider only claims materially affected by later changes. Distinguish commitment, materialization, acceptance, integration and availability.
 
 ## Completion
 Validator records an individual verdict: Accepted only with sufficient evidence; Revision when a responsible owner must revise; Blocked when an impediment or insufficient evidence prevents acceptance. Closure records the actual verdict and separate publication status; a blocked publication is not delivery.
