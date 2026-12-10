@@ -9,7 +9,7 @@ if (!root) throw new Error("Elemento de montagem do Content Deck ausente.");
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,
