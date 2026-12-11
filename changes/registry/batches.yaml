@@ -2987,3 +2987,35 @@ batches:
         path: changes/CHG-006-mesa-editorial/change.md
         heading: Correção visual BATCH-044
         anchor: correção-visual-batch-044
+  - id: BATCH-045
+    agent: investigation
+    scope:
+      needs: []
+    inputs: []
+    outputs:
+      - artifact: problem
+        operation: created
+        path: changes/refinement/problems/PRB-003-verificacao-e-build-pages.md
+        heading: Falha reportada e evidência
+        anchor: falha-reportada-e-evidência
+  - id: BATCH-046
+    agent: execution
+    related_batches: [BATCH-045]
+    scope:
+      needs: []
+      changes:
+        - artifact: change
+          path: changes/CHG-007-correcao-verificacao-deploy/change.md
+          heading: Context
+          anchor: context
+    inputs:
+      - artifact: problem
+        path: changes/refinement/problems/PRB-003-verificacao-e-build-pages.md
+        heading: Falha reportada e evidência
+        anchor: falha-reportada-e-evidência
+    outputs:
+      - artifact: change
+        operation: created
+        path: changes/CHG-007-correcao-verificacao-deploy/change.md
+        heading: Execution
+        anchor: execution

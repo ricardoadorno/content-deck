@@ -1,3 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>ADE Workspace</title><link rel="stylesheet" href="styles/app.css"><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/js-yaml.min.js"></script><script defer src="js/model.js"></script><script defer src="js/app.js"></script></head>
-<body><header><div><strong>ADE</strong> <span>WORKSPACE</span></div><div class="open-actions"><button id="directory" class="open" hidden>Open live directory</button><label class="open">Open repository<input id="files" type="file" webkitdirectory multiple></label><label class="open secondary">Import files<input id="import" type="file" multiple></label></div></header><main><aside><p class="eyebrow">LOCAL · READ ONLY</p><h1 id="project">Repository explorer</h1><p id="summary">Select a repository directory to explore its knowledge.</p><nav id="tabs" aria-label="Perspectives"><button data-view="topology">Run topology</button><button data-view="batches">Batches</button><button data-view="changes">Changes</button><button data-view="artifacts">Artifacts</button><button data-view="evidence">Evidence</button><button data-view="diagnostics">Diagnostics</button></nav><label for="display">Display</label><select id="display"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="dark">Dark</option></select><label for="search">Filter</label><input id="search" type="search" placeholder="Search names and content"></aside><section class="content"><div class="section-title"><div><p class="eyebrow">REPOSITORY PROJECTION</p><h2 id="title">Run topology</h2></div><button id="refresh" title="Reselect the directory to refresh">Refresh</button></div><div id="context" class="context-note"></div><div id="status" role="status"></div><div class="layout"><div id="list" class="list"></div><article id="detail"><p>Open a repository to begin. Files stay in this browser.</p></article></div></section></main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ADE Workspace</title>
+    <link rel="stylesheet" href="styles/app.css" />
+    <script defer src="vendor/markdown-it.min.js"></script>
+    <script defer src="vendor/js-yaml.min.js"></script>
+    <script defer src="js/model.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div><strong>ADE</strong> <span>WORKSPACE</span></div>
+      <div class="open-actions">
+        <button id="directory" class="open" hidden>Open live directory</button
+        ><label class="open"
+          >Open repository<input
+            id="files"
+            type="file"
+            webkitdirectory
+            multiple /></label
+        ><label class="open secondary"
+          >Import files<input id="import" type="file" multiple
+        /></label>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <p class="eyebrow">LOCAL · READ ONLY</p>
+        <h1 id="project">Repository explorer</h1>
+        <p id="summary">
+          Select a repository directory to explore its knowledge.
+        </p>
+        <nav id="tabs" aria-label="Perspectives">
+          <button data-view="topology">Run topology</button
+          ><button data-view="batches">Batches</button
+          ><button data-view="changes">Changes</button
+          ><button data-view="artifacts">Artifacts</button
+          ><button data-view="evidence">Evidence</button
+          ><button data-view="diagnostics">Diagnostics</button>
+        </nav>
+        <label for="display">Display</label
+        ><select id="display">
+          <option value="comfortable">Comfortable</option>
+          <option value="compact">Compact</option>
+          <option value="dark">Dark</option></select
+        ><label for="search">Filter</label
+        ><input
+          id="search"
+          type="search"
+          placeholder="Search names and content"
+        />
+      </aside>
+      <section class="content">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">REPOSITORY PROJECTION</p>
+            <h2 id="title">Run topology</h2>
+          </div>
+          <button id="refresh" title="Reselect the directory to refresh">
+            Refresh
+          </button>
+        </div>
+        <div id="context" class="context-note"></div>
+        <div id="status" role="status"></div>
+        <div class="layout">
+          <div id="list" class="list"></div>
+          <article id="detail">
+            <p>Open a repository to begin. Files stay in this browser.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

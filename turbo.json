@@ -2,6 +2,7 @@
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "@content-deck/web#build": {
+      "env": ["GITHUB_PAGES"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/packages/@deckjam/ui/package.json",
